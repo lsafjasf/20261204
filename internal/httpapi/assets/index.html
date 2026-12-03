@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>检索配置实验台</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">KNOWLEDGE RETRIEVAL / A-B</p>
+        <h1>检索配置实验台</h1>
+        <p class="lede">同一问题按用户比例进入两组检索配置。会话分组保持不变，样本、证据覆盖与旧版本结果同步写入 JSON。</p>
+      </div>
+      <div class="hero-actions">
+        <button class="button ghost" id="refresh-button" type="button">刷新回读</button>
+        <a class="button ghost" href="/api/export">下载实验 JSON</a>
+      </div>
+    </header>
+
+    <section class="session-strip" aria-label="当前实验会话">
+      <div class="session-main">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="group-badge" class="badge">等待分组</span>
+        <span class="session-label">会话</span>
+        <code id="session-id">—</code>
+      </div>
+      <div class="session-meta">
+        <span>用户 <code id="user-id">—</code></span>
+        <span>用户桶 <code id="assignment-bucket">—</code></span>
+        <span>当前版本 <code id="current-version">—</code></span>
+        <span id="sync-state" class="sync-state">JSON 未同步</span>
+      </div>
+    </section>
+
+    <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+    <main class="content-grid">
+      <section class="card ask-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">LIVE SAMPLE</p>
+            <h2>发起知识问答</h2>
+          </div>
+          <span class="hint-pill">本地检索 + 质量/成本 mock</span>
+        </div>
+        <form id="ask-form">
+          <label for="question">问题</label>
+          <textarea id="question" name="question" maxlength="500" rows="5" placeholder="例如：如何保证实验分流在会话内稳定？" required></textarea>
+          <div class="sample-questions" aria-label="示例问题">
+            <button type="button" class="chip" data-question="如何保证实验分流在会话内稳定？">会话稳定分流</button>
+            <button type="button" class="chip" data-question="样本不足时可以直接判定两组优劣吗？">样本与判定</button>
+            <button type="button" class="chip" data-question="切换检索配置版本后，旧结果应该如何处理？">版本与旧结果</button>
+          </div>
+          <div class="form-footer">
+            <span id="question-count" class="field-note">0 / 500</span>
+            <button class="button primary" id="ask-button" type="submit">提交并记录样本</button>
+          </div>
+        </form>
+        <p class="footnote">回答质量与成本由本机 mock 产出；证据覆盖来自本地语料召回结果。</p>
+      </section>
+
+      <section class="card result-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">LATEST SAMPLE</p>
+            <h2>本次样本</h2>
+          </div>
+          <span id="result-variant" class="badge muted">—</span>
+        </div>
+        <div id="result-empty" class="empty-state">
+          <span class="empty-mark">Aa</span>
+          <p>提交问题后，这里会展示该会话分流到的检索配置、证据覆盖、回答质量与成本。</p>
+        </div>
+        <div id="result-panel" hidden>
+          <div id="result-answer" class="answer-box"></div>
+          <div id="result-metrics" class="metric-grid"></div>
+          <div class="evidence-heading">
+            <span>召回证据</span>
+            <span id="result-config" class="field-note"></span>
+          </div>
+          <div id="result-evidence" class="evidence-list"></div>
+        </div>
+      </section>
+      <section class="card comparison-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">VERSION REPORT</p>
+            <h2 id="report-title">版本对照</h2>
+          </div>
+          <span class="hint-pill">每组样本门槛 30</span>
+        </div>
+        <div id="decision-banner" class="decision-banner waiting">正在读取实验数据…</div>
+        <div id="variant-grid" class="variant-grid"></div>
+        <div id="compare-details" class="compare-details"></div>
+      </section>
+
+      <section class="card versions-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">CONFIG VERSIONS</p>
+            <h2>配置版本</h2>
+          </div>
+          <span class="hint-pill">旧结果只读保留</span>
+        </div>
+        <div class="version-bar">
+          <label class="inline-label" for="version-select">回读版本</label>
+          <select id="version-select"></select>
+          <button class="button ghost" id="load-version-button" type="button">载入</button>
+        </div>
+        <div id="version-summary" class="version-summary"></div>
+        <details class="version-form-wrap">
+          <summary>创建并切换到新配置版本</summary>
+          <form id="version-form" class="version-form">
+            <div class="form-row">
+              <label for="version-note">版本说明</label>
+              <input id="version-note" name="note" maxlength="200" placeholder="例如：提高混合检索 TopK">
+            </div>
+            <div class="form-row compact">
+              <label for="traffic-a">A 组流量</label>
+              <input id="traffic-a" name="traffic_percent_a" type="number" min="1" max="99" value="50">
+              <span class="field-note">%</span>
+            </div>
+            <div class="config-pair">
+              <fieldset>
+                <legend>A 组检索配置</legend>
+                <label for="strategy-a">策略</label>
+                <select id="strategy-a" name="strategy_a">
+                  <option value="hybrid">混合检索 hybrid</option>
+                  <option value="lexical">关键词检索 lexical</option>
+                </select>
+                <label for="topk-a">TopK</label>
+                <input id="topk-a" name="topk_a" type="number" min="1" max="20" value="6">
+              </fieldset>
+              <fieldset>
+                <legend>B 组检索配置</legend>
+                <label for="strategy-b">策略</label>
+                <select id="strategy-b" name="strategy_b">
+                  <option value="lexical">关键词检索 lexical</option>
+                  <option value="hybrid">混合检索 hybrid</option>
+                </select>
+                <label for="topk-b">TopK</label>
+                <input id="topk-b" name="topk_b" type="number" min="1" max="20" value="6">
+              </fieldset>
+            </div>
+            <button class="button secondary" id="version-button" type="submit">切换配置版本</button>
+          </form>
+        </details>
+      </section>
+
+      <section class="card history-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">READBACK</p>
+            <h2>结果回读</h2>
+          </div>
+          <span id="history-count" class="hint-pill">—</span>
+        </div>
+        <p id="storage-path" class="footnote">JSON：—</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>组</th>
+                <th>问题</th>
+                <th>证据覆盖</th>
+                <th>质量</th>
+                <th>成本</th>
+                <th>耗时</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Go 1.24 标准库服务</span>
+      <span>会话分组稳定 · 版本化留存 · 原子 JSON 落盘</span>
+    </footer>
+  </div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
