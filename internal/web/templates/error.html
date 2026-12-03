@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  {{template "styles" .}}
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="shell">
+    <section class="panel" style="margin-top:8px">
+      <div class="eyebrow">HTTP {{.Status}}</div>
+      <h1 style="font-size:clamp(30px,4vw,48px)">{{.Title}}</h1>
+      <div class="failure-card"><span class="mono">{{.Message}}</span></div>
+      <a href="/">返回检索首页</a>
+    </section>
+  </main>
+</body>
+</html>

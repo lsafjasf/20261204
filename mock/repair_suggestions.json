@@ -1,0 +1,64 @@
+{
+  "failures": {
+    "unresolved": {
+      "label": "查询未解析",
+      "affected_stages": ["parse", "index_lookup", "authorize", "retrieve", "rerank"],
+      "suggested_actions": [
+        "检查查询字符串中的引号、括号和 AND/OR/NOT 运算符是否闭合且位置合法。",
+        "按诊断中的字符位置删除悬空运算符或补齐引号后重试。",
+        "在入口层记录脱敏后的原始查询和解析器错误码，避免只上报空结果。"
+      ],
+      "auto_fix": {
+        "query": "退款 流程"
+      }
+    },
+    "no_match": {
+      "label": "无匹配结果",
+      "affected_stages": ["parse", "retrieve", "rerank"],
+      "suggested_actions": [
+        "核对解析后的词项是否与索引词表、同义词或别名词典一致。",
+        "用更宽泛的关键词重试，并确认语料确实包含该业务主题。",
+        "若语料缺失，触发对应租户的索引重建或补录流程。"
+      ],
+      "auto_fix": {
+        "query": "退款"
+      }
+    },
+    "permission_denied": {
+      "label": "权限拒绝",
+      "affected_stages": ["index_lookup", "authorize", "retrieve", "rerank"],
+      "suggested_actions": [
+        "确认请求身份与目标索引租户 ACL 是否匹配，不要通过修改身份头绕过权限。",
+        "申请目标索引的租户授权，或改用当前身份可访问的公共索引。",
+        "审计拒绝事件时保留身份、索引和策略标识，但不要记录命中的文档内容。"
+      ],
+      "auto_fix": {
+        "index": "handbook-public"
+      }
+    },
+    "index_missing": {
+      "label": "索引缺失",
+      "affected_stages": ["index_lookup", "authorize", "retrieve", "rerank"],
+      "suggested_actions": [
+        "检查索引别名是否指向已发布索引，并确认索引状态不是 missing。",
+        "从最近的快照恢复索引，恢复完成后先做一条只读探针查询。",
+        "若索引已下线，修正请求中的索引名或切换到默认索引。"
+      ],
+      "auto_fix": {
+        "index": "handbook-v1"
+      }
+    },
+    "rerank_error": {
+      "label": "重排异常",
+      "affected_stages": ["rerank"],
+      "suggested_actions": [
+        "检查重排服务的健康状态、模型版本与输入候选数量。",
+        "确认重排分数中没有 NaN/Inf；异常时切到安全排序并保留失败证据。",
+        "修复后仅重跑 rerank 阶段，复用已经成功的解析、索引、鉴权和召回结果。"
+      ],
+      "auto_fix": {
+        "rerank_mode": "safe"
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>检索故障诊断台</title>
+  {{template "styles" .}}
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Retrieval fault lab</div>
+        <h1>让每一次检索失败<br>都可解释、可修复、可回读。</h1>
+        <p class="lede">五类故障分别给出可操作的证据和修复建议；阶段耗时与建议来自本地 mock。修复只重跑受影响阶段，历史证据与前后对照写入 JSON。</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{len .Faults}}</div>
+        <div class="stat-label">已保存故障证据</div>
+        <div class="button-row small">
+          <span class="badge warn">待修复 {{.ActiveCount}}</span>
+          <span class="badge good">已修复 {{.RepairedCount}}</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="section-title">
+          <h2>发起检索</h2>
+          <p>留空查询可验证“未解析”诊断</p>
+        </div>
+        <form method="post" action="/search" class="form-grid">
+          <div class="field wide">
+            <label for="query">查询语句</label>
+            <textarea id="query" name="query" placeholder="例如：退款 流程" spellcheck="false"></textarea>
+          </div>
+          <div class="field">
+            <label for="index">索引</label>
+            <input id="index" name="index" value="{{.DefaultIndex}}" list="index-names">
+            <datalist id="index-names">
+              {{range .IndexNames}}<option value="{{.}}">{{end}}
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="tenant">身份 / 租户</label>
+            <input id="tenant" name="tenant" value="{{.DefaultTenant}}" list="tenant-names">
+            <datalist id="tenant-names">
+              {{range .TenantNames}}<option value="{{.}}">{{end}}
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="rerank_mode">重排模式</label>
+            <select id="rerank_mode" name="rerank_mode">
+              <option value="auto">auto</option>
+              <option value="safe">safe</option>
+              <option value="force_error">force_error</option>
+            </select>
+          </div>
+          <button type="submit">运行检索</button>
+        </form>
+        <div class="notice" style="margin-top:16px">
+          成功检索只返回结果；失败检索会生成故障 ID，并保存原始失败证据。
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>一键复现场景</h2>
+          <p>由 <span class="mono">demo_scenarios.json</span> 驱动</p>
+        </div>
+        {{if .Scenarios}}
+        <div class="scenario-grid">
+          {{range .Scenarios}}
+          <form method="post" action="/search" class="scenario">
+            <h3>{{.Title}}</h3>
+            <p>{{.Description}}</p>
+            <input type="hidden" name="query" value="{{.Query}}">
+            <input type="hidden" name="index" value="{{.Index}}">
+            <input type="hidden" name="tenant" value="{{.Tenant}}">
+            <input type="hidden" name="rerank_mode" value="{{.RerankMode}}">
+            <button type="submit" class="ghost">运行</button>
+          </form>
+          {{end}}
+        </div>
+        {{else}}
+        <div class="empty">没有演示场景</div>
+        {{end}}
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:22px">
+      <div class="section-title">
+        <h2>故障记录</h2>
+        <p>点击进入可回读的故障页</p>
+      </div>
+      {{if .Faults}}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>故障</th>
+              <th>状态</th>
+              <th>原始分类 / 阶段</th>
+              <th>尝试</th>
+              <th>更新时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Faults}}
+            <tr>
+              <td><a class="mono" href="{{.URL}}">{{.ID}}</a></td>
+              <td><span class="badge {{.StatusClass}}">{{.StatusLabel}}</span></td>
+              <td>{{.KindLabel}}<div class="muted small">{{.StageLabel}}</div></td>
+              <td>{{.AttemptCount}}</td>
+              <td class="muted">{{.UpdatedText}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{else}}
+      <div class="empty">还没有故障记录。运行上方演示场景即可生成第一份证据。</div>
+      {{end}}
+    </section>
+
+    <section class="panel">
+      <div class="kv small">
+        <span class="k">阶段耗时来源</span>
+        <span class="mono file-path">{{.TimingSource}}</span>
+        <span class="k">修复建议来源</span>
+        <span class="mono file-path">{{.SuggestionSource}}</span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">Go 1.24 标准库实现 · 失败证据与修复对照持久化为 JSON · 不依赖外部检索服务</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "unresolved",
+    "title": "未解析查询",
+    "description": "未闭合引号导致查询解析失败",
+    "request": {
+      "query": "退款 \"流程",
+      "index": "handbook-v1",
+      "tenant": "acme",
+      "rerank_mode": "auto"
+    }
+  },
+  {
+    "id": "no-match",
+    "title": "无匹配结果",
+    "description": "词项不在当前索引语料中",
+    "request": {
+      "query": "量子纠缠 火星基地",
+      "index": "handbook-v1",
+      "tenant": "acme",
+      "rerank_mode": "auto"
+    }
+  },
+  {
+    "id": "permission-denied",
+    "title": "权限拒绝",
+    "description": "guest 身份无权访问租户私有索引",
+    "request": {
+      "query": "退款",
+      "index": "handbook-v1",
+      "tenant": "guest",
+      "rerank_mode": "auto"
+    }
+  },
+  {
+    "id": "index-missing",
+    "title": "索引缺失",
+    "description": "请求的报表索引尚未发布",
+    "request": {
+      "query": "退款",
+      "index": "reports-2025",
+      "tenant": "acme",
+      "rerank_mode": "auto"
+    }
+  },
+  {
+    "id": "rerank-error",
+    "title": "重排异常",
+    "description": "实验索引的重排服务产生 NaN 分数",
+    "request": {
+      "query": "退款",
+      "index": "handbook-shadow",
+      "tenant": "acme",
+      "rerank_mode": "auto"
+    }
+  }
+]

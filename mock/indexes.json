@@ -1,0 +1,89 @@
+{
+  "default_index": "handbook-v1",
+  "default_tenant": "acme",
+  "indexes": [
+    {
+      "name": "handbook-v1",
+      "title": "员工手册检索索引",
+      "status": "ready",
+      "allowed_tenants": ["acme", "demo"],
+      "rerank_mode": "healthy",
+      "documents": [
+        {
+          "id": "doc-refund",
+          "title": "退款流程与审批时限",
+          "body": "售后退款需要提交订单号，财务复核通过后原路退回。",
+          "terms": ["退款", "退款流程", "售后", "审批", "财务"]
+        },
+        {
+          "id": "doc-invoice",
+          "title": "发票申请与报销说明",
+          "body": "完成付款后可申请电子发票，报销时需附上审批单。",
+          "terms": ["发票", "报销", "申请", "审批单", "电子发票"]
+        },
+        {
+          "id": "doc-index",
+          "title": "索引与租户权限",
+          "body": "索引按租户授权，权限不足时应申请访问或改用公共索引。",
+          "terms": ["索引", "租户", "权限", "授权", "访问"]
+        }
+      ]
+    },
+    {
+      "name": "handbook-public",
+      "title": "公共帮助中心索引",
+      "status": "ready",
+      "allowed_tenants": ["*"],
+      "rerank_mode": "healthy",
+      "documents": [
+        {
+          "id": "public-refund",
+          "title": "公共退款流程",
+          "body": "公共帮助中心的退款指引，适用于所有已登录用户。",
+          "terms": ["退款", "退款流程", "售后", "公共", "帮助"]
+        },
+        {
+          "id": "public-invoice",
+          "title": "公共发票申请",
+          "body": "公共发票申请入口与常见报销问题。",
+          "terms": ["发票", "报销", "申请", "公共", "帮助"]
+        },
+        {
+          "id": "public-permission",
+          "title": "公共权限说明",
+          "body": "公共索引无需额外租户授权。",
+          "terms": ["权限", "授权", "公共索引", "租户"]
+        }
+      ]
+    },
+    {
+      "name": "handbook-shadow",
+      "title": "重排实验索引",
+      "status": "ready",
+      "allowed_tenants": ["acme"],
+      "rerank_mode": "faulty",
+      "documents": [
+        {
+          "id": "shadow-refund",
+          "title": "退款流程实验语料",
+          "body": "用于验证重排链路的退款流程语料。",
+          "terms": ["退款", "退款流程", "售后", "实验"]
+        },
+        {
+          "id": "shadow-invoice",
+          "title": "发票实验语料",
+          "body": "用于验证重排链路的发票语料。",
+          "terms": ["发票", "报销", "实验"]
+        }
+      ]
+    },
+    {
+      "name": "reports-2025",
+      "title": "年度报表索引",
+      "status": "missing",
+      "allowed_tenants": ["acme"],
+      "rerank_mode": "healthy",
+      "documents": []
+    }
+  ]
+}

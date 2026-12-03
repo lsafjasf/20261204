@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>检索成功</title>
+  {{template "styles" .}}
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="shell">
+    <section class="panel" style="margin-top:8px">
+      <div class="section-title">
+        <div>
+          <div class="eyebrow">Search completed</div>
+          <h1 style="font-size:clamp(30px,4vw,48px)">检索成功</h1>
+        </div>
+        <span class="badge good">成功</span>
+      </div>
+      <div class="kv small">
+        <span class="k">查询</span><span class="mono">{{.Attempt.Query}}</span>
+        <span class="k">索引 / 身份</span><span class="mono">{{.Attempt.Index}} / {{.Attempt.Tenant}}</span>
+        <span class="k">结果数量</span><span>{{.ResultCount}}</span>
+        <span class="k">阶段耗时</span><span class="mono">{{.Attempt.TotalStageMS}} ms</span>
+        <span class="k">尝试</span><span class="mono">{{.Attempt.ID}}</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>阶段耗时</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>阶段</th><th>状态</th><th>耗时</th><th>说明</th></tr></thead>
+          <tbody>
+            {{range .Attempt.Stages}}
+            <tr>
+              <td>{{.Label}}</td>
+              <td><span class="badge {{.StatusClass}}">{{.StatusLabel}}</span></td>
+              <td class="mono">{{.DurationMS}} ms</td>
+              <td>{{.Detail}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>结果</h2>
+      {{if .Attempt.Results}}
+      <div class="result-list">
+        {{range .Attempt.Results}}
+        <div class="result">
+          <span class="rank">{{.Rank}}</span><strong>{{.Title}}</strong>
+          <span class="muted small">score {{.Score}} · <span class="mono">{{.ID}}</span></span>
+          <div class="muted small">{{.Snippet}}</div>
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <div class="empty">没有结果。若发生异常，应进入故障页而不是成功页。</div>
+      {{end}}
+      <div class="button-row"><a class="badge reused" href="/">继续检索</a></div>
+    </section>
+  </main>
+</body>
+</html>

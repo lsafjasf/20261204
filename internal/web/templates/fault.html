@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>故障 {{.FaultID}}</title>
+  {{template "styles" .}}
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="shell">
+    <section class="section-title" style="margin-top:8px">
+      <div>
+        <div class="eyebrow">Fault evidence</div>
+        <h1 style="font-size:clamp(28px,4vw,46px);margin-bottom:8px">{{.FaultID}}</h1>
+        <div class="button-row" style="margin-top:0">
+          <span class="badge {{.StatusClass}}">{{.StatusLabel}}</span>
+          <span class="muted small">创建 {{.CreatedText}}</span>
+          <span class="muted small">更新 {{.UpdatedText}}</span>
+        </div>
+      </div>
+      <div class="button-row" style="margin:0">
+        <a class="badge reused" href="{{.EvidenceURL}}">证据 JSON</a>
+        <a class="badge reused" href="{{.ComparisonURL}}">对照 JSON</a>
+      </div>
+    </section>
+
+    <div class="metric-grid" style="margin-bottom:22px">
+      <div class="metric">
+        <div class="value">{{.Latest.TotalStageMS}} ms</div>
+        <div class="label">最新尝试的阶段耗时合计</div>
+      </div>
+      <div class="metric">
+        <div class="value">{{.Latest.RerunStageMS}} ms</div>
+        <div class="label">本次实际重跑阶段耗时</div>
+      </div>
+      <div class="metric">
+        <div class="value">{{.Latest.ReusedStageMS}} ms</div>
+        <div class="label">复用历史阶段耗时</div>
+      </div>
+    </div>
+
+    {{if .FocusFailure}}
+    <section class="failure-card">
+      <div class="section-title">
+        <div>
+          <div class="eyebrow">{{.FocusTitle}}</div>
+          <h2>{{.FocusFailure.Label}}</h2>
+        </div>
+        <span class="badge bad">{{.FocusFailure.StageLabel}}</span>
+      </div>
+      <p>{{.FocusFailure.Summary}}</p>
+      <div class="checks">
+        {{range .FocusFailure.Checks}}
+        <div class="check">
+          <span class="name">{{.Name}}</span>
+          <span class="mono">{{.Value}}</span>
+        </div>
+        {{end}}
+      </div>
+      <h3 style="margin-top:18px">可操作修复建议</h3>
+      <ol class="actions">
+        {{range .FocusFailure.Actions}}<li>{{.}}</li>{{end}}
+      </ol>
+      <div class="source-note">
+        受影响阶段：{{.FocusFailure.AffectedLabels}} · 建议来源：<span class="mono">{{.FocusFailure.SuggestionSource}}</span>
+      </div>
+    </section>
+    {{end}}
+
+    {{if .Repair}}
+    <section class="panel">
+      <div class="section-title">
+        <h2>执行修复</h2>
+        <p>只重跑 mock 声明的受影响阶段</p>
+      </div>
+      <div class="notice">
+        预计重跑：<strong>{{.Repair.RerunLabels}}</strong>。其余已成功阶段会直接复用，不重新访问索引或检索服务。
+      </div>
+      <form method="post" action="/faults/{{.FaultID}}/repair" class="form-grid" style="margin-top:16px">
+        <div class="field wide">
+          <label for="repair-query">修复后查询</label>
+          <textarea id="repair-query" name="query">{{.Repair.Query}}</textarea>
+        </div>
+        <div class="field">
+          <label for="repair-index">索引</label>
+          <input id="repair-index" name="index" value="{{.Repair.Index}}">
+        </div>
+        <div class="field">
+          <label for="repair-tenant">身份 / 租户</label>
+          <input id="repair-tenant" name="tenant" value="{{.Repair.Tenant}}">
+        </div>
+        <div class="field">
+          <label for="repair-rerank">重排模式</label>
+          <select id="repair-rerank" name="rerank_mode">
+            <option value="auto" {{if eq .Repair.RerankMode "auto"}}selected{{end}}>auto</option>
+            <option value="safe" {{if eq .Repair.RerankMode "safe"}}selected{{end}}>safe</option>
+            <option value="force_error" {{if eq .Repair.RerankMode "force_error"}}selected{{end}}>force_error</option>
+          </select>
+        </div>
+        <button type="submit">应用修复并重跑</button>
+      </form>
+      <p class="muted small" style="margin-bottom:0">表单已按本地 mock 的自动修复建议预填；仍可手动调整。修复前后的 attempt 都会保留。</p>
+    </section>
+    {{else}}
+    <div class="notice" style="margin-bottom:22px">当前最新尝试已成功，无需再次修复。原始失败证据仍保留在下方历史中。</div>
+    {{end}}
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>最新尝试与阶段耗时</h2>
+        <span class="badge {{.Latest.OutcomeClass}}">{{.Latest.OutcomeLabel}}</span>
+      </div>
+      <div class="kv small" style="margin-bottom:14px">
+        <span class="k">Attempt</span><span class="mono">{{.Latest.ID}}</span>
+        <span class="k">修复复跑范围</span><span>{{.Latest.RerunLabels}}</span>
+        <span class="k">历史复用范围</span><span>{{.Latest.ReusedLabels}}</span>
+        <span class="k">耗时来源</span><span class="mono file-path">{{.Latest.TimingSource}}</span>
+        {{if .Latest.FailureLabel}}
+        <span class="k">失败分类</span><span>{{.Latest.FailureLabel}} / {{.Latest.FailureStage}}</span>
+        {{end}}
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>阶段</th><th>状态</th><th>耗时</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            {{range .Latest.Stages}}
+            <tr>
+              <td>{{.Label}}</td>
+              <td><span class="badge {{.StatusClass}}">{{.StatusLabel}}</span></td>
+              <td class="mono">{{.DurationMS}} ms</td>
+              <td>
+                {{if .Error}}<span class="badge bad">错误</span> {{.Error}}{{else}}{{.Detail}}{{end}}
+                {{if .ReusedFrom}}<div class="muted small">复用自 <span class="mono">{{.ReusedFrom}}</span></div>{{end}}
+              </td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{if .Latest.Results}}
+      <h3 style="margin-top:18px">最新结果</h3>
+      <div class="result-list">
+        {{range .Latest.Results}}
+        <div class="result">
+          <span class="rank">{{.Rank}}</span><strong>{{.Title}}</strong>
+          <span class="muted small">score {{.Score}} · <span class="mono">{{.ID}}</span></span>
+          <div class="muted small">{{.Snippet}}</div>
+        </div>
+        {{end}}
+      </div>
+      {{end}}
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>修复前后对照</h2>
+        <p>对照文件：<span class="mono file-path">{{.ComparisonFile}}</span></p>
+      </div>
+      {{if .Comparisons}}
+        {{range .Comparisons}}
+        <article class="comparison">
+          <div class="comparison-head">
+            <div>
+              <strong class="mono">{{.ID}}</strong>
+              <div class="muted small">{{.CreatedText}}</div>
+            </div>
+            <span class="badge {{.ResolvedClass}}">{{.ResolvedLabel}}</span>
+          </div>
+          <div class="versus">
+            <div class="side">
+              <div class="eyebrow">Before</div>
+              <h3>{{.BeforeFailure}}</h3>
+              <p class="muted small">尝试 {{.BeforeAttemptID}}</p>
+              <div>结果 <span class="badge bad">{{.BeforeOutcome}}</span></div>
+              <div class="mono">阶段合计 {{.BeforeTotalMS}} ms</div>
+            </div>
+            <div class="side">
+              <div class="eyebrow">After</div>
+              <h3>{{.AfterFailure}}</h3>
+              <p class="muted small">尝试 {{.AfterAttemptID}}</p>
+              <div>结果 <span class="badge {{if eq .AfterOutcome "成功"}}good{{else}}bad{{end}}">{{.AfterOutcome}}</span></div>
+              <div class="mono">阶段合计 {{.AfterTotalMS}} ms <span class="muted">({{.DeltaTotalText}})</span></div>
+            </div>
+          </div>
+          <div class="kv small" style="margin-bottom:12px">
+            <span class="k">实际重跑</span><span>{{.RerunLabels}}</span>
+            <span class="k">直接复用</span><span>{{.ReusedLabels}}</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>阶段</th><th>Before</th><th>After</th><th>耗时变化</th></tr>
+              </thead>
+              <tbody>
+                {{range .StageDeltas}}
+                <tr>
+                  <td>{{.Label}} {{if .Rerun}}<span class="badge bad">重跑</span>{{else if .Reused}}<span class="badge reused">复用</span>{{end}}</td>
+                  <td><span class="badge {{if eq .BeforeStatusLabel "失败"}}bad{{else}}muted{{end}}">{{.BeforeStatusLabel}}</span> <span class="mono">{{.BeforeMS}} ms</span></td>
+                  <td><span class="badge {{if eq .AfterStatusLabel "已执行"}}good{{else if eq .AfterStatusLabel "失败"}}bad{{else if eq .AfterStatusLabel "已复用"}}reused{{else}}muted{{end}}">{{.AfterStatusLabel}}</span> <span class="mono">{{.AfterMS}} ms</span></td>
+                  <td class="mono">{{.DeltaText}}</td>
+                </tr>
+                {{end}}
+              </tbody>
+            </table>
+          </div>
+        </article>
+        {{end}}
+      {{else}}
+      <div class="empty">还没有修复对照。执行上方修复后会生成 before/after JSON 记录。</div>
+      {{end}}
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>历史尝试</h2>
+        <p>旧 attempt 只追加，不允许修改或删除</p>
+      </div>
+      {{range .History}}
+      <article class="attempt">
+        <div class="attempt-head">
+          <span class="badge {{.OutcomeClass}}">{{.OutcomeLabel}}</span>
+          <strong>{{.KindLabel}}</strong>
+          <span class="muted small">#{{.Sequence}}</span>
+          <span class="id">{{.ID}}</span>
+          <span class="muted small">{{.CreatedText}}</span>
+        </div>
+        <div class="kv small" style="margin-top:12px">
+          <span class="k">查询</span><span class="mono">{{.Query}}</span>
+          <span class="k">索引 / 身份</span><span class="mono">{{.Index}} / {{.Tenant}}</span>
+          <span class="k">重排模式</span><span class="mono">{{.RerankMode}}</span>
+          <span class="k">重跑 / 复用</span><span>{{.RerunLabels}} / {{.ReusedLabels}}</span>
+          <span class="k">耗时</span><span>合计 {{.TotalStageMS}} ms · 重跑 {{.RerunStageMS}} ms · 复用 {{.ReusedStageMS}} ms</span>
+          {{if .FailureLabel}}<span class="k">失败</span><span>{{.FailureLabel}} / {{.FailureStage}} — {{.FailureSummary}}</span>{{end}}
+        </div>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>阶段</th><th>状态</th><th>耗时</th><th>证据</th></tr></thead>
+            <tbody>
+              {{range .Stages}}
+              <tr>
+                <td>{{.Label}}</td>
+                <td><span class="badge {{.StatusClass}}">{{.StatusLabel}}</span></td>
+                <td class="mono">{{.DurationMS}} ms</td>
+                <td>{{if .Error}}{{.Error}}{{else}}{{.Detail}}{{end}}</td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+      </article>
+      {{end}}
+    </section>
+
+    <section class="panel">
+      <div class="kv small">
+        <span class="k">失败证据文件</span>
+        <span class="mono file-path">{{.EvidenceFile}}</span>
+        <span class="k">修复对照文件</span>
+        <span class="mono file-path">{{.ComparisonFile}}</span>
+        <span class="k">回读接口</span>
+        <span><a href="{{.EvidenceURL}}">{{.EvidenceURL}}</a> · <a href="{{.ComparisonURL}}">{{.ComparisonURL}}</a></span>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">历史失败证据已保留；刷新或重启服务后仍可从 JSON 回读本页。</div></footer>
+</body>
+</html>

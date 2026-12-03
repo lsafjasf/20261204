@@ -1,0 +1,19 @@
+{
+  "stages": {
+    "parse": {
+      "duration_ms": 4
+    },
+    "index_lookup": {
+      "duration_ms": 7
+    },
+    "authorize": {
+      "duration_ms": 3
+    },
+    "retrieve": {
+      "duration_ms": 28
+    },
+    "rerank": {
+      "duration_ms": 21
+    }
+  }
+}
