@@ -1,0 +1,11 @@
+# 构建产物
+/agentrouter
+/bin/
+*.exe
+
+# 临时文件
+*.tmp
+.switch_records-*.tmp
+
+# 本地环境
+.env

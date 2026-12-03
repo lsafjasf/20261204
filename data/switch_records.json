@@ -1,0 +1,148 @@
+[
+  {
+    "id": "SW-20261203-205459-7f90613e",
+    "receipt": {
+      "receipt_id": "RCPT-20261203-205459-1c870086",
+      "record_id": "SW-20261203-205459-7f90613e",
+      "algorithm": "sha256",
+      "checksum": "sha256:aa96212f5a4978dd5d99e439766a3cd2f5141f2e41aafb8ed01ad67ef06e637b",
+      "issued_at": "2026-12-03T20:54:59.131831099Z",
+      "actor": "router-layer"
+    },
+    "status": "completed",
+    "task": {
+      "id": "TASK-INV-20261204-001",
+      "type": "invoice_processing",
+      "title": "发票处理"
+    },
+    "from_agent_id": "agent-delta",
+    "to_agent_id": "agent-beta",
+    "switch_reason": {
+      "code": "health_degraded",
+      "detail": "Delta 健康度 0.32、延迟 2100ms，路由按成本与健康度切换至 Beta"
+    },
+    "handoff_context": {
+      "task_id": "TASK-INV-20261204-001",
+      "task_type": "invoice_processing",
+      "phase": "invoice_validation",
+      "checkpoint": {
+        "batch": "B-07",
+        "invoice_id": "INV-2026-001",
+        "total": 5,
+        "validated": 3
+      },
+      "variables": {
+        "invoice_id": "INV-2026-001"
+      },
+      "notes": "保留未完成状态，由 Beta 按检查点续作"
+    },
+    "unfinished_actions": [
+      {
+        "id": "ACT-INV-01",
+        "task_id": "TASK-INV-20261204-001",
+        "title": "开具发票 INV-2026-001（写入账单）",
+        "kind": "side_effect",
+        "side_effect_key": "billing:invoice:INV-2026-001",
+        "status": "in_progress",
+        "progress": 0.6,
+        "detail": "抬头与税号已校验，待提交开票",
+        "owner_agent_id": "agent-beta",
+        "transfer_record_id": "SW-20261203-205459-7f90613e",
+        "created_at": "2026-12-03T20:54:59.131831099Z",
+        "updated_at": "2026-12-03T20:54:59.131831099Z"
+      },
+      {
+        "id": "ACT-INV-02",
+        "task_id": "TASK-INV-20261204-001",
+        "title": "推送开票结果给客户",
+        "kind": "waiting",
+        "status": "pending",
+        "progress": 0,
+        "detail": "依赖 ACT-INV-01 完成",
+        "owner_agent_id": "agent-beta",
+        "transfer_record_id": "SW-20261203-205459-7f90613e",
+        "created_at": "2026-12-03T20:54:59.131831099Z",
+        "updated_at": "2026-12-03T20:54:59.131831099Z"
+      }
+    ],
+    "side_effects": [
+      {
+        "key": "billing:invoice:INV-2026-001",
+        "owner_agent_id": "agent-beta",
+        "fencing_token": 1,
+        "status": "transferred",
+        "acquired_at": "2026-12-04T04:54:59.131912121+08:00"
+      }
+    ],
+    "routing": {
+      "task_id": "TASK-INV-20261204-001",
+      "task_type": "invoice_processing",
+      "selected_agent_id": "agent-beta",
+      "weights": {
+        "capability": 0.4,
+        "permission": 0.25,
+        "cost": 0.15,
+        "health": 0.2
+      },
+      "candidates": [
+        {
+          "agent_id": "agent-beta",
+          "agent_name": "Beta 性价比执行器",
+          "eligible": true,
+          "capability_score": 0.94,
+          "permission_score": 1,
+          "cost_score": 1,
+          "health_score": 0.88,
+          "total_score": 95.2,
+          "sample_count": 81,
+          "success_rate": 0.94,
+          "avg_latency_ms": 510,
+          "cost_per_run": 7,
+          "health": 0.88
+        },
+        {
+          "agent_id": "agent-alpha",
+          "agent_name": "Alpha 通用执行器",
+          "eligible": true,
+          "capability_score": 0.97,
+          "permission_score": 1,
+          "cost_score": 0.56,
+          "health_score": 0.95,
+          "total_score": 91.2,
+          "sample_count": 42,
+          "success_rate": 0.97,
+          "avg_latency_ms": 820,
+          "cost_per_run": 12.5,
+          "health": 0.95
+        },
+        {
+          "agent_id": "agent-delta",
+          "agent_name": "Delta 老旧执行器",
+          "eligible": false,
+          "ineligible_reason": "已排除（切换来源/现任执行者）",
+          "capability_score": 0,
+          "permission_score": 0,
+          "cost_score": 0,
+          "health_score": 0.32,
+          "total_score": 0,
+          "health": 0.32
+        },
+        {
+          "agent_id": "agent-gamma",
+          "agent_name": "Gamma 高质量专家",
+          "eligible": false,
+          "ineligible_reason": "无该任务类型的本地 mock 能力样本",
+          "capability_score": 0,
+          "permission_score": 0,
+          "cost_score": 0,
+          "health_score": 0.99,
+          "total_score": 0,
+          "health": 0.99
+        }
+      ],
+      "mock_source": "local-mock"
+    },
+    "created_at": "2026-12-03T20:54:59.131831099Z",
+    "completed_at": "2026-12-03T20:54:59.131831099Z"
+  }
+]

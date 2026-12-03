@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>切换记录回执 · {{if .Record}}{{.Record.ID}}{{else}}未找到{{end}}</title>
+<style>
+  :root { --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#2563eb; --ok:#15803d; --okbg:#dcfce7; --warn:#b45309; --warnbg:#fef3c7; --bad:#b91c1c; --badbg:#fee2e2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:#f1f5f9; color:var(--ink); }
+  header.top { background:linear-gradient(120deg,#0f172a,#1e3a8a); color:#fff; padding:22px 28px; }
+  header.top a { color:#bfdbfe; text-decoration:none; font-size:14px; }
+  header.top h1 { margin:6px 0 4px; font-size:22px; }
+  header.top p { margin:0; color:#cbd5e1; font-size:13px; }
+  .wrap { max-width:1080px; margin:24px auto; padding:0 20px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:18px; box-shadow:0 1px 3px rgba(15,23,42,.06); }
+  .card h2 { margin:0 0 14px; font-size:16px; display:flex; align-items:center; gap:8px; }
+  .receipt-hero { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; }
+  .receipt-id { font-size:20px; font-weight:700; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  .badge.ok { background:var(--okbg); color:var(--ok); }
+  .badge.bad { background:var(--badbg); color:var(--bad); }
+  .badge.info { background:#dbeafe; color:#1d4ed8; }
+  .badge.muted { background:#f1f5f9; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px 20px; }
+  .kv dt { font-size:12px; color:var(--muted); margin-bottom:2px; }
+  .kv dd { margin:0 0 10px; font-size:14px; word-break:break-all; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; background:#f8fafc; border:1px solid var(--line); border-radius:6px; padding:2px 6px; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; background:#f8fafc; }
+  tr:last-child td { border-bottom:none; }
+  .bar { height:7px; background:#e2e8f0; border-radius:99px; overflow:hidden; min-width:90px; }
+  .bar > i { display:block; height:100%; background:var(--brand); }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+  .btn { appearance:none; border:1px solid var(--brand); background:var(--brand); color:#fff; border-radius:9px; padding:9px 16px; font-size:14px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn.ghost { background:#fff; color:var(--brand); }
+  .btn:disabled { opacity:.6; cursor:wait; }
+  #verifyResult { font-size:13px; margin-top:12px; white-space:pre-wrap; }
+  .empty { color:var(--muted); font-size:14px; padding:8px 0; }
+  .reason-detail { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:10px 14px; font-size:14px; margin-top:8px; }
+  .mapbox { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+  .mapbox dl { display:grid; grid-template-columns:140px 1fr; gap:4px 12px; margin:0; font-size:13px; }
+  .mapbox dt { color:var(--muted); } .mapbox dd { margin:0; word-break:break-all; }
+  .flow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:14px; font-weight:600; }
+  .arrow { color:var(--brand); font-size:18px; }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:26px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="/">← 返回路由切换控制台</a>
+  <h1>代理切换记录与回执</h1>
+  <p>路由层 · 结构化上下文交接 · 副作用租约互斥 · JSON 持久化</p>
+</header>
+<main class="wrap">
+{{if .NotFound}}
+  <section class="card">
+    <h2>记录不存在</h2>
+    <p class="empty">没有找到该切换记录，它可能尚未生成或存储文件已被重置。</p>
+    <div class="actions"><a class="btn" href="/">回到控制台发起切换</a></div>
+  </section>
+{{else}}
+{{$r := .Record}}
+  <section class="card">
+    <div class="receipt-hero">
+      <div>
+        <div class="receipt-id">{{$r.Receipt.ReceiptID}}</div>
+        <div style="margin-top:8px">
+          {{if .Valid}}<span class="badge ok">✓ 回执校验通过</span>{{else}}<span class="badge bad">✗ 回执校验失败</span>{{end}}
+          <span class="badge info">记录 {{$r.ID}}</span>
+          <span class="badge muted">状态 {{$r.Status}}</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="verifyBtn" type="button">校验回执摘要</button>
+        <a class="btn ghost" href="/api/switches/{{$r.ID}}">查看 JSON</a>
+        <a class="btn ghost" href="/">继续切换</a>
+      </div>
+    </div>
+    <div id="verifyResult"></div>
+    <dl class="kv grid" style="margin-top:16px">
+      <div><dt>签发时间 (UTC)</dt><dd>{{$r.Receipt.IssuedAt.Format "2006-01-02 15:04:05"}}</dd></div>
+      <div><dt>记录创建时间</dt><dd>{{$r.CreatedAt.Format "2006-01-02 15:04:05"}}</dd></div>
+      <div><dt>摘要算法</dt><dd>{{$r.Receipt.Algorithm}}</dd></div>
+      <div><dt>签发方</dt><dd>{{$r.Receipt.Actor}}</dd></div>
+      <div style="grid-column:1/-1"><dt>回执校验和（记录内容 SHA-256）</dt><dd><code id="checksumText">{{$r.Receipt.Checksum}}</code></dd></div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>切换路径与原因</h2>
+    <div class="flow">
+      <span class="badge muted">{{$r.FromAgentID}}</span>
+      <span class="arrow">→</span>
+      <span class="badge ok">{{$r.ToAgentID}}</span>
+      <span style="color:var(--muted);font-weight:400">任务 <code>{{$r.Task.ID}}</code> · 类型 <code>{{$r.Task.Type}}</code></span>
+    </div>
+    <dl class="kv grid" style="margin-top:14px">
+      <div><dt>切换原因代码</dt><dd><span class="badge warn" style="background:var(--warnbg);color:var(--warn)">{{$r.Reason.Code}}</span></dd></div>
+      <div style="grid-column:1/-1"><dt>切换原因明细（已随 JSON 保存）</dt><dd><div class="reason-detail">{{$r.Reason.Detail}}</div></dd></div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>结构化交接上下文</h2>
+    <dl class="kv grid">
+      <div><dt>当前阶段</dt><dd>{{$r.Context.Phase}}</dd></div>
+      <div><dt>任务类型</dt><dd>{{$r.Context.TaskType}}</dd></div>
+    </dl>
+    {{with $r.Context.Checkpoint}}
+    <div class="mapbox" style="margin-bottom:10px"><dl>
+      {{range $k, $v := .}}<dt>{{$k}}</dt><dd>{{$v}}</dd>{{end}}
+    </dl></div>
+    {{end}}
+    {{with $r.Context.Variables}}
+    <div class="mapbox" style="margin-bottom:10px"><dl>
+      {{range $k, $v := .}}<dt>{{$k}}</dt><dd>{{$v}}</dd>{{end}}
+    </dl></div>
+    {{end}}
+    {{with $r.Context.Notes}}<div class="reason-detail">{{.}}</div>{{end}}
+  </section>
+
+  <section class="card">
+    <h2>未完成动作（已随切换保留并转交） · {{len $r.UnfinishedActions}}</h2>
+    <table>
+      <thead><tr><th>动作</th><th>状态/进度</th><th>副作用键</th><th>新负责人</th><th>说明</th></tr></thead>
+      <tbody>
+      {{range $a := $r.UnfinishedActions}}
+        <tr>
+          <td><strong>{{$a.Title}}</strong><br><code>{{$a.ID}}</code>{{if $a.Kind}} <span class="badge muted">{{$a.Kind}}</span>{{end}}</td>
+          <td><span class="badge {{if eq $a.Status "in_progress"}}info{{else if eq $a.Status "blocked"}}bad{{else}}muted{{end}}">{{$a.Status}}</span>
+              <div class="bar" style="margin-top:6px"><i style="width:{{pct $a.Progress}}%"></i></div>
+              <small>{{pct $a.Progress}}%</small></td>
+          <td>{{if $a.SideEffectKey}}<code>{{$a.SideEffectKey}}</code>{{else}}<span class="empty">无副作用</span>{{end}}</td>
+          <td><span class="badge ok">{{$a.OwnerAgentID}}</span></td>
+          <td>{{$a.Detail}}</td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>副作用租约（同一副作用仅一个代理负责） · {{len $r.SideEffects}}</h2>
+    {{if $r.SideEffects}}
+    <table>
+      <thead><tr><th>副作用键</th><th>当前负责人</th><th>栅栏令牌</th><th>交接状态</th><th>租约时间 (UTC)</th></tr></thead>
+      <tbody>
+      {{range $l := $r.SideEffects}}
+        <tr>
+          <td><code>{{$l.Key}}</code></td>
+          <td><span class="badge ok">{{$l.OwnerAgentID}}</span></td>
+          <td class="mono">fence-{{$l.FencingToken}}</td>
+          <td><span class="badge info">{{$l.Status}}</span></td>
+          <td>{{$l.AcquiredAt.Format "2006-01-02 15:04:05"}}</td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+    {{else}}<p class="empty">本次切换的动作不包含外部副作用键，无需租约互斥。</p>{{end}}
+  </section>
+
+  {{with $r.Routing}}
+  <section class="card">
+    <h2>路由评分留痕（{{.MockSource}}）</h2>
+    <table>
+      <thead><tr><th>执行者</th><th>合格</th><th>能力</th><th>权限</th><th>成本</th><th>健康</th><th>总分</th><th>备注</th></tr></thead>
+      <tbody>
+      {{range $c := .Candidates}}
+        <tr {{if eq $c.AgentID $.Record.ToAgentID}}style="background:#f0fdf4"{{end}}>
+          <td><strong>{{$c.AgentName}}</strong><br><code>{{$c.AgentID}}</code></td>
+          <td>{{if $c.Eligible}}<span class="badge ok">可选</span>{{else}}<span class="badge bad">排除</span>{{end}}</td>
+          <td>{{printf "%.2f" $c.CapabilityScore}}</td>
+          <td>{{printf "%.2f" $c.PermissionScore}}</td>
+          <td>{{printf "%.2f" $c.CostScore}}</td>
+          <td>{{printf "%.2f" $c.HealthScore}}</td>
+          <td><strong>{{printf "%.1f" $c.TotalScore}}</strong></td>
+          <td>{{$c.IneligibleReason}}</td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+  </section>
+  {{end}}
+{{end}}
+  <p class="foot">Go 1.24 标准库 · net/http · 记录文件 data/switch_records.json · 能力样本来自本地 mock</p>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById('verifyBtn');
+  if (!btn) return;
+  var id = {{if .Record}}{{printf "%q" .Record.ID}}{{else}}""{{end}};
+  var out = document.getElementById('verifyResult');
+  btn.addEventListener('click', function () {
+    btn.disabled = true; btn.textContent = '校验中…';
+    fetch('/api/switches/' + encodeURIComponent(id) + '/verify')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        out.textContent = d.valid
+          ? '✓ 回执有效：服务端重算 SHA-256 与回执校验和一致（' + d.expected_checksum + '）'
+          : '✗ 回执无效：记录内容与回执摘要不一致';
+        out.style.color = d.valid ? '#15803d' : '#b91c1c';
+      })
+      .catch(function (e) { out.textContent = '校验请求失败: ' + e; out.style.color = '#b91c1c'; })
+      .finally(function () { btn.disabled = false; btn.textContent = '校验回执摘要'; });
+  });
+})();
+</script>
+</body>
+</html>
