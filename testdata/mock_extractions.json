@@ -1,0 +1,53 @@
+{
+  "call_id": "call-20261204-001",
+  "blocks": [
+    {
+      "id": "blk-system",
+      "source": {"kind": "system_prompt", "ref": "prompts/system/v3.md"},
+      "priority": 100,
+      "version": 3,
+      "content": "You are a careful assistant. 请严格遵守审计要求。",
+      "sensitive": false
+    },
+    {
+      "id": "blk-user",
+      "source": {"kind": "user_message", "ref": "sessions/7f3a/current"},
+      "priority": 80,
+      "version": 1,
+      "content": "帮我总结本周的用户反馈并给出改进建议。",
+      "sensitive": false
+    },
+    {
+      "id": "blk-profile",
+      "source": {"kind": "user_profile", "ref": "users/uid-99173/profile"},
+      "priority": 60,
+      "version": 2,
+      "content": "用户偏好：简洁中文回答，关注可执行建议。",
+      "sensitive": true
+    },
+    {
+      "id": "blk-history",
+      "source": {"kind": "conversation_history", "ref": "sessions/7f3a/events"},
+      "priority": 40,
+      "version": 5,
+      "content": "历史对话很长，包含多轮关于部署、回滚和监控的讨论，需要占用较多上下文空间。",
+      "sensitive": false
+    },
+    {
+      "id": "blk-secret",
+      "source": {"kind": "credential_note", "ref": "vault/team-a/key-42"},
+      "priority": 20,
+      "version": 1,
+      "content": "内部密钥轮换说明，仅供本次调用参考。",
+      "sensitive": true
+    },
+    {
+      "id": "blk-doc",
+      "source": {"kind": "knowledge_doc", "ref": "docs/runbook/incident.md"},
+      "priority": 50,
+      "version": 4,
+      "content": "故障演练 Runbook：先止血，再定位，最后复盘。",
+      "sensitive": false
+    }
+  ]
+}

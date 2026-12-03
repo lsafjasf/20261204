@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "block_id": "blk-history",
+      "action": "compress",
+      "new_content": "历史对话摘要：涉及部署、回滚与监控讨论。",
+      "reason": "token budget exceeded"
+    },
+    {
+      "block_id": "blk-secret",
+      "action": "replace",
+      "new_content": "（已替换）凭据信息由密钥服务按需注入。",
+      "reason": "sensitive content must not leave boundary"
+    }
+  ]
+}
