@@ -1,0 +1,113 @@
+{
+  "indexes": ["kb-cn", "kb-eu", "kb-archive"],
+  "documents": [
+    {
+      "docId": "A-zh-2",
+      "lineageId": "L-100",
+      "translationGroupId": "T-100",
+      "contentHash": "hash-a-v2-zh",
+      "version": "2.0",
+      "lang": "zh",
+      "title": "分布式系统一致性指南（第2版）",
+      "indexSource": "kb-cn",
+      "score": 0.95,
+      "location": "s3://kb/a/zh/2.0"
+    },
+    {
+      "docId": "A-zh-2-copy",
+      "lineageId": "L-100",
+      "translationGroupId": "T-100",
+      "contentHash": "hash-a-v2-zh",
+      "version": "2.0",
+      "lang": "zh",
+      "title": "分布式系统一致性指南（第2版）",
+      "indexSource": "kb-eu",
+      "score": 0.91,
+      "location": "s3://kb-eu/mirror/a/zh/2.0"
+    },
+    {
+      "docId": "A-en-2",
+      "lineageId": "L-100",
+      "translationGroupId": "T-100",
+      "contentHash": "hash-a-v2-en",
+      "version": "2.0",
+      "lang": "en",
+      "title": "Distributed Consistency Guide (2nd Edition)",
+      "indexSource": "kb-eu",
+      "score": 0.93,
+      "location": "s3://kb-eu/a/en/2.0"
+    },
+    {
+      "docId": "A-zh-1",
+      "lineageId": "L-100",
+      "translationGroupId": "T-100",
+      "contentHash": "hash-a-v1-zh",
+      "version": "1.0",
+      "lang": "zh",
+      "title": "分布式系统一致性指南（第1版）",
+      "indexSource": "kb-archive",
+      "score": 0.7,
+      "location": "s3://kb-archive/a/zh/1.0"
+    },
+    {
+      "docId": "B-en-3",
+      "lineageId": "L-200",
+      "translationGroupId": "T-200",
+      "contentHash": "hash-b-v3-en",
+      "version": "3.1",
+      "lang": "en",
+      "title": "Stream Processing Patterns",
+      "indexSource": "kb-eu",
+      "score": 0.88,
+      "location": "s3://kb-eu/b/en/3.1"
+    },
+    {
+      "docId": "B-zh-3",
+      "lineageId": "L-200",
+      "translationGroupId": "T-200",
+      "contentHash": "hash-b-v3-zh",
+      "version": "3.1",
+      "lang": "zh",
+      "title": "流处理模式",
+      "indexSource": "kb-cn",
+      "score": 0.86,
+      "location": "s3://kb/b/zh/3.1"
+    },
+    {
+      "docId": "B-en-2",
+      "lineageId": "L-200",
+      "translationGroupId": "T-200",
+      "contentHash": "hash-b-v2-en",
+      "version": "2.4",
+      "lang": "en",
+      "title": "Stream Processing Patterns",
+      "indexSource": "kb-archive",
+      "score": 0.65,
+      "location": "s3://kb-archive/b/en/2.4"
+    },
+    {
+      "docId": "C-zh-1",
+      "lineageId": "L-300",
+      "translationGroupId": "",
+      "contentHash": "hash-c-v1-zh",
+      "version": "1.2",
+      "lang": "zh",
+      "title": "向量检索工程实践",
+      "indexSource": "kb-cn",
+      "score": 0.82,
+      "location": "s3://kb/c/zh/1.2"
+    },
+    {
+      "docId": "C-zh-1-mirror",
+      "lineageId": "L-300",
+      "translationGroupId": "",
+      "contentHash": "hash-c-v1-zh",
+      "version": "1.2",
+      "lang": "zh",
+      "title": "向量检索工程实践",
+      "indexSource": "kb-archive",
+      "score": 0.8,
+      "location": "s3://kb-archive/mirror/c/zh/1.2"
+    }
+  ]
+}

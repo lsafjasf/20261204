@@ -1,0 +1,58 @@
+{
+  "records": [
+    {
+      "evidenceId": "ev-a-zh-2",
+      "docId": "A-zh-2",
+      "lineageId": "L-100",
+      "lang": "zh",
+      "snippet": "第2版补充了 Raft 与 Paxos 的工程化对比，并给出多数据中心部署建议。",
+      "score": 0.96
+    },
+    {
+      "evidenceId": "ev-a-en-2",
+      "docId": "A-en-2",
+      "lineageId": "L-100",
+      "lang": "en",
+      "snippet": "The 2nd edition adds an engineering comparison of Raft and Paxos with multi-datacenter guidance.",
+      "score": 0.9
+    },
+    {
+      "evidenceId": "ev-a-zh-1",
+      "docId": "A-zh-1",
+      "lineageId": "L-100",
+      "lang": "zh",
+      "snippet": "第1版仅覆盖单数据中心的一致性协议基础。",
+      "score": 0.72
+    },
+    {
+      "evidenceId": "ev-b-en-3",
+      "docId": "B-en-3",
+      "lineageId": "L-200",
+      "lang": "en",
+      "snippet": "Version 3.1 introduces exactly-once sinks and back-pressure tuning patterns.",
+      "score": 0.89
+    },
+    {
+      "evidenceId": "ev-b-zh-3",
+      "docId": "B-zh-3",
+      "lineageId": "L-200",
+      "lang": "zh",
+      "snippet": "3.1 版本新增精确一次写入下游与反压调优模式。",
+      "score": 0.87
+    },
+    {
+      "evidenceId": "ev-c-zh",
+      "docId": "C-zh-1",
+      "lineageId": "L-300",
+      "lang": "zh",
+      "snippet": "总结了 HNSW 与 IVF 索引在百万级向量下的召回与延迟权衡。",
+      "score": 0.84
+    }
+  ],
+  "fallback": {
+    "evidenceId": "ev-fallback",
+    "docId": "",
+    "snippet": "暂无针对性证据，返回通用摘要。",
+    "score": 0.0
+  }
+}
