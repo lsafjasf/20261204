@@ -1,0 +1,8 @@
+# Runtime state written by budgetd.
+/data/overlimit.json
+/data/tokenizer-cache.json
+
+# Local build/coverage output.
+/bin/
+*.out
+coverage.txt

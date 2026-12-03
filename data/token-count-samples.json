@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-03T17:55:46.488393441Z",
+  "source": "mockprovider:local",
+  "samples": [
+    {
+      "id": "anthropic/claude-sonnet-4/ascii",
+      "model": "anthropic/claude-sonnet-4",
+      "provider": "anthropic",
+      "text": "Explain context windows in one useful sentence.",
+      "tokenizer_id": "anthropic-claude-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 19,
+        "bytes": 47,
+        "runes": 47
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "anthropic/claude-sonnet-4/mixed-cjk",
+      "model": "anthropic/claude-sonnet-4",
+      "provider": "anthropic",
+      "text": "模型接入层需要在北京时间下稳定计算预算。",
+      "tokenizer_id": "anthropic-claude-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 20,
+        "bytes": 60,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "anthropic/claude-sonnet-4/code",
+      "model": "anthropic/claude-sonnet-4",
+      "provider": "anthropic",
+      "text": "func budget(input int, window int) bool { return input \u003c window }",
+      "tokenizer_id": "anthropic-claude-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 31,
+        "bytes": 65,
+        "runes": 65
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "anthropic/claude-sonnet-4/emoji",
+      "model": "anthropic/claude-sonnet-4",
+      "provider": "anthropic",
+      "text": "Deploy status: 🚀 ✅ 🔒",
+      "tokenizer_id": "anthropic-claude-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 15,
+        "bytes": 28,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "google/gemini-2.5-pro/ascii",
+      "model": "google/gemini-2.5-pro",
+      "provider": "google",
+      "text": "Explain context windows in one useful sentence.",
+      "tokenizer_id": "google-gemini-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 18,
+        "bytes": 47,
+        "runes": 47
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "google/gemini-2.5-pro/mixed-cjk",
+      "model": "google/gemini-2.5-pro",
+      "provider": "google",
+      "text": "模型接入层需要在北京时间下稳定计算预算。",
+      "tokenizer_id": "google-gemini-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 11,
+        "bytes": 60,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "google/gemini-2.5-pro/code",
+      "model": "google/gemini-2.5-pro",
+      "provider": "google",
+      "text": "func budget(input int, window int) bool { return input \u003c window }",
+      "tokenizer_id": "google-gemini-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 27,
+        "bytes": 65,
+        "runes": 65
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "google/gemini-2.5-pro/emoji",
+      "model": "google/gemini-2.5-pro",
+      "provider": "google",
+      "text": "Deploy status: 🚀 ✅ 🔒",
+      "tokenizer_id": "google-gemini-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 10,
+        "bytes": 28,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "local/mock-small/ascii",
+      "model": "local/mock-small",
+      "provider": "local",
+      "text": "Explain context windows in one useful sentence.",
+      "tokenizer_id": "local-mock-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 19,
+        "bytes": 47,
+        "runes": 47
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "local/mock-small/mixed-cjk",
+      "model": "local/mock-small",
+      "provider": "local",
+      "text": "模型接入层需要在北京时间下稳定计算预算。",
+      "tokenizer_id": "local-mock-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 11,
+        "bytes": 60,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "local/mock-small/code",
+      "model": "local/mock-small",
+      "provider": "local",
+      "text": "func budget(input int, window int) bool { return input \u003c window }",
+      "tokenizer_id": "local-mock-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 33,
+        "bytes": 65,
+        "runes": 65
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "local/mock-small/emoji",
+      "model": "local/mock-small",
+      "provider": "local",
+      "text": "Deploy status: 🚀 ✅ 🔒",
+      "tokenizer_id": "local-mock-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 15,
+        "bytes": 28,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "local/mock-tiny/ascii",
+      "model": "local/mock-tiny",
+      "provider": "local",
+      "text": "Explain context windows in one useful sentence.",
+      "tokenizer_id": "local-mock-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 19,
+        "bytes": 47,
+        "runes": 47
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "local/mock-tiny/mixed-cjk",
+      "model": "local/mock-tiny",
+      "provider": "local",
+      "text": "模型接入层需要在北京时间下稳定计算预算。",
+      "tokenizer_id": "local-mock-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 11,
+        "bytes": 60,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "local/mock-tiny/code",
+      "model": "local/mock-tiny",
+      "provider": "local",
+      "text": "func budget(input int, window int) bool { return input \u003c window }",
+      "tokenizer_id": "local-mock-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 33,
+        "bytes": 65,
+        "runes": 65
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "local/mock-tiny/emoji",
+      "model": "local/mock-tiny",
+      "provider": "local",
+      "text": "Deploy status: 🚀 ✅ 🔒",
+      "tokenizer_id": "local-mock-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 15,
+        "bytes": 28,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "openai/gpt-4.1/ascii",
+      "model": "openai/gpt-4.1",
+      "provider": "openai",
+      "text": "Explain context windows in one useful sentence.",
+      "tokenizer_id": "openai-o200k-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 19,
+        "bytes": 47,
+        "runes": 47
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "openai/gpt-4.1/mixed-cjk",
+      "model": "openai/gpt-4.1",
+      "provider": "openai",
+      "text": "模型接入层需要在北京时间下稳定计算预算。",
+      "tokenizer_id": "openai-o200k-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 20,
+        "bytes": 60,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "openai/gpt-4.1/code",
+      "model": "openai/gpt-4.1",
+      "provider": "openai",
+      "text": "func budget(input int, window int) bool { return input \u003c window }",
+      "tokenizer_id": "openai-o200k-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 33,
+        "bytes": 65,
+        "runes": 65
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "openai/gpt-4.1/emoji",
+      "model": "openai/gpt-4.1",
+      "provider": "openai",
+      "text": "Deploy status: 🚀 ✅ 🔒",
+      "tokenizer_id": "openai-o200k-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 15,
+        "bytes": 28,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "openai/gpt-4o-mini/ascii",
+      "model": "openai/gpt-4o-mini",
+      "provider": "openai",
+      "text": "Explain context windows in one useful sentence.",
+      "tokenizer_id": "openai-o200k-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 19,
+        "bytes": 47,
+        "runes": 47
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "openai/gpt-4o-mini/mixed-cjk",
+      "model": "openai/gpt-4o-mini",
+      "provider": "openai",
+      "text": "模型接入层需要在北京时间下稳定计算预算。",
+      "tokenizer_id": "openai-o200k-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 20,
+        "bytes": 60,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "openai/gpt-4o-mini/code",
+      "model": "openai/gpt-4o-mini",
+      "provider": "openai",
+      "text": "func budget(input int, window int) bool { return input \u003c window }",
+      "tokenizer_id": "openai-o200k-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 33,
+        "bytes": 65,
+        "runes": 65
+      },
+      "source": "mockprovider:local"
+    },
+    {
+      "id": "openai/gpt-4o-mini/emoji",
+      "model": "openai/gpt-4o-mini",
+      "provider": "openai",
+      "text": "Deploy status: 🚀 ✅ 🔒",
+      "tokenizer_id": "openai-o200k-segment",
+      "tokenizer_version": "v1",
+      "count": {
+        "tokens": 15,
+        "bytes": 28,
+        "runes": 20
+      },
+      "source": "mockprovider:local"
+    }
+  ]
+}
