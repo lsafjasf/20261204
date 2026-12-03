@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-03T17:33:34.398885367Z",
+  "exports": [
+    {
+      "id": "EXP-0001",
+      "format": "json",
+      "scope": "audit-run:RUN-20261204-020000-2f10",
+      "run_id": "RUN-20261204-020000-2f10",
+      "file_name": "license-audit-EXP-0001.json",
+      "file_path": "data/exports/license-audit-EXP-0001.json",
+      "sha256": "e6e7042706d57c603e0e0c6b204532df7c336ef3b1b772ccd9bb66bb0d65c29d",
+      "bytes": 78255,
+      "total_citations": 8,
+      "compliant": 2,
+      "conflict_count": 6,
+      "status": "completed",
+      "processing_status": "written",
+      "created_at": "2026-12-03T17:33:34.386288147Z",
+      "updated_at": "2026-12-03T17:33:34.386830768Z",
+      "history": [
+        {
+          "seq": 1,
+          "at": "2026-12-03T17:33:34.386288147Z",
+          "actor": "cli:export",
+          "action": "export.requested",
+          "note": "创建审计导出任务",
+          "to_status": "pending",
+          "to_processing_status": "requested",
+          "snapshot": {
+            "id": "EXP-0001",
+            "format": "json",
+            "status": "pending",
+            "processing_status": "requested",
+            "file_name": "license-audit-EXP-0001.json",
+            "total_citations": 8,
+            "compliant": 2,
+            "conflict_count": 6,
+            "at": "2026-12-03T17:33:34.386288147Z"
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-03T17:33:34.386291573Z",
+          "actor": "cli:export",
+          "action": "export.rendering",
+          "note": "渲染 JSON 审计报告（8 条引用）",
+          "from_status": "pending",
+          "to_status": "pending",
+          "from_processing_status": "requested",
+          "to_processing_status": "rendering",
+          "snapshot": {
+            "id": "EXP-0001",
+            "format": "json",
+            "status": "pending",
+            "processing_status": "rendering",
+            "file_name": "license-audit-EXP-0001.json",
+            "total_citations": 8,
+            "compliant": 2,
+            "conflict_count": 6,
+            "at": "2026-12-03T17:33:34.386291573Z"
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-03T17:33:34.386830768Z",
+          "actor": "cli:export",
+          "action": "export.written",
+          "note": "导出文件已写入 data/exports/license-audit-EXP-0001.json（78255 字节，sha256:e6e7042706d5…）",
+          "from_status": "pending",
+          "to_status": "completed",
+          "from_processing_status": "rendering",
+          "to_processing_status": "written",
+          "snapshot": {
+            "id": "EXP-0001",
+            "format": "json",
+            "status": "completed",
+            "processing_status": "written",
+            "file_name": "license-audit-EXP-0001.json",
+            "total_citations": 8,
+            "compliant": 2,
+            "conflict_count": 6,
+            "at": "2026-12-03T17:33:34.386830768Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXP-0002",
+      "format": "csv",
+      "scope": "audit-run:RUN-20261204-020000-af2f",
+      "run_id": "RUN-20261204-020000-af2f",
+      "file_name": "license-audit-EXP-0002.csv",
+      "file_path": "data/exports/license-audit-EXP-0002.csv",
+      "sha256": "95c166608f6a79bdfe84c83fb1564a984777d6abf2693466145f21c4e9adf8bd",
+      "bytes": 4037,
+      "total_citations": 8,
+      "compliant": 2,
+      "conflict_count": 6,
+      "status": "completed",
+      "processing_status": "written",
+      "created_at": "2026-12-03T17:33:34.398820722Z",
+      "updated_at": "2026-12-03T17:33:34.398885367Z",
+      "history": [
+        {
+          "seq": 1,
+          "at": "2026-12-03T17:33:34.398820722Z",
+          "actor": "cli:export",
+          "action": "export.requested",
+          "note": "创建审计导出任务",
+          "to_status": "pending",
+          "to_processing_status": "requested",
+          "snapshot": {
+            "id": "EXP-0002",
+            "format": "csv",
+            "status": "pending",
+            "processing_status": "requested",
+            "file_name": "license-audit-EXP-0002.csv",
+            "total_citations": 8,
+            "compliant": 2,
+            "conflict_count": 6,
+            "at": "2026-12-03T17:33:34.398820722Z"
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-03T17:33:34.398834804Z",
+          "actor": "cli:export",
+          "action": "export.rendering",
+          "note": "渲染 CSV 审计报告（8 条引用）",
+          "from_status": "pending",
+          "to_status": "pending",
+          "from_processing_status": "requested",
+          "to_processing_status": "rendering",
+          "snapshot": {
+            "id": "EXP-0002",
+            "format": "csv",
+            "status": "pending",
+            "processing_status": "rendering",
+            "file_name": "license-audit-EXP-0002.csv",
+            "total_citations": 8,
+            "compliant": 2,
+            "conflict_count": 6,
+            "at": "2026-12-03T17:33:34.398834804Z"
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-03T17:33:34.398885367Z",
+          "actor": "cli:export",
+          "action": "export.written",
+          "note": "导出文件已写入 data/exports/license-audit-EXP-0002.csv（4037 字节，sha256:95c166608f6a…）",
+          "from_status": "pending",
+          "to_status": "completed",
+          "from_processing_status": "rendering",
+          "to_processing_status": "written",
+          "snapshot": {
+            "id": "EXP-0002",
+            "format": "csv",
+            "status": "completed",
+            "processing_status": "written",
+            "file_name": "license-audit-EXP-0002.csv",
+            "total_citations": 8,
+            "compliant": 2,
+            "conflict_count": 6,
+            "at": "2026-12-03T17:33:34.398885367Z"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1588 @@
+{
+  "run_id": "RUN-20261204-020000-af2f",
+  "generated_at": "2026-12-03T17:33:34.393540135Z",
+  "audit_at": "2026-12-04T02:00:00Z",
+  "root": "data",
+  "mock_url": "http://127.0.0.1:44599",
+  "summary": {
+    "total": 8,
+    "compliant": 2,
+    "conflict": 6,
+    "open": 0,
+    "resolved": 4,
+    "blocked": 2,
+    "closed": 0,
+    "replacement_ready": 0,
+    "by_kind": {
+      "license_expired": 2,
+      "license_not_effective": 1,
+      "region_restricted": 2,
+      "use_not_allowed": 2
+    }
+  },
+  "findings": [
+    {
+      "citation": {
+        "id": "CIT-01",
+        "knowledge_id": "KN-GO124-NOTES",
+        "title": "Go 1.24 新特性知识卡片：omitzero 与 os.Root",
+        "source_id": "src-go124-stdlib",
+        "intended_uses": [
+          "citation",
+          "education"
+        ],
+        "region": "CN",
+        "note": "技术教程中引用标准库文档段落。"
+      },
+      "source": {
+        "id": "src-go124-stdlib",
+        "title": "Go 1.24 标准库文档（net/http、time、encoding/json）",
+        "publisher": "Go Team / Google LLC",
+        "source_url": "https://go.dev/doc/go1.24",
+        "tags": [
+          "go",
+          "stdlib",
+          "reference"
+        ],
+        "license": {
+          "license_id": "BSD-3-CLAUSE-GO",
+          "name": "Go BSD 3-Clause License",
+          "version": "1.0",
+          "allowed_uses": [
+            "research",
+            "education",
+            "citation",
+            "internal",
+            "commercial",
+            "redistribution",
+            "modification",
+            "public_web",
+            "ai_training"
+          ],
+          "requires_attribution": true,
+          "allowed_regions": [
+            "GLOBAL"
+          ],
+          "valid_from": "2025-02-11",
+          "valid_to": "2099-12-31",
+          "validity_tz": "UTC",
+          "page_url": "https://go.dev/LICENSE",
+          "terms_summary": "允许自由使用、修改与再分发，包括商业用途；需保留版权声明与免责声明。"
+        }
+      },
+      "verdict": "compliant",
+      "warnings": [
+        "许可证 Go BSD 3-Clause License 要求保留署名与许可声明，引用页需标注来源及许可证链接。",
+        "许可条款摘要：允许自由使用、修改与再分发，包括商业用途；需保留版权声明与免责声明。"
+      ],
+      "license_page": {
+        "source_id": "src-go124-stdlib",
+        "license_id": "BSD-3-CLAUSE-GO",
+        "title": "Go 1.24 标准库文档（net/http、time、encoding/json）",
+        "page_url": "https://go.dev/LICENSE",
+        "language": "zh-CN",
+        "body": "# 许可证页 · Go 1.24 标准库文档（net/http、time、encoding/json）\n\n发布方：Go Team / Google LLC\n许可证：Go BSD 3-Clause License（BSD-3-CLAUSE-GO）\n许可主页：https://go.dev/LICENSE\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n- 内部使用（internal）\n- 商业用途（commercial）\n- 再分发（redistribution）\n- 修改衍生（modification）\n- 公开发布（public_web）\n- AI 训练（ai_training）\n- 署名要求：必须保留作者/发布方署名与本许可证链接。\n\n## 二、地区限制\n- 允许地区：GLOBAL（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2025-02-11（按 UTC 时区日历日）\n- 到期日期：2099-12-31（当日结束后失效）\n- 条款摘要：允许自由使用、修改与再分发，包括商业用途；需保留版权声明与免责声明。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · Go 1.24 标准库文档（net/http、time、encoding/json） 发布方：Go Team / Google LLC 许可证：Go BSD 3-Clause License（BSD-3-CLAUSE-GO） 许可主页：https://go.dev/LICENSE ## 一、允许用途 …",
+        "sha256": "ba1d450cbf7d790ffe0f15bd6d4aaf3128562c042cf4ce577de7d3c7a5140843",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.394091732Z"
+      },
+      "evaluated_at": "2026-12-03T17:33:34.393940834Z"
+    },
+    {
+      "citation": {
+        "id": "CIT-02",
+        "knowledge_id": "KN-ATLAS-ILLUSTRATION",
+        "title": "产品白皮书配图：知识图谱示意",
+        "source_id": "src-open-atlas",
+        "intended_uses": [
+          "commercial",
+          "public_web"
+        ],
+        "region": "US",
+        "note": "商业产品官网使用配图，需署名。"
+      },
+      "source": {
+        "id": "src-open-atlas",
+        "title": "开放知识配图集 · 知识图谱插图 12 幅",
+        "publisher": "Open Atlas Collective",
+        "source_url": "https://example.org/open-atlas",
+        "tags": [
+          "image",
+          "cc-by"
+        ],
+        "license": {
+          "license_id": "CC-BY-4.0",
+          "name": "Creative Commons Attribution 4.0",
+          "allowed_uses": [
+            "research",
+            "education",
+            "citation",
+            "internal",
+            "commercial",
+            "redistribution",
+            "modification",
+            "public_web",
+            "ai_training"
+          ],
+          "requires_attribution": true,
+          "allowed_regions": [
+            "GLOBAL"
+          ],
+          "valid_from": "2021-05-01",
+          "valid_to": "2099-12-31",
+          "validity_tz": "UTC",
+          "page_url": "https://creativecommons.org/licenses/by/4.0/",
+          "terms_summary": "可商用、可修改、可再分发，必须署名并注明许可链接。"
+        }
+      },
+      "verdict": "compliant",
+      "warnings": [
+        "许可证 Creative Commons Attribution 4.0 要求保留署名与许可声明，引用页需标注来源及许可证链接。",
+        "许可条款摘要：可商用、可修改、可再分发，必须署名并注明许可链接。"
+      ],
+      "license_page": {
+        "source_id": "src-open-atlas",
+        "license_id": "CC-BY-4.0",
+        "title": "开放知识配图集 · 知识图谱插图 12 幅",
+        "page_url": "https://creativecommons.org/licenses/by/4.0/",
+        "language": "zh-CN",
+        "body": "# 许可证页 · 开放知识配图集 · 知识图谱插图 12 幅\n\n发布方：Open Atlas Collective\n许可证：Creative Commons Attribution 4.0（CC-BY-4.0）\n许可主页：https://creativecommons.org/licenses/by/4.0/\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n- 内部使用（internal）\n- 商业用途（commercial）\n- 再分发（redistribution）\n- 修改衍生（modification）\n- 公开发布（public_web）\n- AI 训练（ai_training）\n- 署名要求：必须保留作者/发布方署名与本许可证链接。\n\n## 二、地区限制\n- 允许地区：GLOBAL（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2021-05-01（按 UTC 时区日历日）\n- 到期日期：2099-12-31（当日结束后失效）\n- 条款摘要：可商用、可修改、可再分发，必须署名并注明许可链接。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · 开放知识配图集 · 知识图谱插图 12 幅 发布方：Open Atlas Collective 许可证：Creative Commons Attribution 4.0（CC-BY-4.0） 许可主页：https://creativecommons.org/licenses/by/4.0/ ## 一、…",
+        "sha256": "9f49d5c46fef357210689c1d64d5bab221a4a2c73235583ded193cf63c83fc69",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.394332821Z"
+      },
+      "evaluated_at": "2026-12-03T17:33:34.394224501Z"
+    },
+    {
+      "citation": {
+        "id": "CIT-03",
+        "knowledge_id": "KN-CS-REPORT-2026",
+        "title": "行业趋势章节引用付费白皮书数据",
+        "source_id": "src-paid-report",
+        "intended_uses": [
+          "commercial",
+          "public_web"
+        ],
+        "region": "CN",
+        "note": "计划在商业公众号文章中公开发布并引用报告图表。",
+        "replacement_source_id": "alt-open-industry-report",
+        "resolution_note": "与付费白皮书同主题，数据口径一致；CC BY 4.0 明确允许商业使用与公开发布，地区全球开放且有效期覆盖审计时点。",
+        "resolved_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "source": {
+        "id": "src-paid-report",
+        "title": "《2026 中国智能客服行业白皮书》（付费报告）",
+        "publisher": "华衡行业研究院",
+        "source_url": "https://reports.example.cn/ai-cs-2026",
+        "tags": [
+          "report",
+          "paid",
+          "china"
+        ],
+        "license": {
+          "license_id": "PHR-Proprietary-1.0",
+          "name": "华衡付费研究许可协议",
+          "version": "1.0",
+          "allowed_uses": [
+            "research",
+            "internal"
+          ],
+          "requires_attribution": false,
+          "allowed_regions": [
+            "CN"
+          ],
+          "valid_from": "2025-01-01",
+          "valid_to": "2025-11-30",
+          "validity_tz": "Asia/Shanghai",
+          "page_url": "https://reports.example.cn/license",
+          "terms_summary": "仅授权购买方内部研究使用；禁止公开网络发布、商业转载与再分发；授权期一年。"
+        }
+      },
+      "verdict": "conflict",
+      "violations": [
+        {
+          "kind": "license_expired",
+          "dimension": "validity",
+          "message": "许可证 华衡付费研究许可协议 有效期至 2025-11-30（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+          "expected": "审计时点 \u003c 2025-12-01T00:00:00+08:00",
+          "actual": "2026-12-04T02:00:00Z"
+        },
+        {
+          "kind": "use_not_allowed",
+          "dimension": "use",
+          "message": "本次引用用途 [商业用途、公开发布] 不在许可证允许用途 [研究、内部使用] 内",
+          "expected": "research,internal",
+          "actual": "commercial,public_web"
+        }
+      ],
+      "warnings": [
+        "许可条款摘要：仅授权购买方内部研究使用；禁止公开网络发布、商业转载与再分发；授权期一年。"
+      ],
+      "license_page": {
+        "source_id": "src-paid-report",
+        "license_id": "PHR-Proprietary-1.0",
+        "title": "《2026 中国智能客服行业白皮书》（付费报告）",
+        "page_url": "https://reports.example.cn/license",
+        "language": "zh-CN",
+        "body": "# 许可证页 · 《2026 中国智能客服行业白皮书》（付费报告）\n\n发布方：华衡行业研究院\n许可证：华衡付费研究许可协议（PHR-Proprietary-1.0）\n许可主页：https://reports.example.cn/license\n\n## 一、允许用途\n- 研究（research）\n- 内部使用（internal）\n\n## 二、地区限制\n- 允许地区：CN（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2025-01-01（按 Asia/Shanghai 时区日历日）\n- 到期日期：2025-11-30（当日结束后失效）\n- 条款摘要：仅授权购买方内部研究使用；禁止公开网络发布、商业转载与再分发；授权期一年。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · 《2026 中国智能客服行业白皮书》（付费报告） 发布方：华衡行业研究院 许可证：华衡付费研究许可协议（PHR-Proprietary-1.0） 许可主页：https://reports.example.cn/license ## 一、允许用途 - 研究（research） - 内部使用（intern…",
+        "sha256": "8890b391297a7d6c82e0082b476e1b17741b50b6b4ef9d504321aa3039fe8ca2",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.394431405Z"
+      },
+      "conflict_id": "CF-0001",
+      "evaluated_at": "2026-12-03T17:33:34.394397661Z"
+    },
+    {
+      "citation": {
+        "id": "CIT-04",
+        "knowledge_id": "KN-GDPR-CROSSBORDER",
+        "title": "跨境数据合规知识库引用欧盟数据集",
+        "source_id": "src-eu-gdpr-dataset",
+        "intended_uses": [
+          "research"
+        ],
+        "region": "CN",
+        "note": "中国团队的合规研究项目需要引用该数据集结论。",
+        "replacement_source_id": "alt-global-open-dataset",
+        "resolution_note": "覆盖欧盟数据集的全部合规字段，并以 CC0 释放到公有领域；无地区限制，CN 团队可直接研究引用。",
+        "resolved_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "source": {
+        "id": "src-eu-gdpr-dataset",
+        "title": "EU Cross-Border Compliance Dataset 2025",
+        "publisher": "EU Open Data Portal",
+        "source_url": "https://data.europa.eu/datasets/cross-border-compliance-2025",
+        "tags": [
+          "dataset",
+          "eu",
+          "compliance"
+        ],
+        "license": {
+          "license_id": "EU-ODL-1.2",
+          "name": "EU Open Data Licence v1.2",
+          "allowed_uses": [
+            "research",
+            "education",
+            "citation",
+            "internal"
+          ],
+          "requires_attribution": false,
+          "allowed_regions": [
+            "EU",
+            "EEA"
+          ],
+          "valid_from": "2024-01-01",
+          "valid_to": "2026-12-31",
+          "validity_tz": "Europe/Brussels",
+          "page_url": "https://data.europa.eu/euodl/en",
+          "terms_summary": "仅限欧盟/欧洲经济区境内的研究、教学与内部使用；跨地区引用需另行授权。"
+        }
+      },
+      "verdict": "conflict",
+      "violations": [
+        {
+          "kind": "region_restricted",
+          "dimension": "region",
+          "message": "地区 CN 不在允许范围（EU/EEA）内（许可证 EU Open Data Licence v1.2）",
+          "expected": "allowed=[EU EEA] denied=[]",
+          "actual": "CN"
+        }
+      ],
+      "warnings": [
+        "许可条款摘要：仅限欧盟/欧洲经济区境内的研究、教学与内部使用；跨地区引用需另行授权。"
+      ],
+      "license_page": {
+        "source_id": "src-eu-gdpr-dataset",
+        "license_id": "EU-ODL-1.2",
+        "title": "EU Cross-Border Compliance Dataset 2025",
+        "page_url": "https://data.europa.eu/euodl/en",
+        "language": "zh-CN",
+        "body": "# 许可证页 · EU Cross-Border Compliance Dataset 2025\n\n发布方：EU Open Data Portal\n许可证：EU Open Data Licence v1.2（EU-ODL-1.2）\n许可主页：https://data.europa.eu/euodl/en\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n- 内部使用（internal）\n\n## 二、地区限制\n- 允许地区：EU、EEA（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2024-01-01（按 Europe/Brussels 时区日历日）\n- 到期日期：2026-12-31（当日结束后失效）\n- 条款摘要：仅限欧盟/欧洲经济区境内的研究、教学与内部使用；跨地区引用需另行授权。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · EU Cross-Border Compliance Dataset 2025 发布方：EU Open Data Portal 许可证：EU Open Data Licence v1.2（EU-ODL-1.2） 许可主页：https://data.europa.eu/euodl/en ## 一、允许用…",
+        "sha256": "645fa606fed81d189e6ef70f78e6b0058572c55645a874467a5ef6949ee619c2",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.394593641Z"
+      },
+      "conflict_id": "CF-0002",
+      "evaluated_at": "2026-12-03T17:33:34.394529487Z"
+    },
+    {
+      "citation": {
+        "id": "CIT-05",
+        "knowledge_id": "KN-LLM-LICENSE-PAPER",
+        "title": "论文观点用于商业产品并改写插图",
+        "source_id": "src-paper-ncnd",
+        "intended_uses": [
+          "commercial",
+          "modification"
+        ],
+        "region": "US",
+        "note": "商业产品文档计划翻译并改写论文中的许可兼容矩阵图。",
+        "replacement_source_id": "alt-paper-ccby",
+        "resolution_note": "同一论文的作者自存档版本，采用 CC BY 4.0：允许商业使用、翻译改写与再分发，满足本次全部用途。",
+        "resolved_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "source": {
+        "id": "src-paper-ncnd",
+        "title": "License Compatibility in LLM Knowledge Bases（预印本）",
+        "publisher": "arXiv 预印本平台 / 作者团队",
+        "source_url": "https://arxiv.org/abs/2601.0042",
+        "tags": [
+          "paper",
+          "cc-by-nc-nd"
+        ],
+        "license": {
+          "license_id": "CC-BY-NC-ND-4.0",
+          "name": "CC 署名-非商业性使用-禁止演绎 4.0",
+          "allowed_uses": [
+            "research",
+            "education",
+            "citation"
+          ],
+          "requires_attribution": true,
+          "allowed_regions": [
+            "GLOBAL"
+          ],
+          "valid_from": "2024-03-15",
+          "valid_to": "2099-12-31",
+          "validity_tz": "UTC",
+          "page_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "terms_summary": "允许署名引用与学习；禁止商业用途，禁止修改、翻译或再分发衍生版本。"
+        }
+      },
+      "verdict": "conflict",
+      "violations": [
+        {
+          "kind": "use_not_allowed",
+          "dimension": "use",
+          "message": "本次引用用途 [商业用途、修改衍生] 不在许可证允许用途 [研究、教学、引用署名] 内",
+          "expected": "research,education,citation",
+          "actual": "commercial,modification"
+        }
+      ],
+      "warnings": [
+        "许可证 CC 署名-非商业性使用-禁止演绎 4.0 要求保留署名与许可声明，引用页需标注来源及许可证链接。",
+        "许可条款摘要：允许署名引用与学习；禁止商业用途，禁止修改、翻译或再分发衍生版本。"
+      ],
+      "license_page": {
+        "source_id": "src-paper-ncnd",
+        "license_id": "CC-BY-NC-ND-4.0",
+        "title": "License Compatibility in LLM Knowledge Bases（预印本）",
+        "page_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "language": "zh-CN",
+        "body": "# 许可证页 · License Compatibility in LLM Knowledge Bases（预印本）\n\n发布方：arXiv 预印本平台 / 作者团队\n许可证：CC 署名-非商业性使用-禁止演绎 4.0（CC-BY-NC-ND-4.0）\n许可主页：https://creativecommons.org/licenses/by-nc-nd/4.0/\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n- 署名要求：必须保留作者/发布方署名与本许可证链接。\n\n## 二、地区限制\n- 允许地区：GLOBAL（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2024-03-15（按 UTC 时区日历日）\n- 到期日期：2099-12-31（当日结束后失效）\n- 条款摘要：允许署名引用与学习；禁止商业用途，禁止修改、翻译或再分发衍生版本。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · License Compatibility in LLM Knowledge Bases（预印本） 发布方：arXiv 预印本平台 / 作者团队 许可证：CC 署名-非商业性使用-禁止演绎 4.0（CC-BY-NC-ND-4.0） 许可主页：https://creativecommons.org/li…",
+        "sha256": "8e7b82fde9f3b56ee89516ff22193312cbd8093fe06b58742683a81a48e7b194",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.39474684Z"
+      },
+      "conflict_id": "CF-0003",
+      "evaluated_at": "2026-12-03T17:33:34.394680787Z"
+    },
+    {
+      "citation": {
+        "id": "CIT-06",
+        "knowledge_id": "KN-GO-WIKI-LEGACY",
+        "title": "引用旧 Wiki 中关于 weak 指针的说明",
+        "source_id": "src-legacy-wiki",
+        "intended_uses": [
+          "citation"
+        ],
+        "region": "CN",
+        "note": "教程引用 2019 归档词条的历史说明。",
+        "resolution_note": "不可使用：mock 返回的候选来源均不满足引用要求：候选 alt-legacy-mirror-expired 未通过复核：许可证 CC BY-SA 4.0（镜像站临时授权） 有效期至 2024-06-30（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+        "resolved_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "source": {
+        "id": "src-legacy-wiki",
+        "title": "Go 语言旧版 Wiki 词条（2019 社区归档镜像）",
+        "publisher": "Go 中文社区 Wiki 归档",
+        "source_url": "https://go-wiki-archive.example.org/legacy",
+        "tags": [
+          "wiki",
+          "archive",
+          "expired"
+        ],
+        "license": {
+          "license_id": "CC-BY-SA-3.0-LEGACY",
+          "name": "CC BY-SA 3.0（旧版归档授权）",
+          "allowed_uses": [
+            "research",
+            "education",
+            "citation",
+            "internal",
+            "redistribution",
+            "modification",
+            "commercial"
+          ],
+          "requires_attribution": false,
+          "allowed_regions": [
+            "GLOBAL"
+          ],
+          "valid_from": "2018-01-01",
+          "valid_to": "2024-12-31",
+          "validity_tz": "Asia/Shanghai",
+          "page_url": "https://go-wiki-archive.example.org/license",
+          "terms_summary": "旧版归档页面的授权有效期至 2024 年底，归档站未完成续期。"
+        }
+      },
+      "verdict": "conflict",
+      "violations": [
+        {
+          "kind": "license_expired",
+          "dimension": "validity",
+          "message": "许可证 CC BY-SA 3.0（旧版归档授权） 有效期至 2024-12-31（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+          "expected": "审计时点 \u003c 2025-01-01T00:00:00+08:00",
+          "actual": "2026-12-04T02:00:00Z"
+        }
+      ],
+      "warnings": [
+        "许可条款摘要：旧版归档页面的授权有效期至 2024 年底，归档站未完成续期。"
+      ],
+      "license_page": {
+        "source_id": "src-legacy-wiki",
+        "license_id": "CC-BY-SA-3.0-LEGACY",
+        "title": "Go 语言旧版 Wiki 词条（2019 社区归档镜像）",
+        "page_url": "https://go-wiki-archive.example.org/license",
+        "language": "zh-CN",
+        "body": "# 许可证页 · Go 语言旧版 Wiki 词条（2019 社区归档镜像）\n\n发布方：Go 中文社区 Wiki 归档\n许可证：CC BY-SA 3.0（旧版归档授权）（CC-BY-SA-3.0-LEGACY）\n许可主页：https://go-wiki-archive.example.org/license\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n- 内部使用（internal）\n- 再分发（redistribution）\n- 修改衍生（modification）\n- 商业用途（commercial）\n\n## 二、地区限制\n- 允许地区：GLOBAL（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2018-01-01（按 Asia/Shanghai 时区日历日）\n- 到期日期：2024-12-31（当日结束后失效）\n- 条款摘要：旧版归档页面的授权有效期至 2024 年底，归档站未完成续期。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · Go 语言旧版 Wiki 词条（2019 社区归档镜像） 发布方：Go 中文社区 Wiki 归档 许可证：CC BY-SA 3.0（旧版归档授权）（CC-BY-SA-3.0-LEGACY） 许可主页：https://go-wiki-archive.example.org/license ## 一、允许…",
+        "sha256": "c62913eb267e280be3fc70047d67b266012f79805d96972d6de7edde032dca06",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.394875968Z"
+      },
+      "conflict_id": "CF-0004",
+      "evaluated_at": "2026-12-03T17:33:34.394785356Z"
+    },
+    {
+      "citation": {
+        "id": "CIT-07",
+        "knowledge_id": "KN-GO-NEXT-PREVIEW",
+        "title": "前瞻文章引用 2027 版预览文档",
+        "source_id": "src-future-doc",
+        "intended_uses": [
+          "citation",
+          "education"
+        ],
+        "region": "CN",
+        "note": "年度前瞻直播材料引用预览站内容。",
+        "replacement_source_id": "alt-current-stdlib-docs",
+        "resolution_note": "Go 1.24 为当前稳定版本，官方文档采用 BSD 许可，允许引用与教学用途，有效期长期且全球可用。",
+        "resolved_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "source": {
+        "id": "src-future-doc",
+        "title": "Go Next 标准库预览文档（2027 版草案）",
+        "publisher": "Go 社区预览站",
+        "source_url": "https://go-next-preview.example.dev/std",
+        "tags": [
+          "preview",
+          "future"
+        ],
+        "license": {
+          "license_id": "PREVIEW-DOC-1.0",
+          "name": "预览文档许可协议（未生效）",
+          "allowed_uses": [
+            "research",
+            "education",
+            "citation"
+          ],
+          "requires_attribution": false,
+          "allowed_regions": [
+            "GLOBAL"
+          ],
+          "valid_from": "2027-01-01",
+          "valid_to": "2028-12-31",
+          "validity_tz": "UTC",
+          "page_url": "https://go-next-preview.example.dev/license",
+          "terms_summary": "草案文档许可自 2027-01-01 起生效；生效前仅可阅读，不得作为正式引用来源。"
+        }
+      },
+      "verdict": "conflict",
+      "violations": [
+        {
+          "kind": "license_not_effective",
+          "dimension": "validity",
+          "message": "许可证 预览文档许可协议（未生效） 自 2027-01-01（UTC）起生效，审计时点 2026-12-04T02:00:00Z 尚未进入有效期。",
+          "expected": "审计时点 \u003e= 2027-01-01T00:00:00Z",
+          "actual": "2026-12-04T02:00:00Z"
+        }
+      ],
+      "warnings": [
+        "许可条款摘要：草案文档许可自 2027-01-01 起生效；生效前仅可阅读，不得作为正式引用来源。"
+      ],
+      "license_page": {
+        "source_id": "src-future-doc",
+        "license_id": "PREVIEW-DOC-1.0",
+        "title": "Go Next 标准库预览文档（2027 版草案）",
+        "page_url": "https://go-next-preview.example.dev/license",
+        "language": "zh-CN",
+        "body": "# 许可证页 · Go Next 标准库预览文档（2027 版草案）\n\n发布方：Go 社区预览站\n许可证：预览文档许可协议（未生效）（PREVIEW-DOC-1.0）\n许可主页：https://go-next-preview.example.dev/license\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n\n## 二、地区限制\n- 允许地区：GLOBAL（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2027-01-01（按 UTC 时区日历日）\n- 到期日期：2028-12-31（当日结束后失效）\n- 条款摘要：草案文档许可自 2027-01-01 起生效；生效前仅可阅读，不得作为正式引用来源。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · Go Next 标准库预览文档（2027 版草案） 发布方：Go 社区预览站 许可证：预览文档许可协议（未生效）（PREVIEW-DOC-1.0） 许可主页：https://go-next-preview.example.dev/license ## 一、允许用途 - 研究（research） - 教…",
+        "sha256": "9022ce00e55e86b4e7c53d9e037a306c4e6dbc48186e1e7fe0211ad89d574d23",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.394935193Z"
+      },
+      "conflict_id": "CF-0005",
+      "evaluated_at": "2026-12-03T17:33:34.394918016Z"
+    },
+    {
+      "citation": {
+        "id": "CIT-08",
+        "knowledge_id": "KN-MARKETS-EMBARGO",
+        "title": "金融风控研究引用受限数据库",
+        "source_id": "src-embargoed-db",
+        "intended_uses": [
+          "research"
+        ],
+        "region": "CN",
+        "note": "境内研究团队拟在内部研报中引用该库统计。",
+        "resolution_note": "不可使用：该数据库许可明确禁止 CN 地区访问与引用；本地 mock 替代目录中没有同主题且面向 CN 的合规来源，建议更换知识来源或取得 Meridian 书面地区授权。",
+        "resolved_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "source": {
+        "id": "src-embargoed-db",
+        "title": "Global Markets Embargoed Database（受限金融数据库）",
+        "publisher": "Meridian Data Ltd.",
+        "source_url": "https://data.meridian.example/embargoed",
+        "tags": [
+          "database",
+          "embargo",
+          "restricted"
+        ],
+        "license": {
+          "license_id": "EMBARGO-DATA-2.0",
+          "name": "Meridian 受限数据许可 2.0",
+          "allowed_uses": [
+            "research",
+            "internal"
+          ],
+          "requires_attribution": false,
+          "allowed_regions": [],
+          "denied_regions": [
+            "CN",
+            "RU"
+          ],
+          "valid_from": "2022-01-01",
+          "valid_to": "2030-12-31",
+          "validity_tz": "UTC",
+          "page_url": "https://data.meridian.example/license",
+          "terms_summary": "全球范围授权研究使用，但明确禁止 CN、RU 地区的访问、引用与数据导出。"
+        }
+      },
+      "verdict": "conflict",
+      "violations": [
+        {
+          "kind": "region_restricted",
+          "dimension": "region",
+          "message": "地区 CN 在许可证明确禁止名单（CN/RU）中（许可证 Meridian 受限数据许可 2.0）",
+          "expected": "allowed=[] denied=[CN RU]",
+          "actual": "CN"
+        }
+      ],
+      "warnings": [
+        "许可条款摘要：全球范围授权研究使用，但明确禁止 CN、RU 地区的访问、引用与数据导出。"
+      ],
+      "license_page": {
+        "source_id": "src-embargoed-db",
+        "license_id": "EMBARGO-DATA-2.0",
+        "title": "Global Markets Embargoed Database（受限金融数据库）",
+        "page_url": "https://data.meridian.example/license",
+        "language": "zh-CN",
+        "body": "# 许可证页 · Global Markets Embargoed Database（受限金融数据库）\n\n发布方：Meridian Data Ltd.\n许可证：Meridian 受限数据许可 2.0（EMBARGO-DATA-2.0）\n许可主页：https://data.meridian.example/license\n\n## 一、允许用途\n- 研究（research）\n- 内部使用（internal）\n\n## 二、地区限制\n- 明确禁止地区：CN、RU\n- 允许地区：全球（未设置地区白名单）。\n\n## 三、有效期\n- 生效日期：2022-01-01（按 UTC 时区日历日）\n- 到期日期：2030-12-31（当日结束后失效）\n- 条款摘要：全球范围授权研究使用，但明确禁止 CN、RU 地区的访问、引用与数据导出。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · Global Markets Embargoed Database（受限金融数据库） 发布方：Meridian Data Ltd. 许可证：Meridian 受限数据许可 2.0（EMBARGO-DATA-2.0） 许可主页：https://data.meridian.example/license …",
+        "sha256": "dece3d8847b51ac581d10d83eda3af028fe25bb23ff786c47fa6c0c6cad6e867",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.395032856Z"
+      },
+      "conflict_id": "CF-0006",
+      "evaluated_at": "2026-12-03T17:33:34.394980897Z"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CF-0001",
+      "citation_id": "CIT-03",
+      "knowledge_id": "KN-CS-REPORT-2026",
+      "citation_title": "行业趋势章节引用付费白皮书数据",
+      "source_id": "src-paid-report",
+      "source_title": "《2026 中国智能客服行业白皮书》（付费报告）",
+      "audit_at": "2026-12-04T02:00:00Z",
+      "region": "CN",
+      "intended_uses": [
+        "commercial",
+        "public_web"
+      ],
+      "violations": [
+        {
+          "kind": "license_expired",
+          "dimension": "validity",
+          "message": "许可证 华衡付费研究许可协议 有效期至 2025-11-30（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+          "expected": "审计时点 \u003c 2025-12-01T00:00:00+08:00",
+          "actual": "2026-12-04T02:00:00Z"
+        },
+        {
+          "kind": "use_not_allowed",
+          "dimension": "use",
+          "message": "本次引用用途 [商业用途、公开发布] 不在许可证允许用途 [研究、内部使用] 内",
+          "expected": "research,internal",
+          "actual": "commercial,public_web"
+        }
+      ],
+      "license_page": {
+        "source_id": "src-paid-report",
+        "license_id": "PHR-Proprietary-1.0",
+        "title": "《2026 中国智能客服行业白皮书》（付费报告）",
+        "page_url": "https://reports.example.cn/license",
+        "language": "zh-CN",
+        "body": "# 许可证页 · 《2026 中国智能客服行业白皮书》（付费报告）\n\n发布方：华衡行业研究院\n许可证：华衡付费研究许可协议（PHR-Proprietary-1.0）\n许可主页：https://reports.example.cn/license\n\n## 一、允许用途\n- 研究（research）\n- 内部使用（internal）\n\n## 二、地区限制\n- 允许地区：CN（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2025-01-01（按 Asia/Shanghai 时区日历日）\n- 到期日期：2025-11-30（当日结束后失效）\n- 条款摘要：仅授权购买方内部研究使用；禁止公开网络发布、商业转载与再分发；授权期一年。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · 《2026 中国智能客服行业白皮书》（付费报告） 发布方：华衡行业研究院 许可证：华衡付费研究许可协议（PHR-Proprietary-1.0） 许可主页：https://reports.example.cn/license ## 一、允许用途 - 研究（research） - 内部使用（intern…",
+        "sha256": "8890b391297a7d6c82e0082b476e1b17741b50b6b4ef9d504321aa3039fe8ca2",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.365992988Z"
+      },
+      "candidates": [
+        {
+          "source_id": "alt-open-industry-report",
+          "title": "《2026 智能客服行业开放数据报告》",
+          "publisher": "开放数据联盟（Open Data Alliance）",
+          "reason": "与付费白皮书同主题，数据口径一致；CC BY 4.0 明确允许商业使用与公开发布，地区全球开放且有效期覆盖审计时点。",
+          "score": 0.95,
+          "license": {
+            "license_id": "CC-BY-4.0",
+            "name": "Creative Commons Attribution 4.0",
+            "allowed_uses": [
+              "research",
+              "education",
+              "citation",
+              "internal",
+              "commercial",
+              "redistribution",
+              "modification",
+              "public_web",
+              "ai_training"
+            ],
+            "requires_attribution": true,
+            "allowed_regions": [
+              "GLOBAL"
+            ],
+            "valid_from": "2025-06-01",
+            "valid_to": "2028-06-30",
+            "validity_tz": "Asia/Shanghai",
+            "page_url": "https://creativecommons.org/licenses/by/4.0/",
+            "terms_summary": "开放数据报告，可商用、可转载、可改写，需署名开放数据联盟。"
+          },
+          "page_url": "https://open-data.example.org/cs-report-2026/license",
+          "eligible": true,
+          "evaluated_at": "2026-12-03T17:33:34.366213804Z"
+        }
+      ],
+      "mock_version": "mock-fixture-2026-12-04",
+      "mock_suggested_at": "2026-12-03T17:33:34.366213804Z",
+      "status": "resolved",
+      "processing_status": "replacement_applied",
+      "decision": {
+        "action": "replace",
+        "candidate_id": "alt-open-industry-report",
+        "effective_source_id": "alt-open-industry-report",
+        "reason": "与付费白皮书同主题，数据口径一致；CC BY 4.0 明确允许商业使用与公开发布，地区全球开放且有效期覆盖审计时点。",
+        "decided_by": "cli:resolve-all",
+        "decided_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "created_at": "2026-12-03T17:33:34.366053073Z",
+      "updated_at": "2026-12-03T17:33:34.373694796Z",
+      "history": [
+        {
+          "seq": 1,
+          "at": "2026-12-03T17:33:34.366053073Z",
+          "actor": "cli:audit",
+          "action": "audit.detected",
+          "note": "审计检出许可冲突：许可已过期、用途不被允许",
+          "to_status": "conflict",
+          "to_processing_status": "pending",
+          "snapshot": {
+            "id": "CF-0001",
+            "status": "conflict",
+            "processing_status": "pending",
+            "violation_kinds": [
+              "license_expired",
+              "use_not_allowed"
+            ],
+            "candidate_count": 0,
+            "eligible_count": 0,
+            "updated_at": "2026-12-03T17:33:34.366053073Z"
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-03T17:33:34.366213804Z",
+          "actor": "cli:audit",
+          "action": "mock.suggested",
+          "note": "本地 mock（mock-fixture-2026-12-04）返回 1 个候选，1 个通过许可复核",
+          "from_status": "conflict",
+          "to_status": "conflict",
+          "from_processing_status": "pending",
+          "to_processing_status": "mock_suggested",
+          "snapshot": {
+            "id": "CF-0001",
+            "status": "conflict",
+            "processing_status": "mock_suggested",
+            "violation_kinds": [
+              "license_expired",
+              "use_not_allowed"
+            ],
+            "candidate_count": 1,
+            "eligible_count": 1,
+            "updated_at": "2026-12-03T17:33:34.366213804Z"
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-03T17:33:34.373694796Z",
+          "actor": "cli:resolve-all",
+          "action": "conflict.replace",
+          "note": "采用可替换来源 alt-open-industry-report（《2026 智能客服行业开放数据报告》）",
+          "from_status": "conflict",
+          "to_status": "resolved",
+          "from_processing_status": "mock_suggested",
+          "to_processing_status": "replacement_applied",
+          "snapshot": {
+            "id": "CF-0001",
+            "status": "resolved",
+            "processing_status": "replacement_applied",
+            "violation_kinds": [
+              "license_expired",
+              "use_not_allowed"
+            ],
+            "candidate_count": 1,
+            "eligible_count": 1,
+            "decision": {
+              "action": "replace",
+              "candidate_id": "alt-open-industry-report",
+              "effective_source_id": "alt-open-industry-report",
+              "reason": "与付费白皮书同主题，数据口径一致；CC BY 4.0 明确允许商业使用与公开发布，地区全球开放且有效期覆盖审计时点。",
+              "decided_by": "cli:resolve-all",
+              "decided_at": "2026-12-03T17:33:34.373694796Z"
+            },
+            "updated_at": "2026-12-03T17:33:34.373694796Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-0002",
+      "citation_id": "CIT-04",
+      "knowledge_id": "KN-GDPR-CROSSBORDER",
+      "citation_title": "跨境数据合规知识库引用欧盟数据集",
+      "source_id": "src-eu-gdpr-dataset",
+      "source_title": "EU Cross-Border Compliance Dataset 2025",
+      "audit_at": "2026-12-04T02:00:00Z",
+      "region": "CN",
+      "intended_uses": [
+        "research"
+      ],
+      "violations": [
+        {
+          "kind": "region_restricted",
+          "dimension": "region",
+          "message": "地区 CN 不在允许范围（EU/EEA）内（许可证 EU Open Data Licence v1.2）",
+          "expected": "allowed=[EU EEA] denied=[]",
+          "actual": "CN"
+        }
+      ],
+      "license_page": {
+        "source_id": "src-eu-gdpr-dataset",
+        "license_id": "EU-ODL-1.2",
+        "title": "EU Cross-Border Compliance Dataset 2025",
+        "page_url": "https://data.europa.eu/euodl/en",
+        "language": "zh-CN",
+        "body": "# 许可证页 · EU Cross-Border Compliance Dataset 2025\n\n发布方：EU Open Data Portal\n许可证：EU Open Data Licence v1.2（EU-ODL-1.2）\n许可主页：https://data.europa.eu/euodl/en\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n- 内部使用（internal）\n\n## 二、地区限制\n- 允许地区：EU、EEA（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2024-01-01（按 Europe/Brussels 时区日历日）\n- 到期日期：2026-12-31（当日结束后失效）\n- 条款摘要：仅限欧盟/欧洲经济区境内的研究、教学与内部使用；跨地区引用需另行授权。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · EU Cross-Border Compliance Dataset 2025 发布方：EU Open Data Portal 许可证：EU Open Data Licence v1.2（EU-ODL-1.2） 许可主页：https://data.europa.eu/euodl/en ## 一、允许用…",
+        "sha256": "645fa606fed81d189e6ef70f78e6b0058572c55645a874467a5ef6949ee619c2",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.366301308Z"
+      },
+      "candidates": [
+        {
+          "source_id": "alt-global-open-dataset",
+          "title": "Global Cross-Border Compliance Open Dataset",
+          "publisher": "Global Open Data Foundation",
+          "reason": "覆盖欧盟数据集的全部合规字段，并以 CC0 释放到公有领域；无地区限制，CN 团队可直接研究引用。",
+          "score": 0.92,
+          "license": {
+            "license_id": "CC0-1.0",
+            "name": "Creative Commons Zero 1.0（公有领域贡献）",
+            "allowed_uses": [
+              "research",
+              "education",
+              "citation",
+              "internal",
+              "commercial",
+              "redistribution",
+              "modification",
+              "public_web",
+              "ai_training"
+            ],
+            "requires_attribution": false,
+            "allowed_regions": [
+              "GLOBAL"
+            ],
+            "valid_from": "2023-01-01",
+            "valid_to": "2099-12-31",
+            "validity_tz": "UTC",
+            "page_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "terms_summary": "CC0 公有领域，放弃全部著作权，无用途与地区限制。"
+          },
+          "page_url": "https://data.global-open.example/compliance/license",
+          "eligible": true,
+          "evaluated_at": "2026-12-03T17:33:34.366518663Z"
+        }
+      ],
+      "mock_version": "mock-fixture-2026-12-04",
+      "mock_suggested_at": "2026-12-03T17:33:34.366518663Z",
+      "status": "resolved",
+      "processing_status": "replacement_applied",
+      "decision": {
+        "action": "replace",
+        "candidate_id": "alt-global-open-dataset",
+        "effective_source_id": "alt-global-open-dataset",
+        "reason": "覆盖欧盟数据集的全部合规字段，并以 CC0 释放到公有领域；无地区限制，CN 团队可直接研究引用。",
+        "decided_by": "cli:resolve-all",
+        "decided_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "created_at": "2026-12-03T17:33:34.366377103Z",
+      "updated_at": "2026-12-03T17:33:34.373694796Z",
+      "history": [
+        {
+          "seq": 1,
+          "at": "2026-12-03T17:33:34.366377103Z",
+          "actor": "cli:audit",
+          "action": "audit.detected",
+          "note": "审计检出许可冲突：地区限制冲突",
+          "to_status": "conflict",
+          "to_processing_status": "pending",
+          "snapshot": {
+            "id": "CF-0002",
+            "status": "conflict",
+            "processing_status": "pending",
+            "violation_kinds": [
+              "region_restricted"
+            ],
+            "candidate_count": 0,
+            "eligible_count": 0,
+            "updated_at": "2026-12-03T17:33:34.366377103Z"
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-03T17:33:34.366518663Z",
+          "actor": "cli:audit",
+          "action": "mock.suggested",
+          "note": "本地 mock（mock-fixture-2026-12-04）返回 1 个候选，1 个通过许可复核",
+          "from_status": "conflict",
+          "to_status": "conflict",
+          "from_processing_status": "pending",
+          "to_processing_status": "mock_suggested",
+          "snapshot": {
+            "id": "CF-0002",
+            "status": "conflict",
+            "processing_status": "mock_suggested",
+            "violation_kinds": [
+              "region_restricted"
+            ],
+            "candidate_count": 1,
+            "eligible_count": 1,
+            "updated_at": "2026-12-03T17:33:34.366518663Z"
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-03T17:33:34.373694796Z",
+          "actor": "cli:resolve-all",
+          "action": "conflict.replace",
+          "note": "采用可替换来源 alt-global-open-dataset（Global Cross-Border Compliance Open Dataset）",
+          "from_status": "conflict",
+          "to_status": "resolved",
+          "from_processing_status": "mock_suggested",
+          "to_processing_status": "replacement_applied",
+          "snapshot": {
+            "id": "CF-0002",
+            "status": "resolved",
+            "processing_status": "replacement_applied",
+            "violation_kinds": [
+              "region_restricted"
+            ],
+            "candidate_count": 1,
+            "eligible_count": 1,
+            "decision": {
+              "action": "replace",
+              "candidate_id": "alt-global-open-dataset",
+              "effective_source_id": "alt-global-open-dataset",
+              "reason": "覆盖欧盟数据集的全部合规字段，并以 CC0 释放到公有领域；无地区限制，CN 团队可直接研究引用。",
+              "decided_by": "cli:resolve-all",
+              "decided_at": "2026-12-03T17:33:34.373694796Z"
+            },
+            "updated_at": "2026-12-03T17:33:34.373694796Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-0003",
+      "citation_id": "CIT-05",
+      "knowledge_id": "KN-LLM-LICENSE-PAPER",
+      "citation_title": "论文观点用于商业产品并改写插图",
+      "source_id": "src-paper-ncnd",
+      "source_title": "License Compatibility in LLM Knowledge Bases（预印本）",
+      "audit_at": "2026-12-04T02:00:00Z",
+      "region": "US",
+      "intended_uses": [
+        "commercial",
+        "modification"
+      ],
+      "violations": [
+        {
+          "kind": "use_not_allowed",
+          "dimension": "use",
+          "message": "本次引用用途 [商业用途、修改衍生] 不在许可证允许用途 [研究、教学、引用署名] 内",
+          "expected": "research,education,citation",
+          "actual": "commercial,modification"
+        }
+      ],
+      "license_page": {
+        "source_id": "src-paper-ncnd",
+        "license_id": "CC-BY-NC-ND-4.0",
+        "title": "License Compatibility in LLM Knowledge Bases（预印本）",
+        "page_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "language": "zh-CN",
+        "body": "# 许可证页 · License Compatibility in LLM Knowledge Bases（预印本）\n\n发布方：arXiv 预印本平台 / 作者团队\n许可证：CC 署名-非商业性使用-禁止演绎 4.0（CC-BY-NC-ND-4.0）\n许可主页：https://creativecommons.org/licenses/by-nc-nd/4.0/\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n- 署名要求：必须保留作者/发布方署名与本许可证链接。\n\n## 二、地区限制\n- 允许地区：GLOBAL（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2024-03-15（按 UTC 时区日历日）\n- 到期日期：2099-12-31（当日结束后失效）\n- 条款摘要：允许署名引用与学习；禁止商业用途，禁止修改、翻译或再分发衍生版本。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · License Compatibility in LLM Knowledge Bases（预印本） 发布方：arXiv 预印本平台 / 作者团队 许可证：CC 署名-非商业性使用-禁止演绎 4.0（CC-BY-NC-ND-4.0） 许可主页：https://creativecommons.org/li…",
+        "sha256": "8e7b82fde9f3b56ee89516ff22193312cbd8093fe06b58742683a81a48e7b194",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.366560587Z"
+      },
+      "candidates": [
+        {
+          "source_id": "alt-paper-ccby",
+          "title": "License Compatibility in LLM Knowledge Bases（作者开放版）",
+          "publisher": "作者团队 / OpenReview",
+          "reason": "同一论文的作者自存档版本，采用 CC BY 4.0：允许商业使用、翻译改写与再分发，满足本次全部用途。",
+          "score": 0.97,
+          "license": {
+            "license_id": "CC-BY-4.0",
+            "name": "Creative Commons Attribution 4.0",
+            "allowed_uses": [
+              "research",
+              "education",
+              "citation",
+              "internal",
+              "commercial",
+              "redistribution",
+              "modification",
+              "public_web",
+              "ai_training"
+            ],
+            "requires_attribution": true,
+            "allowed_regions": [
+              "GLOBAL"
+            ],
+            "valid_from": "2024-04-01",
+            "valid_to": "2099-12-31",
+            "validity_tz": "UTC",
+            "page_url": "https://creativecommons.org/licenses/by/4.0/",
+            "terms_summary": "作者开放版允许商业与演绎，需按要求署名。"
+          },
+          "page_url": "https://openreview.example/pdf/license-compat-llm",
+          "eligible": true,
+          "evaluated_at": "2026-12-03T17:33:34.366791744Z"
+        },
+        {
+          "source_id": "alt-paper-nc-sa",
+          "title": "License Compatibility in LLM Knowledge Bases（第三方转载版）",
+          "publisher": "某论文聚合站",
+          "reason": "内容相近，但转载页标注 CC BY-NC-SA 4.0，仍禁止商业用途，不能满足商业+改写需求。",
+          "score": 0.58,
+          "license": {
+            "license_id": "CC-BY-NC-SA-4.0",
+            "name": "CC 署名-非商业性使用-相同方式共享 4.0",
+            "allowed_uses": [
+              "research",
+              "education",
+              "citation",
+              "internal",
+              "modification",
+              "redistribution"
+            ],
+            "requires_attribution": true,
+            "allowed_regions": [
+              "GLOBAL"
+            ],
+            "valid_from": "2024-05-01",
+            "valid_to": "2099-12-31",
+            "validity_tz": "UTC",
+            "page_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "terms_summary": "非商业且相同方式共享，商业用途与闭源衍生不被允许。"
+          },
+          "page_url": "https://paper-mirror.example/license-compat",
+          "eligible": false,
+          "checks": [
+            {
+              "kind": "use_not_allowed",
+              "dimension": "use",
+              "message": "本次引用用途 [商业用途、修改衍生] 不在许可证允许用途 [研究、教学、引用署名、内部使用、修改衍生、再分发] 内",
+              "expected": "research,education,citation,internal,modification,redistribution",
+              "actual": "commercial"
+            }
+          ],
+          "evaluated_at": "2026-12-03T17:33:34.366791744Z"
+        }
+      ],
+      "mock_version": "mock-fixture-2026-12-04",
+      "mock_suggested_at": "2026-12-03T17:33:34.366791744Z",
+      "status": "resolved",
+      "processing_status": "replacement_applied",
+      "decision": {
+        "action": "replace",
+        "candidate_id": "alt-paper-ccby",
+        "effective_source_id": "alt-paper-ccby",
+        "reason": "同一论文的作者自存档版本，采用 CC BY 4.0：允许商业使用、翻译改写与再分发，满足本次全部用途。",
+        "decided_by": "cli:resolve-all",
+        "decided_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "created_at": "2026-12-03T17:33:34.366649716Z",
+      "updated_at": "2026-12-03T17:33:34.373694796Z",
+      "history": [
+        {
+          "seq": 1,
+          "at": "2026-12-03T17:33:34.366649716Z",
+          "actor": "cli:audit",
+          "action": "audit.detected",
+          "note": "审计检出许可冲突：用途不被允许",
+          "to_status": "conflict",
+          "to_processing_status": "pending",
+          "snapshot": {
+            "id": "CF-0003",
+            "status": "conflict",
+            "processing_status": "pending",
+            "violation_kinds": [
+              "use_not_allowed"
+            ],
+            "candidate_count": 0,
+            "eligible_count": 0,
+            "updated_at": "2026-12-03T17:33:34.366649716Z"
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-03T17:33:34.366791744Z",
+          "actor": "cli:audit",
+          "action": "mock.suggested",
+          "note": "本地 mock（mock-fixture-2026-12-04）返回 2 个候选，1 个通过许可复核",
+          "from_status": "conflict",
+          "to_status": "conflict",
+          "from_processing_status": "pending",
+          "to_processing_status": "mock_suggested",
+          "snapshot": {
+            "id": "CF-0003",
+            "status": "conflict",
+            "processing_status": "mock_suggested",
+            "violation_kinds": [
+              "use_not_allowed"
+            ],
+            "candidate_count": 2,
+            "eligible_count": 1,
+            "updated_at": "2026-12-03T17:33:34.366791744Z"
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-03T17:33:34.373694796Z",
+          "actor": "cli:resolve-all",
+          "action": "conflict.replace",
+          "note": "采用可替换来源 alt-paper-ccby（License Compatibility in LLM Knowledge Bases（作者开放版））",
+          "from_status": "conflict",
+          "to_status": "resolved",
+          "from_processing_status": "mock_suggested",
+          "to_processing_status": "replacement_applied",
+          "snapshot": {
+            "id": "CF-0003",
+            "status": "resolved",
+            "processing_status": "replacement_applied",
+            "violation_kinds": [
+              "use_not_allowed"
+            ],
+            "candidate_count": 2,
+            "eligible_count": 1,
+            "decision": {
+              "action": "replace",
+              "candidate_id": "alt-paper-ccby",
+              "effective_source_id": "alt-paper-ccby",
+              "reason": "同一论文的作者自存档版本，采用 CC BY 4.0：允许商业使用、翻译改写与再分发，满足本次全部用途。",
+              "decided_by": "cli:resolve-all",
+              "decided_at": "2026-12-03T17:33:34.373694796Z"
+            },
+            "updated_at": "2026-12-03T17:33:34.373694796Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-0004",
+      "citation_id": "CIT-06",
+      "knowledge_id": "KN-GO-WIKI-LEGACY",
+      "citation_title": "引用旧 Wiki 中关于 weak 指针的说明",
+      "source_id": "src-legacy-wiki",
+      "source_title": "Go 语言旧版 Wiki 词条（2019 社区归档镜像）",
+      "audit_at": "2026-12-04T02:00:00Z",
+      "region": "CN",
+      "intended_uses": [
+        "citation"
+      ],
+      "violations": [
+        {
+          "kind": "license_expired",
+          "dimension": "validity",
+          "message": "许可证 CC BY-SA 3.0（旧版归档授权） 有效期至 2024-12-31（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+          "expected": "审计时点 \u003c 2025-01-01T00:00:00+08:00",
+          "actual": "2026-12-04T02:00:00Z"
+        }
+      ],
+      "license_page": {
+        "source_id": "src-legacy-wiki",
+        "license_id": "CC-BY-SA-3.0-LEGACY",
+        "title": "Go 语言旧版 Wiki 词条（2019 社区归档镜像）",
+        "page_url": "https://go-wiki-archive.example.org/license",
+        "language": "zh-CN",
+        "body": "# 许可证页 · Go 语言旧版 Wiki 词条（2019 社区归档镜像）\n\n发布方：Go 中文社区 Wiki 归档\n许可证：CC BY-SA 3.0（旧版归档授权）（CC-BY-SA-3.0-LEGACY）\n许可主页：https://go-wiki-archive.example.org/license\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n- 内部使用（internal）\n- 再分发（redistribution）\n- 修改衍生（modification）\n- 商业用途（commercial）\n\n## 二、地区限制\n- 允许地区：GLOBAL（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2018-01-01（按 Asia/Shanghai 时区日历日）\n- 到期日期：2024-12-31（当日结束后失效）\n- 条款摘要：旧版归档页面的授权有效期至 2024 年底，归档站未完成续期。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · Go 语言旧版 Wiki 词条（2019 社区归档镜像） 发布方：Go 中文社区 Wiki 归档 许可证：CC BY-SA 3.0（旧版归档授权）（CC-BY-SA-3.0-LEGACY） 许可主页：https://go-wiki-archive.example.org/license ## 一、允许…",
+        "sha256": "c62913eb267e280be3fc70047d67b266012f79805d96972d6de7edde032dca06",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.366866537Z"
+      },
+      "candidates": [
+        {
+          "source_id": "alt-legacy-mirror-expired",
+          "title": "Go Wiki 2024 镜像站（旧词条）",
+          "publisher": "社区镜像志愿者",
+          "reason": "主题与旧 Wiki 词条一致，但镜像页声明的授权窗口已于 2024-06-30 结束，当前不可作为合规来源。",
+          "score": 0.61,
+          "license": {
+            "license_id": "CC-BY-SA-4.0-MIRROR",
+            "name": "CC BY-SA 4.0（镜像站临时授权）",
+            "allowed_uses": [
+              "research",
+              "education",
+              "citation",
+              "internal",
+              "commercial",
+              "redistribution",
+              "modification"
+            ],
+            "requires_attribution": false,
+            "allowed_regions": [
+              "GLOBAL"
+            ],
+            "valid_from": "2019-01-01",
+            "valid_to": "2024-06-30",
+            "validity_tz": "Asia/Shanghai",
+            "page_url": "https://go-wiki-mirror.example.org/license",
+            "terms_summary": "镜像站临时授权已到期，志愿者尚未取得版权方续期。"
+          },
+          "page_url": "https://go-wiki-mirror.example.org/legacy/license",
+          "eligible": false,
+          "checks": [
+            {
+              "kind": "license_expired",
+              "dimension": "validity",
+              "message": "许可证 CC BY-SA 4.0（镜像站临时授权） 有效期至 2024-06-30（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+              "expected": "审计时点 \u003c 2024-07-01T00:00:00+08:00",
+              "actual": "2026-12-04T02:00:00Z"
+            }
+          ],
+          "evaluated_at": "2026-12-03T17:33:34.367042529Z"
+        }
+      ],
+      "mock_version": "mock-fixture-2026-12-04",
+      "mock_suggested_at": "2026-12-03T17:33:34.367042529Z",
+      "no_replacement_reason": "mock 返回的候选来源均不满足引用要求：候选 alt-legacy-mirror-expired 未通过复核：许可证 CC BY-SA 4.0（镜像站临时授权） 有效期至 2024-06-30（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+      "status": "blocked",
+      "processing_status": "unusable",
+      "decision": {
+        "action": "mark_unusable",
+        "reason": "mock 返回的候选来源均不满足引用要求：候选 alt-legacy-mirror-expired 未通过复核：许可证 CC BY-SA 4.0（镜像站临时授权） 有效期至 2024-06-30（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+        "decided_by": "cli:resolve-all",
+        "decided_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "created_at": "2026-12-03T17:33:34.366910394Z",
+      "updated_at": "2026-12-03T17:33:34.373694796Z",
+      "history": [
+        {
+          "seq": 1,
+          "at": "2026-12-03T17:33:34.366910394Z",
+          "actor": "cli:audit",
+          "action": "audit.detected",
+          "note": "审计检出许可冲突：许可已过期",
+          "to_status": "conflict",
+          "to_processing_status": "pending",
+          "snapshot": {
+            "id": "CF-0004",
+            "status": "conflict",
+            "processing_status": "pending",
+            "violation_kinds": [
+              "license_expired"
+            ],
+            "candidate_count": 0,
+            "eligible_count": 0,
+            "updated_at": "2026-12-03T17:33:34.366910394Z"
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-03T17:33:34.367042529Z",
+          "actor": "cli:audit",
+          "action": "mock.suggested",
+          "note": "本地 mock（mock-fixture-2026-12-04）返回 1 个候选，0 个通过许可复核；已记录明确不可使用原因",
+          "from_status": "conflict",
+          "to_status": "conflict",
+          "from_processing_status": "pending",
+          "to_processing_status": "mock_suggested",
+          "snapshot": {
+            "id": "CF-0004",
+            "status": "conflict",
+            "processing_status": "mock_suggested",
+            "violation_kinds": [
+              "license_expired"
+            ],
+            "candidate_count": 1,
+            "eligible_count": 0,
+            "updated_at": "2026-12-03T17:33:34.367042529Z"
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-03T17:33:34.373694796Z",
+          "actor": "cli:resolve-all",
+          "action": "conflict.mark_unusable",
+          "note": "判定该来源不可使用：mock 返回的候选来源均不满足引用要求：候选 alt-legacy-mirror-expired 未通过复核：许可证 CC BY-SA 4.0（镜像站临时授权） 有效期至 2024-06-30（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+          "from_status": "conflict",
+          "to_status": "blocked",
+          "from_processing_status": "mock_suggested",
+          "to_processing_status": "unusable",
+          "snapshot": {
+            "id": "CF-0004",
+            "status": "blocked",
+            "processing_status": "unusable",
+            "violation_kinds": [
+              "license_expired"
+            ],
+            "candidate_count": 1,
+            "eligible_count": 0,
+            "decision": {
+              "action": "mark_unusable",
+              "reason": "mock 返回的候选来源均不满足引用要求：候选 alt-legacy-mirror-expired 未通过复核：许可证 CC BY-SA 4.0（镜像站临时授权） 有效期至 2024-06-30（Asia/Shanghai 当日结束），审计时点 2026-12-04T02:00:00Z 已超出有效期。",
+              "decided_by": "cli:resolve-all",
+              "decided_at": "2026-12-03T17:33:34.373694796Z"
+            },
+            "updated_at": "2026-12-03T17:33:34.373694796Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-0005",
+      "citation_id": "CIT-07",
+      "knowledge_id": "KN-GO-NEXT-PREVIEW",
+      "citation_title": "前瞻文章引用 2027 版预览文档",
+      "source_id": "src-future-doc",
+      "source_title": "Go Next 标准库预览文档（2027 版草案）",
+      "audit_at": "2026-12-04T02:00:00Z",
+      "region": "CN",
+      "intended_uses": [
+        "citation",
+        "education"
+      ],
+      "violations": [
+        {
+          "kind": "license_not_effective",
+          "dimension": "validity",
+          "message": "许可证 预览文档许可协议（未生效） 自 2027-01-01（UTC）起生效，审计时点 2026-12-04T02:00:00Z 尚未进入有效期。",
+          "expected": "审计时点 \u003e= 2027-01-01T00:00:00Z",
+          "actual": "2026-12-04T02:00:00Z"
+        }
+      ],
+      "license_page": {
+        "source_id": "src-future-doc",
+        "license_id": "PREVIEW-DOC-1.0",
+        "title": "Go Next 标准库预览文档（2027 版草案）",
+        "page_url": "https://go-next-preview.example.dev/license",
+        "language": "zh-CN",
+        "body": "# 许可证页 · Go Next 标准库预览文档（2027 版草案）\n\n发布方：Go 社区预览站\n许可证：预览文档许可协议（未生效）（PREVIEW-DOC-1.0）\n许可主页：https://go-next-preview.example.dev/license\n\n## 一、允许用途\n- 研究（research）\n- 教学（education）\n- 引用署名（citation）\n\n## 二、地区限制\n- 允许地区：GLOBAL（GLOBAL 表示全球）。\n\n## 三、有效期\n- 生效日期：2027-01-01（按 UTC 时区日历日）\n- 到期日期：2028-12-31（当日结束后失效）\n- 条款摘要：草案文档许可自 2027-01-01 起生效；生效前仅可阅读，不得作为正式引用来源。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · Go Next 标准库预览文档（2027 版草案） 发布方：Go 社区预览站 许可证：预览文档许可协议（未生效）（PREVIEW-DOC-1.0） 许可主页：https://go-next-preview.example.dev/license ## 一、允许用途 - 研究（research） - 教…",
+        "sha256": "9022ce00e55e86b4e7c53d9e037a306c4e6dbc48186e1e7fe0211ad89d574d23",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.367112663Z"
+      },
+      "candidates": [
+        {
+          "source_id": "alt-current-stdlib-docs",
+          "title": "Go 1.24 标准库官方文档（当前稳定版）",
+          "publisher": "Go Team / Google LLC",
+          "reason": "Go 1.24 为当前稳定版本，官方文档采用 BSD 许可，允许引用与教学用途，有效期长期且全球可用。",
+          "score": 0.9,
+          "license": {
+            "license_id": "BSD-3-CLAUSE-GO",
+            "name": "Go BSD 3-Clause License",
+            "allowed_uses": [
+              "research",
+              "education",
+              "citation",
+              "internal",
+              "commercial",
+              "redistribution",
+              "modification",
+              "public_web",
+              "ai_training"
+            ],
+            "requires_attribution": true,
+            "allowed_regions": [
+              "GLOBAL"
+            ],
+            "valid_from": "2025-02-11",
+            "valid_to": "2099-12-31",
+            "validity_tz": "UTC",
+            "page_url": "https://go.dev/LICENSE",
+            "terms_summary": "Go 官方文档许可，保留版权声明即可自由引用。"
+          },
+          "page_url": "https://go.dev/doc/go1.24",
+          "eligible": true,
+          "evaluated_at": "2026-12-03T17:33:34.367226136Z"
+        }
+      ],
+      "mock_version": "mock-fixture-2026-12-04",
+      "mock_suggested_at": "2026-12-03T17:33:34.367226136Z",
+      "status": "resolved",
+      "processing_status": "replacement_applied",
+      "decision": {
+        "action": "replace",
+        "candidate_id": "alt-current-stdlib-docs",
+        "effective_source_id": "alt-current-stdlib-docs",
+        "reason": "Go 1.24 为当前稳定版本，官方文档采用 BSD 许可，允许引用与教学用途，有效期长期且全球可用。",
+        "decided_by": "cli:resolve-all",
+        "decided_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "created_at": "2026-12-03T17:33:34.36714686Z",
+      "updated_at": "2026-12-03T17:33:34.373694796Z",
+      "history": [
+        {
+          "seq": 1,
+          "at": "2026-12-03T17:33:34.36714686Z",
+          "actor": "cli:audit",
+          "action": "audit.detected",
+          "note": "审计检出许可冲突：许可尚未生效",
+          "to_status": "conflict",
+          "to_processing_status": "pending",
+          "snapshot": {
+            "id": "CF-0005",
+            "status": "conflict",
+            "processing_status": "pending",
+            "violation_kinds": [
+              "license_not_effective"
+            ],
+            "candidate_count": 0,
+            "eligible_count": 0,
+            "updated_at": "2026-12-03T17:33:34.36714686Z"
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-03T17:33:34.367226136Z",
+          "actor": "cli:audit",
+          "action": "mock.suggested",
+          "note": "本地 mock（mock-fixture-2026-12-04）返回 1 个候选，1 个通过许可复核",
+          "from_status": "conflict",
+          "to_status": "conflict",
+          "from_processing_status": "pending",
+          "to_processing_status": "mock_suggested",
+          "snapshot": {
+            "id": "CF-0005",
+            "status": "conflict",
+            "processing_status": "mock_suggested",
+            "violation_kinds": [
+              "license_not_effective"
+            ],
+            "candidate_count": 1,
+            "eligible_count": 1,
+            "updated_at": "2026-12-03T17:33:34.367226136Z"
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-03T17:33:34.373694796Z",
+          "actor": "cli:resolve-all",
+          "action": "conflict.replace",
+          "note": "采用可替换来源 alt-current-stdlib-docs（Go 1.24 标准库官方文档（当前稳定版））",
+          "from_status": "conflict",
+          "to_status": "resolved",
+          "from_processing_status": "mock_suggested",
+          "to_processing_status": "replacement_applied",
+          "snapshot": {
+            "id": "CF-0005",
+            "status": "resolved",
+            "processing_status": "replacement_applied",
+            "violation_kinds": [
+              "license_not_effective"
+            ],
+            "candidate_count": 1,
+            "eligible_count": 1,
+            "decision": {
+              "action": "replace",
+              "candidate_id": "alt-current-stdlib-docs",
+              "effective_source_id": "alt-current-stdlib-docs",
+              "reason": "Go 1.24 为当前稳定版本，官方文档采用 BSD 许可，允许引用与教学用途，有效期长期且全球可用。",
+              "decided_by": "cli:resolve-all",
+              "decided_at": "2026-12-03T17:33:34.373694796Z"
+            },
+            "updated_at": "2026-12-03T17:33:34.373694796Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-0006",
+      "citation_id": "CIT-08",
+      "knowledge_id": "KN-MARKETS-EMBARGO",
+      "citation_title": "金融风控研究引用受限数据库",
+      "source_id": "src-embargoed-db",
+      "source_title": "Global Markets Embargoed Database（受限金融数据库）",
+      "audit_at": "2026-12-04T02:00:00Z",
+      "region": "CN",
+      "intended_uses": [
+        "research"
+      ],
+      "violations": [
+        {
+          "kind": "region_restricted",
+          "dimension": "region",
+          "message": "地区 CN 在许可证明确禁止名单（CN/RU）中（许可证 Meridian 受限数据许可 2.0）",
+          "expected": "allowed=[] denied=[CN RU]",
+          "actual": "CN"
+        }
+      ],
+      "license_page": {
+        "source_id": "src-embargoed-db",
+        "license_id": "EMBARGO-DATA-2.0",
+        "title": "Global Markets Embargoed Database（受限金融数据库）",
+        "page_url": "https://data.meridian.example/license",
+        "language": "zh-CN",
+        "body": "# 许可证页 · Global Markets Embargoed Database（受限金融数据库）\n\n发布方：Meridian Data Ltd.\n许可证：Meridian 受限数据许可 2.0（EMBARGO-DATA-2.0）\n许可主页：https://data.meridian.example/license\n\n## 一、允许用途\n- 研究（research）\n- 内部使用（internal）\n\n## 二、地区限制\n- 明确禁止地区：CN、RU\n- 允许地区：全球（未设置地区白名单）。\n\n## 三、有效期\n- 生效日期：2022-01-01（按 UTC 时区日历日）\n- 到期日期：2030-12-31（当日结束后失效）\n- 条款摘要：全球范围授权研究使用，但明确禁止 CN、RU 地区的访问、引用与数据导出。\n\n\u003e 本页面由本地 mock 许可门户接口提供，供审计系统通过 HTTP 读取与留痕。\n",
+        "excerpt": "# 许可证页 · Global Markets Embargoed Database（受限金融数据库） 发布方：Meridian Data Ltd. 许可证：Meridian 受限数据许可 2.0（EMBARGO-DATA-2.0） 许可主页：https://data.meridian.example/license …",
+        "sha256": "dece3d8847b51ac581d10d83eda3af028fe25bb23ff786c47fa6c0c6cad6e867",
+        "via": "local-license-mock/mock-fixture-2026-12-04",
+        "status_code": 200,
+        "fetched_at": "2026-12-03T17:33:34.367287491Z"
+      },
+      "candidates": [],
+      "mock_version": "mock-fixture-2026-12-04",
+      "mock_suggested_at": "2026-12-03T17:33:34.367397591Z",
+      "no_replacement_reason": "该数据库许可明确禁止 CN 地区访问与引用；本地 mock 替代目录中没有同主题且面向 CN 的合规来源，建议更换知识来源或取得 Meridian 书面地区授权。",
+      "status": "blocked",
+      "processing_status": "unusable",
+      "decision": {
+        "action": "mark_unusable",
+        "reason": "该数据库许可明确禁止 CN 地区访问与引用；本地 mock 替代目录中没有同主题且面向 CN 的合规来源，建议更换知识来源或取得 Meridian 书面地区授权。",
+        "decided_by": "cli:resolve-all",
+        "decided_at": "2026-12-03T17:33:34.373694796Z"
+      },
+      "created_at": "2026-12-03T17:33:34.367332324Z",
+      "updated_at": "2026-12-03T17:33:34.373694796Z",
+      "history": [
+        {
+          "seq": 1,
+          "at": "2026-12-03T17:33:34.367332324Z",
+          "actor": "cli:audit",
+          "action": "audit.detected",
+          "note": "审计检出许可冲突：地区限制冲突",
+          "to_status": "conflict",
+          "to_processing_status": "pending",
+          "snapshot": {
+            "id": "CF-0006",
+            "status": "conflict",
+            "processing_status": "pending",
+            "violation_kinds": [
+              "region_restricted"
+            ],
+            "candidate_count": 0,
+            "eligible_count": 0,
+            "updated_at": "2026-12-03T17:33:34.367332324Z"
+          }
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-03T17:33:34.367397591Z",
+          "actor": "cli:audit",
+          "action": "mock.suggested",
+          "note": "本地 mock（mock-fixture-2026-12-04）返回 0 个候选，0 个通过许可复核；已记录明确不可使用原因",
+          "from_status": "conflict",
+          "to_status": "conflict",
+          "from_processing_status": "pending",
+          "to_processing_status": "mock_suggested",
+          "snapshot": {
+            "id": "CF-0006",
+            "status": "conflict",
+            "processing_status": "mock_suggested",
+            "violation_kinds": [
+              "region_restricted"
+            ],
+            "candidate_count": 0,
+            "eligible_count": 0,
+            "updated_at": "2026-12-03T17:33:34.367397591Z"
+          }
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-03T17:33:34.373694796Z",
+          "actor": "cli:resolve-all",
+          "action": "conflict.mark_unusable",
+          "note": "判定该来源不可使用：该数据库许可明确禁止 CN 地区访问与引用；本地 mock 替代目录中没有同主题且面向 CN 的合规来源，建议更换知识来源或取得 Meridian 书面地区授权。",
+          "from_status": "conflict",
+          "to_status": "blocked",
+          "from_processing_status": "mock_suggested",
+          "to_processing_status": "unusable",
+          "snapshot": {
+            "id": "CF-0006",
+            "status": "blocked",
+            "processing_status": "unusable",
+            "violation_kinds": [
+              "region_restricted"
+            ],
+            "candidate_count": 0,
+            "eligible_count": 0,
+            "decision": {
+              "action": "mark_unusable",
+              "reason": "该数据库许可明确禁止 CN 地区访问与引用；本地 mock 替代目录中没有同主题且面向 CN 的合规来源，建议更换知识来源或取得 Meridian 书面地区授权。",
+              "decided_by": "cli:resolve-all",
+              "decided_at": "2026-12-03T17:33:34.373694796Z"
+            },
+            "updated_at": "2026-12-03T17:33:34.373694796Z"
+          }
+        }
+      ]
+    }
+  ]
+}
