@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上下文预算 · {{.Report.RequestID}}</title>
+<style>
+:root{--ink:#16202b;--muted:#5c6b7a;--line:#d9e0e6;--bg:#f4f6f8;--card:#ffffff;--ok:#1e8449;--okbg:#e7f6ee;--bad:#b3261e;--badbg:#fdecea;--accent:#1f6fb2;--locked:#7d3c98;--goal:#1f6fb2;--history:#117a65;--warn:#b9770e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+h1{margin:0 0 6px;font-size:26px;letter-spacing:-.01em}
+h2{margin:30px 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
+p{margin:0 0 10px;color:var(--muted)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.badge{padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;border:1px solid transparent}
+.badge.ok{background:var(--okbg);color:var(--ok);border-color:#a9dfbf}
+.badge.bad{background:var(--badbg);color:var(--bad);border-color:#f5b7b1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,40,60,.04)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.metric span{display:block;color:var(--muted);font-size:12px}
+.metric strong{display:block;margin-top:4px;font-size:22px;font-variant-numeric:tabular-nums}
+.metric.good strong{color:var(--ok)} .metric.bad strong{color:var(--bad)}
+.stop-panel{background:var(--badbg);border:1px solid #f1a9a0;border-left:6px solid var(--bad);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.stop-panel h2{margin-top:0;color:var(--bad)}
+.stop-msg{color:#7b241c;white-space:pre-wrap}
+.stop-code{color:#7b241c;margin-bottom:8px}
+.stop-code code{background:#fff;border:1px solid #f1a9a0;border-radius:6px;padding:2px 7px}
+.arith{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.arith span{background:#fff;border:1px solid #f1a9a0;border-radius:8px;padding:6px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.bar-track{position:relative;display:flex;height:34px;border-radius:8px;overflow:visible;background:#eef2f5;border:1px solid var(--line)}
+.seg{height:100%;min-width:2px}
+.seg-locked{background:var(--locked)} .seg-goal{background:var(--goal)} .seg-history{background:var(--history)}
+.marker{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--warn);z-index:2}
+.marker::after{content:"输入预算 " attr(data-label);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--warn);font-weight:700;white-space:nowrap}
+.bar-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;color:var(--muted);font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid #eef1f4;text-align:left;vertical-align:top}
+th{background:#f7f9fb;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.layer-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.layer-tag{display:inline-block;padding:3px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:13px}
+.tag-locked{background:var(--locked)} .tag-goal{background:var(--goal)} .tag-history{background:var(--history)}
+.hard-row{background:#fdf6f6}
+.hard-flag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:var(--bad);color:#fff;font-size:11px;font-weight:700}
+.action{display:inline-block;padding:2px 8px;border-radius:6px;background:#eef2f5;color:#33475b;font-size:12px;white-space:nowrap}
+.action-mock_retain_verbatim{background:#f4ecf7;color:var(--locked)}
+.action-history_round_summary{background:#e8f8f5;color:var(--history)}
+.action-goal_statement_tightened,.action-goal_note_extracted{background:#eaf2f8;color:var(--goal)}
+.action-locked_note_extracted{background:#f4ecf7;color:var(--locked)}
+.action-kept_recent_verbatim{background:#eef2f5;color:var(--muted)}
+.action-deferred_by_hard_gate{background:#fef5e7;color:var(--warn)}
+.mock-id{margin-top:4px;color:var(--locked)}
+.save{color:var(--ok);font-weight:700}
+.preview{margin-top:4px;color:var(--muted);max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fp code{color:var(--muted)}
+.dispatch{border-left:6px solid var(--ok)}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer code{color:#33475b}
+.empty{color:var(--muted)}
+@media (max-width:640px){.preview{max-width:220px}.metric strong{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header class="page-head">
+  <div>
+    <h1>上下文分层压缩预算页</h1>
+    <p>请求 <code>{{.Report.RequestID}}</code> · {{.Report.Title}} · 锁定内容 / 当前目标 / 历史摘要 三级压缩 · Go 1.24 标准库 · 不可删除约束走本地 mock</p>
+  </div>
+  <div class="badge {{.StatusKind}}">{{.StatusText}}</div>
+</header>
+
+{{if .Stop}}
+<section class="stop-panel">
+  <h2>超限停止面板</h2>
+  <div class="stop-code">停止码 <code>{{.Stop.Code}}</code></div>
+  <div class="stop-msg">{{.Stop.Message}}</div>
+  <div class="arith">
+    <span>上下文窗口 {{.Stop.ContextWindow}}</span>
+    <span>输出预留 {{.Stop.ReserveOutputTokens}}</span>
+    <span>安全余量 {{.Stop.SafetyMarginTokens}}</span>
+    <span>输入预算 {{.Stop.InputAllowanceTokens}}</span>
+    <span>不可压缩/剩余需求 {{.Stop.RequiredInputTokens}}</span>
+    <span>缺口 {{.Stop.DeficitTokens}}</span>
+  </div>
+  <table class="src-table">
+    <thead><tr><th>#</th><th>层级</th><th>条目</th><th class="num">Token</th><th class="num">占比</th><th>指纹与预览</th></tr></thead>
+    <tbody>
+    {{range $i, $s := .Stop.Sources}}
+      <tr>
+        <td class="num">{{$i}}</td>
+        <td>{{$s.LayerLabel}}</td>
+        <td><code>{{$s.ItemID}}</code><div>{{$s.Kind}}{{if $s.Hard}} · 不可删除{{end}}</div></td>
+        <td class="num">{{$s.Tokens}}</td>
+        <td class="num">{{printf "%.1f" $s.SharePct}}%</td>
+        <td class="fp"><code>{{fingerprint $s.SHA256}}</code><div class="preview">{{$s.Preview}}</div></td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{if .Stop.LargestSource.ItemID}}<p>最大超限来源：<code>{{.Stop.LargestSource.ItemID}}</code>（{{.Stop.LargestSource.Tokens}} tokens）</p>{{end}}
+</section>
+{{end}}
+
+<section class="cards">
+  <div class="metric"><span>上下文窗口</span><strong>{{.Report.Budget.ContextWindow}}</strong></div>
+  <div class="metric"><span>输入预算（扣输出/余量）</span><strong>{{.Report.Budget.InputAllowanceTokens}}</strong></div>
+  <div class="metric"><span>压缩前估算</span><strong>{{.Report.Budget.BeforeTotalTokens}}</strong></div>
+  <div class="metric {{if .Report.Budget.Fits}}good{{else}}bad{{end}}"><span>压缩后重估</span><strong>{{.Report.Budget.AfterTotalTokens}}</strong></div>
+  <div class="metric"><span>压缩节省</span><strong>{{if gt .Report.Budget.SavedTokens 0}}-{{.Report.Budget.SavedTokens}}{{else}}0{{end}}</strong></div>
+  <div class="metric {{if .Report.Budget.Fits}}good{{else}}bad{{end}}"><span>预算剩余</span><strong>{{.Report.Budget.RemainingTokens}}</strong></div>
+</section>
+
+<section class="card">
+  <h2>预算占用（按窗口比例）</h2>
+  <div class="bar-track">
+    <div class="seg seg-locked" style="width:{{.LockedPct}}%" title="锁定内容：{{.Report.Compression.Final.LockedTokens}} tokens"></div>
+    <div class="seg seg-goal" style="width:{{.GoalPct}}%" title="当前目标：{{.Report.Compression.Final.GoalTokens}} tokens"></div>
+    <div class="seg seg-history" style="width:{{.HistoryPct}}%" title="历史摘要：{{.Report.Compression.Final.HistoryTokens}} tokens"></div>
+    <div class="marker" style="left:{{.BudgetPct}}%" data-label="{{.Report.Budget.InputAllowanceTokens}}"></div>
+  </div>
+  <div class="bar-legend">
+    <span><i class="dot" style="background:var(--locked)"></i>锁定内容 {{.Report.Compression.Baseline.LockedTokens}} → {{.Report.Compression.Final.LockedTokens}}</span>
+    <span><i class="dot" style="background:var(--goal)"></i>当前目标 {{.Report.Compression.Baseline.GoalTokens}} → {{.Report.Compression.Final.GoalTokens}}</span>
+    <span><i class="dot" style="background:var(--history)"></i>历史摘要 {{.Report.Compression.Baseline.HistoryTokens}} → {{.Report.Compression.Final.HistoryTokens}}</span>
+    <span><i class="dot" style="background:var(--warn)"></i>输入预算线 {{.Report.Budget.InputAllowanceTokens}}</span>
+  </div>
+</section>
+
+<section>
+  <h2>三层压缩明细</h2>
+  {{range .Report.Compression.Layers}}
+  <div class="card">
+    <div class="layer-head">
+      <span class="layer-tag tag-{{.Layer}}">{{.Label}} · {{.Layer}}</span>
+      <span class="mono">{{.BeforeTokens}} tokens → {{.AfterTokens}} tokens（节省 {{.SavedTokens}}）</span>
+    </div>
+    <table>
+      <thead><tr><th>条目</th><th>类型</th><th>压缩动作</th><th class="num">Token 前→后</th><th>指纹与预览</th></tr></thead>
+      <tbody>
+      {{range .Items}}
+        <tr class="{{if .Hard}}hard-row{{end}}">
+          <td><code>{{.ID}}</code>{{if .Hard}}<span class="hard-flag">不可删除</span>{{end}}</td>
+          <td>{{.Kind}}{{if .Role}} · {{.Role}}{{end}}</td>
+          <td>
+            <span class="action action-{{.Action}}">{{.Action}}</span>
+            {{if .MockResponseID}}<div class="mock-id">mock 响应 {{.MockResponseID}}</div>{{end}}
+          </td>
+          <td class="num">{{.BeforeTokens}} → {{.AfterTokens}}{{if gt .BeforeTokens .AfterTokens}} <span class="save">(-{{sub .BeforeTokens .AfterTokens}})</span>{{end}}</td>
+          <td class="fp"><code>{{fingerprint .BeforeSHA256}}</code><div class="preview">{{.BeforePreview}}</div></td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+  {{end}}
+</section>
+
+<section class="card">
+  <h2>压缩步骤与 Token 重估（{{len .Report.Compression.Steps}} 步）</h2>
+  <table>
+    <thead><tr><th>#</th><th>轮</th><th>层级</th><th>动作</th><th>目标</th><th>说明</th><th class="num">前→后</th><th class="num">重估总量</th></tr></thead>
+    <tbody>
+    {{range .Report.Compression.Steps}}
+      <tr>
+        <td class="num">{{.Seq}}</td>
+        <td class="num">{{roundLabel .Round}}</td>
+        <td>{{.Layer}}</td>
+        <td><span class="action action-{{.Action}}">{{.Action}}</span></td>
+        <td><code>{{.TargetID}}</code></td>
+        <td>{{.Detail}}</td>
+        <td class="num">{{.BeforeTokens}} → {{.AfterTokens}}{{if gt .BeforeTokens .AfterTokens}} <span class="save">-{{sub .BeforeTokens .AfterTokens}}</span>{{end}}</td>
+        <td class="num"><strong>{{.EstimatedTotalAfter}}</strong></td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>本地 mock 响应登记（{{len .Report.Compression.MockCalls}} 条）</h2>
+  {{if .Report.Compression.MockCalls}}
+  <table>
+    <thead><tr><th>作用域</th><th>目标</th><th>响应编号</th><th>决策</th><th>来源</th></tr></thead>
+    <tbody>
+    {{range .Report.Compression.MockCalls}}
+      <tr><td>{{.Scope}}</td><td><code>{{.TargetID}}</code></td><td><code>{{.MockResponseID}}</code></td><td>{{.Decision}}</td><td>{{.Source}}</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="empty">本次未调用本地 mock。</p>{{end}}
+</section>
+
+{{if .Dispatch}}
+<section class="card dispatch">
+  <h2>闸门通过后的本地 mock 生成</h2>
+  <p>响应 <code>{{.Dispatch.MockResponseID}}</code> · {{.Dispatch.CompletionTokens}} tokens · 来源 {{.Dispatch.Via}}</p>
+  <p>{{.Dispatch.CompletionPreview}}</p>
+</section>
+{{end}}
+
+<footer>
+  <p>快照写回 <code>{{.Report.Artifacts.WritebackJSON}}</code></p>
+  <p>报告 JSON <code>{{.Report.Artifacts.ReportJSON}}</code> · 预算页 <code>{{.Report.Artifacts.BudgetPage}}</code> · mock 文件 <code>{{.Report.Artifacts.MockFile}}</code></p>
+  <p>实现仅使用 Go 1.24 标准库；硬约束逐字保留，无法满足硬约束时停止请求，不进行静默截断。</p>
+</footer>
+</main>
+</body>
+</html>

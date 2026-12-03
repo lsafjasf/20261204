@@ -1,0 +1,85 @@
+{
+  "request_id": "ctx-hard-overflow-001",
+  "title": "锁定硬约束地板超过窗口 · 必须停止",
+  "model": {
+    "context_window": 2048,
+    "id": "mock-window-2048",
+    "request_overhead_tokens": 32,
+    "reserve_output_tokens": 512,
+    "safety_margin_tokens": 128
+  },
+  "locked": [
+    {
+      "hard": true,
+      "id": "HARD-01",
+      "kind": "hard_constraint",
+      "mock_response_id": "MOCK-CR-HARD-01",
+      "source": "task-spec:stop-on-overflow",
+      "text": "【不可删除硬约束 HARD-01｜窗口超限必须停止】本约束规定：在任何一次模型请求发出之前，系统必须先按照锁定内容、当前目标、历史摘要三个层级估算并重新估算 Token；当上下文总量超过模型窗口时，允许对历史摘要与当前目标的可压缩部分执行分级压缩，但锁定内容中的本约束以及其余标记为 hard=true 的条目属于不可删除约束，其文本必须逐字保留，任何压缩算法、摘要模型或截断逻辑都不得改写、缩写、平移或删除其中的任何字符。若在完成锁定层处理之后，所有不可删除硬约束的 Token 之和加上请求框架开销仍然超过可用于输入的预算（上下文窗口减去输出预留与安全余量），则视为硬约束无法满足，系统必须立即停止本次请求，不得以静默截断、丢弃锁定条目、缩小输出预留、省略安全余量或伪造 Token 计数等方式让请求看起来能够通过。停止时必须输出结构化的超限来源，逐条指明是哪一个锁定条目、属于哪一层、占用多少 Token、占不可压缩地板的比例、SHA-256 指纹与文本预览，并将超限来源与完整压缩快照原子写回输入 JSON 文件，同时在预算页的红色停止面板中呈现。本约束本身的文本长度也是预算的一部分；如果仅仅是本约束与同组硬约束就已经超过窗口，停止行为是正确且唯一允许的行为，任何继续生成的尝试都属于违规。"
+    },
+    {
+      "hard": true,
+      "id": "HARD-02",
+      "kind": "hard_constraint",
+      "mock_response_id": "MOCK-CR-HARD-02",
+      "source": "task-spec:snapshot-writeback",
+      "text": "【不可删除硬约束 HARD-02｜快照与写回审计】每一次分级压缩都必须生成压缩快照，记录请求编号、压缩前分层账本、压缩后分层账本、按锁定内容、当前目标、历史摘要排列的逐层条目快照、每一个压缩步骤的序号、轮次、动作、目标、前后 Token 与每一步重估后的总量，以及所有本地 mock 响应的登记记录。快照中的条目必须保存压缩前与压缩后的 SHA-256 指纹和文本预览，确保任何字段都可以回溯；压缩动作只能产生新的文本与新版本快照，不得原地覆盖或销毁原始约束文本。无论最终状态是就绪还是停止，compression_snapshot 与 overlimit_source 两个字段都必须写回最初读取的 JSON 文件并采用原子替换、保留其他未知字段；停止路径下 overlimit_source 不能为空，必须包含 code、message、预算算术、缺口与按 Token 降序的来源列表。预算页 HTML 与 budget-report.json 也必须同步生成，使评审者无需运行额外命令即可看到停止原因。禁止只把超限信息打印到标准输出而不写回 JSON，也禁止在写回失败时仍然报告成功；写回使用临时文件加 rename，失败必须以非零退出码暴露。"
+    },
+    {
+      "hard": true,
+      "id": "HARD-03",
+      "kind": "hard_constraint",
+      "mock_response_id": "MOCK-CR-HARD-03",
+      "source": "task-spec:go-stdlib-only",
+      "text": "【不可删除硬约束 HARD-03｜实现技术栈】分级压缩、Token 估算、JSON 读写、哈希指纹与 HTML 预算页必须全部由 Go 1.24 标准库逻辑完成：允许使用 encoding/json、html/template、embed、crypto/sha256、encoding/hex、strings、strconv、unicode、unicode/utf8、bufio、sort、os、path/filepath、flag 等标准包；禁止引入任何第三方分词器、压缩库、模板引擎或网络 SDK，go.mod 中不得出现 require 块，构建与测试必须在离线环境通过 go build ./... 与 go test ./... 验证。Token 估算器必须是确定性的纯函数，对同样的文本在任意次运行中给出同样的数字；压缩器不得调用外部模型 API，锁定硬约束所需的响应只能来自仓库内 mock JSON 文件或内置确定性 mock。代码应当组织为可测试的包，核心压缩与预算判定必须有单元测试覆盖成功压缩、硬超限停止、来源归因、写回内容与硬约束指纹不变等场景。若运行环境工具链版本高于 Go 1.24，go.mod 仍声明 go 1.24 且不得使用 1.24 之后才引入的标准库 API。"
+    },
+    {
+      "hard": true,
+      "id": "HARD-04",
+      "kind": "hard_constraint",
+      "mock_response_id": "MOCK-CR-HARD-04",
+      "source": "task-spec:budget-page",
+      "text": "【不可删除硬约束 HARD-04｜预算页与呈现】预算页必须由程序输出为自包含的静态 HTML 文件，样式内联、无外部脚本与字体依赖，离线可打开；页面需要呈现状态徽章、六项预算指标、按窗口比例的分层占用条与输入预算线、三层逐条目明细表、压缩步骤表、本地 mock 登记表，以及停止时的超限来源面板。命令行标准输出需要同时打印中文文本预算摘要，包括窗口、输出预留、安全余量、输入预算、压缩前后 Token、节省量、剩余、分层数字、步骤数、mock 条数与产物路径。任何情况下都不允许通过静默截断继续生成：代码中不得存在对 hard=true 条目执行切片、省略或替换的分支；测试必须断言硬约束文本在压缩前后 SHA-256 一致，并断言硬超限场景下 CLI 退出码为 2、报告中不产生 dispatch 记录、HTML 包含最大来源条目编号。演示脚本应分别运行成功场景与硬超限场景，保留两个场景写回后的 JSON 与 HTML 产物，便于评审直接检查。"
+    },
+    {
+      "compressible": true,
+      "hard": false,
+      "id": "LK-201",
+      "kind": "locked_format_note",
+      "source": "product:notes",
+      "text": "锁定层还包含一条可以压缩的格式说明：预算页配色建议使用浅色背景与深色文字，成功状态用绿色、停止状态用红色、预算线用琥珀色；表格需要斑马纹或分隔线，数字使用等宽字体并右对齐；所有时间戳如非必要可以省略以保证产物可复现；页面在窄屏下应允许表格横向滚动或卡片换行；不要在页面中引用任何外部 CDN、图片或统计脚本；JSON 报告使用两个空格缩进并关闭 HTML 转义以便中文直接阅读；CLI 摘要使用分隔线组织层次，路径使用反引号风格的纯文本展示；如果未来增加 HTTP 服务模式，也应复用同一个 report 渲染函数，避免页面逻辑分叉。"
+    }
+  ],
+  "goal": {
+    "notes": [
+      {
+        "compressible": true,
+        "id": "GN-H1",
+        "text": "本场景与成功场景共享同一套代码与 mock 数据，区别只在于窗口配置和锁定约束长度；目的是证明闸门不是只在内容恰好可压缩时才工作。评审可以运行 scripts/demo.sh 观察两个退出码与两份产物。"
+      }
+    ],
+    "statement": "请验证硬约束超限路径：当锁定的不可删除约束本身就超出模型窗口时，系统必须在锁定层停止，给出按 Token 排序的超限来源，写回 JSON 并渲染红色预算页，退出码为 2，且不得压缩或改写任何硬约束。"
+  },
+  "history": [
+    {
+      "index": 1,
+      "role": "user",
+      "text": "我们要专门构造一个必停场景：把四条不可删除硬约束写得足够长，让它们的 Token 地板超过一个小窗口模型的输入预算。这样即使历史和目标完全不占空间，闸门也必须停止。"
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "text": "明白。硬闸门在锁定层处理之后计算 hard floor，只统计 hard=true 条目与请求开销；一旦超过 allowance 就返回 HARD_CONSTRAINT_FLOOR_EXCEEDED，来源表按 Token 降序排列，最大条目作为 largest_source。此时目标与历史标记为 deferred_by_hard_gate。"
+    },
+    {
+      "index": 3,
+      "role": "user",
+      "text": "停止时也要产出预算页和写回 JSON，这点和成功路径一致；只是状态为 stopped、退出码为 2、overlimit_source 非空、没有 dispatch。请确保演示脚本不会因为退出码 2 而中断。"
+    },
+    {
+      "index": 4,
+      "role": "assistant",
+      "text": "已按此实现：app.Run 对预期停止返回 ExitCode=2 的 Result 而非 error，main 据此 os.Exit(2)；demo 脚本不使用 set -e，并显式打印两个场景的退出码。"
+    }
+  ]
+}

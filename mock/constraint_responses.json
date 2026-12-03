@@ -1,0 +1,68 @@
+{
+  "constraint_responses": {
+    "MOCK-CR-HC-001": {
+      "id": "MOCK-CR-HC-001",
+      "scope": "locked_constraint",
+      "target_id": "HC-001",
+      "decision": "retain_verbatim",
+      "source": "local-mock",
+      "message": "本地 mock 回执：硬约束 HC-001（回复语言）逐字保留，压缩流程不得改写。"
+    },
+    "MOCK-CR-HC-002": {
+      "id": "MOCK-CR-HC-002",
+      "scope": "locked_constraint",
+      "target_id": "HC-002",
+      "decision": "retain_verbatim",
+      "source": "local-mock",
+      "message": "本地 mock 回执：硬约束 HC-002（安全脱敏）逐字保留，敏感片段占位规则不变。"
+    },
+    "MOCK-CR-HC-003": {
+      "id": "MOCK-CR-HC-003",
+      "scope": "locked_constraint",
+      "target_id": "HC-003",
+      "decision": "retain_verbatim",
+      "source": "local-mock",
+      "message": "本地 mock 回执：硬约束 HC-003（Go 1.24 标准库交付范围）逐字保留。"
+    },
+    "MOCK-CR-HARD-01": {
+      "id": "MOCK-CR-HARD-01",
+      "scope": "locked_constraint",
+      "target_id": "HARD-01",
+      "decision": "retain_verbatim",
+      "source": "local-mock",
+      "message": "本地 mock 回执：硬约束 HARD-01（窗口超限必须停止）逐字保留。"
+    },
+    "MOCK-CR-HARD-02": {
+      "id": "MOCK-CR-HARD-02",
+      "scope": "locked_constraint",
+      "target_id": "HARD-02",
+      "decision": "retain_verbatim",
+      "source": "local-mock",
+      "message": "本地 mock 回执：硬约束 HARD-02（快照与写回审计）逐字保留。"
+    },
+    "MOCK-CR-HARD-03": {
+      "id": "MOCK-CR-HARD-03",
+      "scope": "locked_constraint",
+      "target_id": "HARD-03",
+      "decision": "retain_verbatim",
+      "source": "local-mock",
+      "message": "本地 mock 回执：硬约束 HARD-03（Go 标准库技术栈）逐字保留。"
+    },
+    "MOCK-CR-HARD-04": {
+      "id": "MOCK-CR-HARD-04",
+      "scope": "locked_constraint",
+      "target_id": "HARD-04",
+      "decision": "retain_verbatim",
+      "source": "local-mock",
+      "message": "本地 mock 回执：硬约束 HARD-04（预算页与呈现）逐字保留。"
+    }
+  },
+  "completion_responses": {
+    "MOCK-COMP-FIT-002": {
+      "id": "MOCK-COMP-FIT-002",
+      "via": "local-mock",
+      "completion_tokens": 46,
+      "completion_preview": "【本地 mock 生成】历史摘要已按目标相关性抽取，当前目标完成去冗收紧，预算校验通过，可以继续生成。"
+    }
+  }
+}
