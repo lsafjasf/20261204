@@ -1,0 +1,34 @@
+{
+  "levels": ["public", "internal", "confidential"],
+  "level_labels": {
+    "public": "公开（所有访客可读）",
+    "internal": "内部（客服/员工可读）",
+    "confidential": "机密（仅管理员可读）"
+  },
+  "roles": [
+    {
+      "id": "anonymous",
+      "label": "匿名访客",
+      "may_read": ["public"],
+      "policy": "匿名身份仅可访问 permission=public 的文档"
+    },
+    {
+      "id": "customer",
+      "label": "登录客户",
+      "may_read": ["public"],
+      "policy": "登录客户仅可访问 permission=public 的文档，internal/confidential 必须拒答"
+    },
+    {
+      "id": "support",
+      "label": "客服工程师",
+      "may_read": ["public", "internal"],
+      "policy": "客服可访问 public 与 internal 文档，confidential 必须拒答"
+    },
+    {
+      "id": "admin",
+      "label": "知识库管理员",
+      "may_read": ["public", "internal", "confidential"],
+      "policy": "管理员可访问全部权限级别文档"
+    }
+  ]
+}

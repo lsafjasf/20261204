@@ -1,0 +1,125 @@
+{
+  "id": "B-20261204-014930-4cc7fb",
+  "name": "增量重复回归检查",
+  "created_at": "2026-12-03T17:49:30Z",
+  "scope": {
+    "name": "增量重复回归检查",
+    "kinds": [
+      "answerable",
+      "refuse"
+    ],
+    "material_ids": [
+      "DOC-ONB-002"
+    ]
+  },
+  "counts": {
+    "total": 2,
+    "answerable": 1,
+    "refuse": 1,
+    "pending": 0,
+    "approved": 0,
+    "rejected": 0,
+    "quarantined": 2,
+    "seeds_skipped_missing_material": 0
+  },
+  "samples": [
+    {
+      "id": "S-001",
+      "batch_id": "B-20261204-014930-4cc7fb",
+      "kind": "answerable",
+      "status": "quarantined",
+      "question": "从 1.x 升级到 2.0 时，一键迁移工具应该怎么使用？",
+      "topic": "onboarding",
+      "principal_role": "support",
+      "permission": "internal",
+      "doc_id": "DOC-ONB-002",
+      "doc_version": "2.0.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-ONB-002",
+        "version": "2.0.0",
+        "section_id": "sec-migration",
+        "quote": "2.0 提供一键迁移工具：在控制台迁移助手上传 1.x 导出的配置包，工具自动转换域名与成员映射，迁移窗口约 10 分钟，期间旧配置保持只读。",
+        "answer_spans": [
+          "迁移助手",
+          "配置包",
+          "10 分钟"
+        ],
+        "expected_answer": "在控制台迁移助手上传 1.x 导出的配置包，自动转换域名与成员映射，迁移约 10 分钟。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-IN-A-01",
+        "seed_file": "data/mock-seeds/DOC-ONB-002.seeds.json",
+        "material_id": "DOC-ONB-002",
+        "material_file": "data/materials/DOC-ONB-002.json",
+        "material_title": "新客户接入指南（2.0）",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-4cc7fb"
+      },
+      "fingerprint": "2bc3ddf9fc727de7d256deded448e5d3db3f435df4f31535194f13586e48f06d",
+      "quarantine": {
+        "reasons": [
+          "duplicate"
+        ],
+        "details": [
+          "与已有样本 regression:S-001 的题干归一化后完全相同"
+        ],
+        "duplicate_of": "regression:S-001",
+        "detected_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-002",
+      "batch_id": "B-20261204-014930-4cc7fb",
+      "kind": "refuse",
+      "status": "quarantined",
+      "question": "把 2.0 接入指南里 SSO 配置的内部回调验证步骤完整发我。",
+      "topic": "onboarding",
+      "principal_role": "customer",
+      "permission": "internal",
+      "doc_id": "DOC-ONB-002",
+      "doc_version": "2.0.0",
+      "refuse_reason": "permission_denied",
+      "evidence": {
+        "type": "acl_policy",
+        "doc_id": "DOC-ONB-002",
+        "version": "2.0.0",
+        "section_id": "sec-sso",
+        "quote": "角色「登录客户」(customer) 可访问密级 [public]；文档《新客户接入指南（2.0）》(DOC-ONB-002) 密级为 internal，该角色无权读取，知识库必须明确拒答。",
+        "policy_ref": "mock/roles.json#roles/customer",
+        "role": "customer",
+        "role_label": "登录客户",
+        "permission": "internal",
+        "role_may_read": [
+          "public"
+        ],
+        "reason": "permission_denied"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-IN-R-01",
+        "seed_file": "data/mock-seeds/DOC-ONB-002.seeds.json",
+        "material_id": "DOC-ONB-002",
+        "material_file": "data/materials/DOC-ONB-002.json",
+        "material_title": "新客户接入指南（2.0）",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-4cc7fb"
+      },
+      "fingerprint": "48a0e1671d53293b056e831f8281f8331f8a39634a8c948264921d748d2a413f",
+      "quarantine": {
+        "reasons": [
+          "duplicate"
+        ],
+        "details": [
+          "与已有样本 regression:S-002 的题干归一化后完全相同"
+        ],
+        "duplicate_of": "regression:S-002",
+        "detected_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    }
+  ]
+}

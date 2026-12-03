@@ -1,0 +1,19 @@
+{
+  "topics": [
+    {"id": "billing", "label": "账单与退款"},
+    {"id": "onboarding", "label": "客户接入"},
+    {"id": "security", "label": "安全与合规"}
+  ],
+  "withdrawn_versions": [
+    {
+      "topic": "billing",
+      "version": "1.0.0",
+      "note": "2025 年已下线，退款规则迁移至 2.3.0"
+    },
+    {
+      "topic": "onboarding",
+      "version": "0.9.0",
+      "note": "Beta 版指南已撤回，当前为 1.4.0"
+    }
+  ]
+}

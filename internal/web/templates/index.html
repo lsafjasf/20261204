@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知识库测试集生成器 · 批次</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">KB TestSet Generator</span>
+    <nav>
+      <a href="/">批次列表</a>
+      <a href="/regression">回归集</a>
+      <a href="/quarantine">隔离区</a>
+      <a href="/api/batches">批次 API</a>
+      <a href="/api/regression">回归 JSON</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="env">Go 1.24 · stdlib only · 本地 mock</span>
+  </header>
+  <main class="container">
+    <div class="page-head">
+      <h1>按批次的生成结果与人工审核</h1>
+      <p>按文档主题、版本、权限生成「应能回答」与「应明确拒答」样本，每条附带期望证据与样本来源；人工批准后才进入回归集，重复或泄露答案的样本直接隔离。</p>
+    </div>
+    {{if .FlashErr}}<div class="flash err">{{.FlashErr}}</div>{{end}}
+
+    <section class="panel create-form">
+      <h2>生成新批次（控制逻辑由 Go 服务执行）</h2>
+      <form method="post" action="/batches/generate">
+        <div class="grid cols-3">
+          <div>
+            <label for="name">批次名称</label>
+            <input type="text" id="name" name="name" placeholder="例如：2026-12 首批基线">
+          </div>
+          <div>
+            <label for="topics">主题过滤（逗号分隔，留空=全部）</label>
+            <input type="text" id="topics" name="topics" placeholder="billing,onboarding,security">
+          </div>
+          <div>
+            <label for="material_id">只补某资料相关测试（资料 ID，增量）</label>
+            <input type="text" id="material_id" name="material_id" placeholder="例如 DOC-ONB-002">
+          </div>
+        </div>
+        <label>样本类型</label>
+        <div class="checks">
+          <label><input type="checkbox" name="kind" value="answerable" checked> 应能回答</label>
+          <label><input type="checkbox" name="kind" value="refuse" checked> 应明确拒答</label>
+        </div>
+        <div class="toolbar" style="margin-top:14px;margin-bottom:0">
+          <button type="submit">生成批次并打开审核页</button>
+          <span class="muted" style="font-size:12.5px">也可用 CLI：<code class="mono">kbtestgen generate --material DOC-ONB-002</code></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>批次列表（{{len .Batches}}）</h2>
+      {{if not .Batches}}
+      <div class="empty">还没有批次。先运行 <code class="mono">kbtestgen generate</code> 或使用上方表单生成。</div>
+      {{else}}
+      <table>
+        <thead>
+          <tr>
+            <th>批次 / 名称</th>
+            <th>范围</th>
+            <th>样本</th>
+            <th>待审</th>
+            <th>已批准</th>
+            <th>已驳回</th>
+            <th>隔离</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Batches}}
+          <tr>
+            <td>
+              <a href="/batches/{{.ID}}"><strong>{{.Name}}</strong></a>
+              <div class="sample-id">{{.ID}} · {{.CreatedAt}}</div>
+            </td>
+            <td>
+              <div class="scope-tags">
+                {{range .Scope.Topics}}<span class="badge dim">topic:{{.}}</span>{{end}}
+                {{range .Scope.MaterialIDs}}<span class="badge dim">material:{{.}}</span>{{end}}
+                {{range .Scope.Versions}}<span class="badge dim">v:{{.}}</span>{{end}}
+                {{range .Scope.Roles}}<span class="badge dim">role:{{.}}</span>{{end}}
+                {{if and (not .Scope.Topics) (not .Scope.MaterialIDs) (not .Scope.Versions) (not .Scope.Roles)}}
+                <span class="badge dim">全量 mock</span>{{end}}
+              </div>
+            </td>
+            <td class="mono">{{.Counts.Total}}<br><span class="muted">答 {{.Counts.Answerable}} / 拒 {{.Counts.Refuse}}</span></td>
+            <td><span class="badge status-pending">{{.Counts.Pending}}</span></td>
+            <td><span class="badge status-approved">{{.Counts.Approved}}</span></td>
+            <td><span class="badge status-rejected">{{.Counts.Rejected}}</span></td>
+            <td><span class="badge status-quarantined">{{.Counts.Quarantined}}</span></td>
+            <td><a class="btn btn-sm" href="/batches/{{.ID}}">审核页 →</a></td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+      {{end}}
+    </section>
+    <div class="footer">数据留存：<code class="mono">data/batches/*.json</code> · <code class="mono">data/regression/regression.json</code> · <code class="mono">data/quarantine/quarantine.jsonl</code> · <code class="mono">data/history/events.jsonl</code></div>
+  </main>
+</body>
+</html>

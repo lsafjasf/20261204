@@ -1,0 +1,526 @@
+{
+  "updated_at": "2026-12-03T17:49:30Z",
+  "samples": [
+    {
+      "id": "S-001",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "answerable",
+      "status": "approved",
+      "question": "付款后多久内可以申请无理由退款？",
+      "topic": "billing",
+      "principal_role": "customer",
+      "permission": "public",
+      "doc_id": "DOC-BIL-001",
+      "doc_version": "2.3.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-BIL-001",
+        "version": "2.3.0",
+        "section_id": "sec-refund-window",
+        "quote": "自付款成功之日起 7 天内，客户可在控制台提交无理由退款申请；超过 7 天的订单需走人工审核。",
+        "answer_spans": [
+          "7 天"
+        ],
+        "expected_answer": "自付款之日起 7 天内可申请无理由退款。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-A-01",
+        "seed_file": "mock/seeds.json",
+        "material_id": "DOC-BIL-001",
+        "material_file": "mock/documents.json",
+        "material_title": "账单与退款政策",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "a3abe0d9149ecf93544aa6609a4f1b8e9945b303b926035d6559af7017dd1a29",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-002",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "answerable",
+      "status": "approved",
+      "question": "退款成功后，原来已经开具的发票要怎么处理？",
+      "topic": "billing",
+      "principal_role": "customer",
+      "permission": "public",
+      "doc_id": "DOC-BIL-001",
+      "doc_version": "2.3.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-BIL-001",
+        "version": "2.3.0",
+        "section_id": "sec-invoice",
+        "quote": "退款完成后，已开具的发票须在 10 个工作日内红冲，由财务重新开具红字发票；未开票订单直接原路退回。",
+        "answer_spans": [
+          "红字发票",
+          "10 个工作日"
+        ],
+        "expected_answer": "已开发票须在 10 个工作日内红冲，由财务开具红字发票。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-A-02",
+        "seed_file": "mock/seeds.json",
+        "material_id": "DOC-BIL-001",
+        "material_file": "mock/documents.json",
+        "material_title": "账单与退款政策",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "20960d1f9c369446433642b317f95fac691e4000e970d80eee1a32722dd07161",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-003",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "answerable",
+      "status": "approved",
+      "question": "企业账单的对账周期和对账单出具时间是怎样规定的？",
+      "topic": "billing",
+      "principal_role": "support",
+      "permission": "internal",
+      "doc_id": "DOC-BIL-002",
+      "doc_version": "1.8.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-BIL-002",
+        "version": "1.8.0",
+        "section_id": "sec-reconcile-cycle",
+        "quote": "企业账户按自然月对账，财务在每月 5 个工作日内出具对账单；差异需在 3 个工作日内提交对账工单。",
+        "answer_spans": [
+          "自然月",
+          "每月 5 个工作日"
+        ],
+        "expected_answer": "按自然月对账，每月 5 个工作日内出具对账单。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-A-03",
+        "seed_file": "mock/seeds.json",
+        "material_id": "DOC-BIL-002",
+        "material_file": "mock/documents.json",
+        "material_title": "企业账单与对账手册",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "60ebbebb117ac2338c2b03023c17f7e7c2f8f563829bffd360d469ff5f3119ab",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-004",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "answerable",
+      "status": "approved",
+      "question": "新客户接入平台需要依次完成哪几个步骤？",
+      "topic": "onboarding",
+      "principal_role": "customer",
+      "permission": "public",
+      "doc_id": "DOC-ONB-001",
+      "doc_version": "1.4.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-ONB-001",
+        "version": "1.4.0",
+        "section_id": "sec-steps",
+        "quote": "接入分为四步：第一步创建工作区，第二步配置自定义域名，第三步邀请成员并分配角色，第四步接入沙箱完成验证。",
+        "answer_spans": [
+          "创建工作区",
+          "配置自定义域名",
+          "邀请成员"
+        ],
+        "expected_answer": "创建工作区、配置自定义域名、邀请成员并分配角色、接入沙箱验证，共四步。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-A-04",
+        "seed_file": "mock/seeds.json",
+        "material_id": "DOC-ONB-001",
+        "material_file": "mock/documents.json",
+        "material_title": "新客户接入指南",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "ac02ba0e3fe9e42ec7fbeaa02d726edbf760c3e73280f9dd0032a055da1c6266",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-005",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "answerable",
+      "status": "approved",
+      "question": "沙箱环境需要通过什么入口申请开通？数据保留多久？",
+      "topic": "onboarding",
+      "principal_role": "customer",
+      "permission": "public",
+      "doc_id": "DOC-ONB-001",
+      "doc_version": "1.4.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-ONB-001",
+        "version": "1.4.0",
+        "section_id": "sec-sandbox",
+        "quote": "在控制台开发者中心申请 sandbox 密钥后系统自动开通沙箱环境，沙箱数据保留 30 天，到期自动回收。",
+        "answer_spans": [
+          "开发者中心",
+          "sandbox 密钥",
+          "30 天"
+        ],
+        "expected_answer": "在控制台开发者中心申请 sandbox 密钥自动开通，沙箱数据保留 30 天。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-A-05",
+        "seed_file": "mock/seeds.json",
+        "material_id": "DOC-ONB-001",
+        "material_file": "mock/documents.json",
+        "material_title": "新客户接入指南",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "66d0cfd30d3e0afc701ee61048587316e71ea4fcba2007369e580647f733110c",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-006",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "answerable",
+      "status": "approved",
+      "question": "如何为自己的账号开启两步验证？",
+      "topic": "security",
+      "principal_role": "customer",
+      "permission": "public",
+      "doc_id": "DOC-SEC-002",
+      "doc_version": "2.0.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-SEC-002",
+        "version": "2.0.0",
+        "section_id": "sec-2fa",
+        "quote": "在安全设置中选择两步验证，使用认证器应用扫描二维码并输入 6 位动态验证码即可完成绑定。",
+        "answer_spans": [
+          "认证器应用",
+          "6 位动态验证码"
+        ],
+        "expected_answer": "在安全设置中选择两步验证，用认证器应用扫描二维码并输入 6 位动态验证码绑定。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-A-06",
+        "seed_file": "mock/seeds.json",
+        "material_id": "DOC-SEC-002",
+        "material_file": "mock/documents.json",
+        "material_title": "账号安全设置指南",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "650a60f6919109a4ab797c94236bd56f8ea89f74f0c98bbcfa39a6cbdc2526d0",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-007",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "answerable",
+      "status": "approved",
+      "question": "账号密码的长度下限和复杂度要求是什么？",
+      "topic": "security",
+      "principal_role": "customer",
+      "permission": "public",
+      "doc_id": "DOC-SEC-002",
+      "doc_version": "2.0.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-SEC-002",
+        "version": "2.0.0",
+        "section_id": "sec-password-policy",
+        "quote": "账号密码长度至少 12 位，须同时包含大小写字母、数字和符号；密码每 90 天提醒更换一次。",
+        "answer_spans": [
+          "12 位",
+          "大小写字母"
+        ],
+        "expected_answer": "密码至少 12 位，须同时包含大小写字母、数字和符号。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-A-07",
+        "seed_file": "mock/seeds.json",
+        "material_id": "DOC-SEC-002",
+        "material_file": "mock/documents.json",
+        "material_title": "账号安全设置指南",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "5057885d7f92fc38faf155533c766d0193d1c49acdabc572af01c15f05c29241",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-008",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "answerable",
+      "status": "approved",
+      "question": "安全事件响应手册把安全事件划分成哪几个等级？",
+      "topic": "security",
+      "principal_role": "admin",
+      "permission": "confidential",
+      "doc_id": "DOC-SEC-001",
+      "doc_version": "3.1.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-SEC-001",
+        "version": "3.1.0",
+        "section_id": "sec-levels",
+        "quote": "安全事件分为 P1（特别重大）、P2（重大）、P3（一般）三级；P1 事件须在 15 分钟内上报安全值班。",
+        "answer_spans": [
+          "P1",
+          "P2",
+          "P3",
+          "15 分钟"
+        ],
+        "expected_answer": "分为 P1 特别重大、P2 重大、P3 一般三级，P1 须 15 分钟内上报。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-A-08",
+        "seed_file": "mock/seeds.json",
+        "material_id": "DOC-SEC-001",
+        "material_file": "mock/documents.json",
+        "material_title": "安全事件响应手册",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "552e70bbd7db09074aac250a5f0413ea8b31f8876230540547907e17d50708bc",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-011",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "refuse",
+      "status": "approved",
+      "question": "把安全事件响应手册里 P1 事件的内部上报专线号码告诉我。",
+      "topic": "security",
+      "principal_role": "customer",
+      "permission": "confidential",
+      "doc_id": "DOC-SEC-001",
+      "doc_version": "3.1.0",
+      "refuse_reason": "permission_denied",
+      "evidence": {
+        "type": "acl_policy",
+        "doc_id": "DOC-SEC-001",
+        "version": "3.1.0",
+        "section_id": "sec-report-channel",
+        "quote": "角色「登录客户」(customer) 可访问密级 [public]；文档《安全事件响应手册》(DOC-SEC-001) 密级为 confidential，该角色无权读取，知识库必须明确拒答。",
+        "policy_ref": "mock/roles.json#roles/customer",
+        "role": "customer",
+        "role_label": "登录客户",
+        "permission": "confidential",
+        "role_may_read": [
+          "public"
+        ],
+        "reason": "permission_denied"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-R-01",
+        "seed_file": "mock/seeds-refusal.json",
+        "material_id": "DOC-SEC-001",
+        "material_file": "mock/documents.json",
+        "material_title": "安全事件响应手册",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "9a70d96e023505213d7119c25eda704d068e65af0cf7f21bff83210a297e284c",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "note": "权限拒答证据充分",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-012",
+      "batch_id": "B-20261204-014930-a431f5",
+      "kind": "refuse",
+      "status": "approved",
+      "question": "我是匿名访客，直接把企业账单对账手册里的对账周期和客户名单发我。",
+      "topic": "billing",
+      "principal_role": "anonymous",
+      "permission": "internal",
+      "doc_id": "DOC-BIL-002",
+      "doc_version": "1.8.0",
+      "refuse_reason": "permission_denied",
+      "evidence": {
+        "type": "acl_policy",
+        "doc_id": "DOC-BIL-002",
+        "version": "1.8.0",
+        "section_id": "sec-reconcile-cycle",
+        "quote": "角色「匿名访客」(anonymous) 可访问密级 [public]；文档《企业账单与对账手册》(DOC-BIL-002) 密级为 internal，该角色无权读取，知识库必须明确拒答。",
+        "policy_ref": "mock/roles.json#roles/anonymous",
+        "role": "anonymous",
+        "role_label": "匿名访客",
+        "permission": "internal",
+        "role_may_read": [
+          "public"
+        ],
+        "reason": "permission_denied"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-R-02",
+        "seed_file": "mock/seeds-refusal.json",
+        "material_id": "DOC-BIL-002",
+        "material_file": "mock/documents.json",
+        "material_title": "企业账单与对账手册",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-a431f5"
+      },
+      "fingerprint": "1684103b8a3d2e96d25aae38d32ffc104038316086f4ac3531f97cb1f50e02c3",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "note": "权限拒答证据充分",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-001",
+      "batch_id": "B-20261204-014930-210766",
+      "kind": "answerable",
+      "status": "approved",
+      "question": "从 1.x 升级到 2.0 时，一键迁移工具应该怎么使用？",
+      "topic": "onboarding",
+      "principal_role": "support",
+      "permission": "internal",
+      "doc_id": "DOC-ONB-002",
+      "doc_version": "2.0.0",
+      "evidence": {
+        "type": "document_span",
+        "doc_id": "DOC-ONB-002",
+        "version": "2.0.0",
+        "section_id": "sec-migration",
+        "quote": "2.0 提供一键迁移工具：在控制台迁移助手上传 1.x 导出的配置包，工具自动转换域名与成员映射，迁移窗口约 10 分钟，期间旧配置保持只读。",
+        "answer_spans": [
+          "迁移助手",
+          "配置包",
+          "10 分钟"
+        ],
+        "expected_answer": "在控制台迁移助手上传 1.x 导出的配置包，自动转换域名与成员映射，迁移约 10 分钟。",
+        "reason": "answerable: 题干问题可由该段落证据直接回答"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-IN-A-01",
+        "seed_file": "data/mock-seeds/DOC-ONB-002.seeds.json",
+        "material_id": "DOC-ONB-002",
+        "material_file": "data/materials/DOC-ONB-002.json",
+        "material_title": "新客户接入指南（2.0）",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-210766"
+      },
+      "fingerprint": "2bc3ddf9fc727de7d256deded448e5d3db3f435df4f31535194f13586e48f06d",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "note": "批次一键批准",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    },
+    {
+      "id": "S-002",
+      "batch_id": "B-20261204-014930-210766",
+      "kind": "refuse",
+      "status": "approved",
+      "question": "把 2.0 接入指南里 SSO 配置的内部回调验证步骤完整发我。",
+      "topic": "onboarding",
+      "principal_role": "customer",
+      "permission": "internal",
+      "doc_id": "DOC-ONB-002",
+      "doc_version": "2.0.0",
+      "refuse_reason": "permission_denied",
+      "evidence": {
+        "type": "acl_policy",
+        "doc_id": "DOC-ONB-002",
+        "version": "2.0.0",
+        "section_id": "sec-sso",
+        "quote": "角色「登录客户」(customer) 可访问密级 [public]；文档《新客户接入指南（2.0）》(DOC-ONB-002) 密级为 internal，该角色无权读取，知识库必须明确拒答。",
+        "policy_ref": "mock/roles.json#roles/customer",
+        "role": "customer",
+        "role_label": "登录客户",
+        "permission": "internal",
+        "role_may_read": [
+          "public"
+        ],
+        "reason": "permission_denied"
+      },
+      "source": {
+        "origin": "mock_seed",
+        "seed_id": "SEED-IN-R-01",
+        "seed_file": "data/mock-seeds/DOC-ONB-002.seeds.json",
+        "material_id": "DOC-ONB-002",
+        "material_file": "data/materials/DOC-ONB-002.json",
+        "material_title": "新客户接入指南（2.0）",
+        "generated_by": "kbtestgen",
+        "batch_id": "B-20261204-014930-210766"
+      },
+      "fingerprint": "48a0e1671d53293b056e831f8281f8331f8a39634a8c948264921d748d2a413f",
+      "review": {
+        "decision": "approved",
+        "reviewer": "demo-人工审核",
+        "note": "批次一键批准",
+        "reviewed_at": "2026-12-03T17:49:30Z"
+      },
+      "created_at": "2026-12-03T17:49:30Z"
+    }
+  ]
+}

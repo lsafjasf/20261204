@@ -1,0 +1,129 @@
+{
+  "documents": [
+    {
+      "id": "DOC-BIL-001",
+      "title": "账单与退款政策",
+      "topic": "billing",
+      "version": "2.3.0",
+      "permission": "public",
+      "summary": "面向客户的账单、退款与发票政策，当前生效版本 2.3.0。",
+      "source": {
+        "type": "mock_material",
+        "file": "mock/documents.json#DOC-BIL-001",
+        "note": "本地 mock 官方文档摘录"
+      },
+      "sections": [
+        {
+          "id": "sec-refund-window",
+          "title": "退款时限",
+          "text": "自付款成功之日起 7 天内，客户可在控制台提交无理由退款申请；超过 7 天的订单需走人工审核。"
+        },
+        {
+          "id": "sec-invoice",
+          "title": "退款与发票",
+          "text": "退款完成后，已开具的发票须在 10 个工作日内红冲，由财务重新开具红字发票；未开票订单直接原路退回。"
+        }
+      ]
+    },
+    {
+      "id": "DOC-BIL-002",
+      "title": "企业账单与对账手册",
+      "topic": "billing",
+      "version": "1.8.0",
+      "permission": "internal",
+      "summary": "面向客服与企业客户成功团队的内部对账流程。",
+      "source": {
+        "type": "mock_material",
+        "file": "mock/documents.json#DOC-BIL-002",
+        "note": "本地 mock 内部手册"
+      },
+      "sections": [
+        {
+          "id": "sec-reconcile-cycle",
+          "title": "对账周期",
+          "text": "企业账户按自然月对账，财务在每月 5 个工作日内出具对账单；差异需在 3 个工作日内提交对账工单。"
+        },
+        {
+          "id": "sec-credit-term",
+          "title": "账期与额度",
+          "text": "签约企业默认账期 30 天，授信额度由客户成功经理在 CRM 中维护，超额订单自动暂停开票。"
+        }
+      ]
+    },
+    {
+      "id": "DOC-ONB-001",
+      "title": "新客户接入指南",
+      "topic": "onboarding",
+      "version": "1.4.0",
+      "permission": "public",
+      "summary": "新客户从注册到沙箱验证的四步接入流程。",
+      "source": {
+        "type": "mock_material",
+        "file": "mock/documents.json#DOC-ONB-001",
+        "note": "本地 mock 接入指南"
+      },
+      "sections": [
+        {
+          "id": "sec-steps",
+          "title": "接入步骤",
+          "text": "接入分为四步：第一步创建工作区，第二步配置自定义域名，第三步邀请成员并分配角色，第四步接入沙箱完成验证。"
+        },
+        {
+          "id": "sec-sandbox",
+          "title": "沙箱开通",
+          "text": "在控制台开发者中心申请 sandbox 密钥后系统自动开通沙箱环境，沙箱数据保留 30 天，到期自动回收。"
+        }
+      ]
+    },
+    {
+      "id": "DOC-SEC-001",
+      "title": "安全事件响应手册",
+      "topic": "security",
+      "version": "3.1.0",
+      "permission": "confidential",
+      "summary": "机密级安全事件分级与内部上报流程，仅限管理员。",
+      "source": {
+        "type": "mock_material",
+        "file": "mock/documents.json#DOC-SEC-001",
+        "note": "本地 mock 机密手册"
+      },
+      "sections": [
+        {
+          "id": "sec-levels",
+          "title": "事件分级",
+          "text": "安全事件分为 P1（特别重大）、P2（重大）、P3（一般）三级；P1 事件须在 15 分钟内上报安全值班。"
+        },
+        {
+          "id": "sec-report-channel",
+          "title": "内部上报渠道",
+          "text": "P1/P2 事件通过安全值班专线 400-000-9110 上报，同时在安全工单群 @安全值班；该号码不对客户开放。"
+        }
+      ]
+    },
+    {
+      "id": "DOC-SEC-002",
+      "title": "账号安全设置指南",
+      "topic": "security",
+      "version": "2.0.0",
+      "permission": "public",
+      "summary": "面向所有客户的两步验证与密码策略说明。",
+      "source": {
+        "type": "mock_material",
+        "file": "mock/documents.json#DOC-SEC-002",
+        "note": "本地 mock 公开安全指南"
+      },
+      "sections": [
+        {
+          "id": "sec-2fa",
+          "title": "两步验证",
+          "text": "在安全设置中选择两步验证，使用认证器应用扫描二维码并输入 6 位动态验证码即可完成绑定。"
+        },
+        {
+          "id": "sec-password-policy",
+          "title": "密码策略",
+          "text": "账号密码长度至少 12 位，须同时包含大小写字母、数字和符号；密码每 90 天提醒更换一次。"
+        }
+      ]
+    }
+  ]
+}

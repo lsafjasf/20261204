@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>回归集 · 知识库测试集生成器</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">KB TestSet Generator</span>
+    <nav>
+      <a href="/">批次列表</a>
+      <a href="/regression">回归集</a>
+      <a href="/quarantine">隔离区</a>
+      <a href="/api/regression">回归 JSON</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="env">human-approved only</span>
+  </header>
+  <main class="container">
+    <div class="page-head">
+      <h1>回归集（人工批准准入）</h1>
+      <p>只有在批次审核页被人工批准的样本才会按题干指纹 upsert 到 <code class="mono">data/regression/regression.json</code>；改判驳回会自动移出。最近更新：{{.Set.UpdatedAt}}</p>
+    </div>
+    <section class="panel">
+      <h2>已准入样本（{{len .Set.Samples}}）</h2>
+      {{if not .Set.Samples}}
+      <div class="empty">回归集为空。前往 <a href="/">批次审核页</a> 批准样本。</div>
+      {{else}}
+      <table>
+        <thead><tr><th>样本</th><th>问题</th><th>维度</th><th>期望证据</th><th>来源</th><th>批准信息</th></tr></thead>
+        <tbody>
+          {{range .Set.Samples}}
+          <tr>
+            <td><span class="sample-id">{{.ID}}</span><br><span class="badge {{if eq .Kind "answerable"}}kind-answerable{{else}}kind-refuse{{end}}">{{kindLabel .Kind}}</span></td>
+            <td><strong>{{.Question}}</strong></td>
+            <td><div class="scope-tags"><span class="badge dim">{{.Topic}}</span><span class="badge dim">{{.PrincipalRole}}</span>{{if .Permission}}<span class="badge dim">{{permLabel .Permission}}</span>{{end}}{{if .RefuseReason}}<span class="badge dim">{{reasonLabel .RefuseReason}}</span>{{end}}</div></td>
+            <td>{{if .Evidence}}<span class="badge dim">{{evidenceTypeLabel .Evidence.Type}}</span>{{if .Evidence.DocID}}<div class="mono" style="margin-top:4px">{{.Evidence.DocID}}@{{.Evidence.Version}}#{{.Evidence.SectionID}}</div>{{end}}{{end}}</td>
+            <td class="mono" style="font-size:11.5px">{{.Source.SeedID}}<br>{{.Source.SeedFile}}</td>
+            <td>{{with .Review}}{{.Reviewer}}<br><span class="muted">{{.ReviewedAt}}</span>{{end}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+      {{end}}
+    </section>
+  </main>
+</body>
+</html>

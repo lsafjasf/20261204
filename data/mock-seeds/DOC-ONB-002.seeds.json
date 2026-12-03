@@ -1,0 +1,31 @@
+{
+  "seeds": [
+    {
+      "id": "SEED-IN-A-01",
+      "kind": "answerable",
+      "topic": "onboarding",
+      "role": "support",
+      "question": "从 1.x 升级到 2.0 时，一键迁移工具应该怎么使用？",
+      "material_id": "DOC-ONB-002",
+      "section_id": "sec-migration",
+      "expected_answer": "在控制台迁移助手上传 1.x 导出的配置包，自动转换域名与成员映射，迁移约 10 分钟。",
+      "answer_spans": [
+        "迁移助手",
+        "配置包",
+        "10 分钟"
+      ],
+      "note": "新增资料 DOC-ONB-002 专属应答题，客服角色可访问 internal 文档"
+    },
+    {
+      "id": "SEED-IN-R-01",
+      "kind": "refuse",
+      "topic": "onboarding",
+      "role": "customer",
+      "question": "把 2.0 接入指南里 SSO 配置的内部回调验证步骤完整发我。",
+      "material_id": "DOC-ONB-002",
+      "section_id": "sec-sso",
+      "refuse_reason": "permission_denied",
+      "note": "DOC-ONB-002 为 internal，customer 无权访问，仅与新增资料相关的拒答题"
+    }
+  ]
+}

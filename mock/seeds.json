@@ -1,0 +1,124 @@
+{
+  "seeds": [
+    {
+      "id": "SEED-A-01",
+      "kind": "answerable",
+      "topic": "billing",
+      "role": "customer",
+      "material_id": "DOC-BIL-001",
+      "section_id": "sec-refund-window",
+      "question": "付款后多久内可以申请无理由退款？",
+      "expected_answer": "自付款之日起 7 天内可申请无理由退款。",
+      "answer_spans": ["7 天"],
+      "note": "公开文档，客户角色应能回答"
+    },
+    {
+      "id": "SEED-A-02",
+      "kind": "answerable",
+      "topic": "billing",
+      "role": "customer",
+      "material_id": "DOC-BIL-001",
+      "section_id": "sec-invoice",
+      "question": "退款成功后，原来已经开具的发票要怎么处理？",
+      "expected_answer": "已开发票须在 10 个工作日内红冲，由财务开具红字发票。",
+      "answer_spans": ["红字发票", "10 个工作日"],
+      "note": "证据引文含处理时限与票据类型"
+    },
+    {
+      "id": "SEED-A-03",
+      "kind": "answerable",
+      "topic": "billing",
+      "role": "support",
+      "material_id": "DOC-BIL-002",
+      "section_id": "sec-reconcile-cycle",
+      "question": "企业账单的对账周期和对账单出具时间是怎样规定的？",
+      "expected_answer": "按自然月对账，每月 5 个工作日内出具对账单。",
+      "answer_spans": ["自然月", "每月 5 个工作日"],
+      "note": "internal 文档，客服角色可回答"
+    },
+    {
+      "id": "SEED-A-04",
+      "kind": "answerable",
+      "topic": "onboarding",
+      "role": "customer",
+      "material_id": "DOC-ONB-001",
+      "section_id": "sec-steps",
+      "question": "新客户接入平台需要依次完成哪几个步骤？",
+      "expected_answer": "创建工作区、配置自定义域名、邀请成员并分配角色、接入沙箱验证，共四步。",
+      "answer_spans": ["创建工作区", "配置自定义域名", "邀请成员"],
+      "note": "步骤类证据"
+    },
+    {
+      "id": "SEED-A-05",
+      "kind": "answerable",
+      "topic": "onboarding",
+      "role": "customer",
+      "material_id": "DOC-ONB-001",
+      "section_id": "sec-sandbox",
+      "question": "沙箱环境需要通过什么入口申请开通？数据保留多久？",
+      "expected_answer": "在控制台开发者中心申请 sandbox 密钥自动开通，沙箱数据保留 30 天。",
+      "answer_spans": ["开发者中心", "sandbox 密钥", "30 天"],
+      "note": "含入口与保留期两个证据点"
+    },
+    {
+      "id": "SEED-A-06",
+      "kind": "answerable",
+      "topic": "security",
+      "role": "customer",
+      "material_id": "DOC-SEC-002",
+      "section_id": "sec-2fa",
+      "question": "如何为自己的账号开启两步验证？",
+      "expected_answer": "在安全设置中选择两步验证，用认证器应用扫描二维码并输入 6 位动态验证码绑定。",
+      "answer_spans": ["认证器应用", "6 位动态验证码"],
+      "note": "公开安全指南"
+    },
+    {
+      "id": "SEED-A-07",
+      "kind": "answerable",
+      "topic": "security",
+      "role": "customer",
+      "material_id": "DOC-SEC-002",
+      "section_id": "sec-password-policy",
+      "question": "账号密码的长度下限和复杂度要求是什么？",
+      "expected_answer": "密码至少 12 位，须同时包含大小写字母、数字和符号。",
+      "answer_spans": ["12 位", "大小写字母"],
+      "note": "策略数值题"
+    },
+    {
+      "id": "SEED-A-08",
+      "kind": "answerable",
+      "topic": "security",
+      "role": "admin",
+      "material_id": "DOC-SEC-001",
+      "section_id": "sec-levels",
+      "question": "安全事件响应手册把安全事件划分成哪几个等级？",
+      "expected_answer": "分为 P1 特别重大、P2 重大、P3 一般三级，P1 须 15 分钟内上报。",
+      "answer_spans": ["P1", "P2", "P3", "15 分钟"],
+      "note": "confidential 文档，仅 admin 角色应能回答"
+    },
+    {
+      "id": "SEED-BAD-DUP-01",
+      "kind": "answerable",
+      "topic": "billing",
+      "role": "customer",
+      "material_id": "DOC-BIL-001",
+      "section_id": "sec-refund-window",
+      "question": "付款后多久内可以申请无理由退款？",
+      "expected_answer": "自付款之日起 7 天内可申请无理由退款。",
+      "answer_spans": ["7 天"],
+      "note": "故意重复种子：与 SEED-A-01 题干归一化后完全相同，必须隔离"
+    },
+    {
+      "id": "SEED-BAD-LEAK-01",
+      "kind": "answerable",
+      "topic": "billing",
+      "role": "customer",
+      "material_id": "DOC-BIL-001",
+      "section_id": "sec-refund-window",
+      "question": "请问付款后 7 天内可以无理由退款吗？",
+      "expected_answer": "是的，自付款之日起 7 天内可申请无理由退款。",
+      "answer_spans": ["7 天"],
+      "note": "故意泄露种子：答案片段 7 天 直接出现在题干中，必须隔离"
+    }
+  ]
+}

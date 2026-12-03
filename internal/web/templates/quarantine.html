@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隔离区 · 知识库测试集生成器</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">KB TestSet Generator</span>
+    <nav>
+      <a href="/">批次列表</a>
+      <a href="/regression">回归集</a>
+      <a href="/quarantine">隔离区</a>
+      <a href="/api/quarantine">隔离 JSON</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="env">duplicate / answer-leak blocked</span>
+  </header>
+  <main class="container">
+    <div class="page-head">
+      <h1>样本隔离区</h1>
+      <p>重复样本与泄露答案的样本在此隔离，不进入待审与回归集；记录追加保存在 <code class="mono">data/quarantine/quarantine.jsonl</code>。共 {{len .Records}} 条记录。</p>
+    </div>
+    {{if not .Records}}
+    <section class="panel"><div class="empty">暂无隔离记录。</div></section>
+    {{else}}
+    {{range .Records}}
+    <article class="sample-card quarantined">
+      <div class="sample-head">
+        <span class="sample-id">{{.BatchID}} / {{.SampleID}}</span>
+        <span class="badge {{if eq .Kind "answerable"}}kind-answerable{{else}}kind-refuse{{end}}">{{kindLabel .Kind}}</span>
+        {{range .Reasons}}<span class="badge status-quarantined">{{reasonLabel .}}</span>{{end}}
+        <span class="badge dim">topic:{{.Topic}}</span>
+        <span class="muted" style="font-size:12px">{{.At}}</span>
+      </div>
+      <div class="question">Q：{{.Question}}</div>
+      <div class="quarantine-box">
+        <ul style="margin:0;padding-left:18px">
+          {{range .Details}}<li>{{.}}</li>{{end}}
+        </ul>
+        {{if .DuplicateOf}}<div>重复指向：<code>{{.DuplicateOf}}</code></div>{{end}}
+      </div>
+      <div class="source">来源：种子 <code>{{.Source.SeedID}}</code>（<code>{{.Source.SeedFile}}</code>）{{if .Source.MaterialID}} · 资料 <code>{{.Source.MaterialID}}</code>{{end}} · 指纹 <code>{{.Fingerprint}}</code></div>
+    </article>
+    {{end}}
+    {{end}}
+  </main>
+</body>
+</html>

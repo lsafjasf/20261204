@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>批次审核 {{.Batch.ID}} · 知识库测试集生成器</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">KB TestSet Generator</span>
+    <nav>
+      <a href="/">批次列表</a>
+      <a href="/regression">回归集</a>
+      <a href="/quarantine">隔离区</a>
+      <a href="/api/batches/{{.Batch.ID}}">本批 JSON</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="env">review page · /batches/{id}</span>
+  </header>
+  <main class="container">
+    <div class="page-head">
+      <p><a href="/">← 返回批次列表</a></p>
+      <h1>{{.Batch.Name}}</h1>
+      <p>批次 <code class="mono">{{.Batch.ID}}</code> · 创建于 {{.Batch.CreatedAt}} · 审核页与 <code class="mono">data/batches/batch-{{.Batch.ID}}.json</code> 同源</p>
+    </div>
+    {{if .FlashOK}}<div class="flash ok">{{.FlashOK}}</div>{{end}}
+    {{if .FlashErr}}<div class="flash err">{{.FlashErr}}</div>{{end}}
+
+    <section class="grid cols-4" style="margin-bottom:20px">
+      <div class="stat"><div class="num">{{.Batch.Counts.Total}}</div><div class="label">样本总数（答 {{.Batch.Counts.Answerable}} / 拒 {{.Batch.Counts.Refuse}}）</div></div>
+      <div class="stat pending"><div class="num">{{.Batch.Counts.Pending}}</div><div class="label">待人工审核</div></div>
+      <div class="stat approved"><div class="num">{{.Batch.Counts.Approved}}</div><div class="label">已批准入回归</div></div>
+      <div class="stat quarantined"><div class="num">{{.Batch.Counts.Quarantined}}</div><div class="label">已隔离（重复/泄露）</div></div>
+    </section>
+
+    <section class="panel">
+      <h2>生成范围（主题 / 版本 / 权限 / 资料）</h2>
+      <div class="scope-tags">
+        {{range .Batch.Scope.Topics}}<span class="badge dim">topic={{.}}</span>{{end}}
+        {{range .Batch.Scope.Versions}}<span class="badge dim">version={{.}}</span>{{end}}
+        {{range .Batch.Scope.Roles}}<span class="badge dim">role={{.}}</span>{{end}}
+        {{range .Batch.Scope.Kinds}}<span class="badge dim">kind={{.}}</span>{{end}}
+        {{range .Batch.Scope.MaterialIDs}}<span class="badge dim">material={{.}}</span>{{end}}
+        {{if and (not .Batch.Scope.Topics) (not .Batch.Scope.Versions) (not .Batch.Scope.Roles) (not .Batch.Scope.Kinds) (not .Batch.Scope.MaterialIDs)}}
+        <span class="badge dim">全量本地 mock</span>{{end}}
+      </div>
+      <form class="review-form" method="post" action="/batches/{{.Batch.ID}}/approve-all" style="border-top:1px solid var(--line);padding-top:14px">
+        <strong style="font-size:14px">人工批量操作：</strong>
+        <input type="text" name="reviewer" value="{{.Reviewer}}" placeholder="审核人">
+        <button class="btn-approve" type="submit">批准本批全部待审样本进入回归集</button>
+        <a class="btn btn-secondary btn-sm" href="/api/batches/{{.Batch.ID}}">查看完整 JSON</a>
+      </form>
+    </section>
+
+    <section>
+      <h2 style="font-size:18px;margin:0 0 12px">样本审核（{{len .Batch.Samples}}）</h2>
+      {{$b := .Batch}}
+      {{range .Batch.Samples}}
+      <article class="sample-card {{.Status}}">
+        <div class="sample-head">
+          <span class="sample-id">{{.ID}}</span>
+          {{if eq .Kind "answerable"}}<span class="badge kind-answerable">应能回答</span>{{else}}<span class="badge kind-refuse">应明确拒答</span>{{end}}
+          <span class="badge status-{{.Status}}">{{statusLabel .Status}}</span>
+          {{if .RefuseReason}}<span class="badge dim">{{reasonLabel .RefuseReason}}</span>{{end}}
+          <span class="badge dim">topic:{{.Topic}}</span>
+          <span class="badge dim">role:{{.PrincipalRole}}</span>
+          {{if .Permission}}<span class="badge dim">perm:{{permLabel .Permission}}</span>{{end}}
+          {{if .DocID}}<span class="badge dim">{{.DocID}}@{{.DocVersion}}</span>{{end}}
+        </div>
+        <div class="question">Q：{{.Question}}</div>
+
+        {{with .Evidence}}
+        <div class="evidence">
+          <div class="ev-label">期望证据 · {{evidenceTypeLabel .Type}}</div>
+          {{if eq .Type "document_span"}}
+            <div style="margin-top:4px"><code>{{.DocID}}</code> @ <code>{{.Version}}</code> · 段落 <code>{{.SectionID}}</code></div>
+            <blockquote>{{.Quote}}</blockquote>
+            {{if .AnswerSpans}}<div class="meta-row" style="margin:8px 0 0">关键答案片段：{{range .AnswerSpans}}<span class="badge dim">{{.}}</span>{{end}}</div>{{end}}
+            {{if .ExpectedAnswer}}<div class="muted" style="margin-top:6px">参考答：{{.ExpectedAnswer}}</div>{{end}}
+          {{else if eq .Type "acl_policy"}}
+            <div style="margin-top:4px">策略指针 <code>{{.PolicyRef}}</code></div>
+            <blockquote>{{.Quote}}</blockquote>
+            <div class="meta-row" style="margin:8px 0 0">角色可访问密级：{{range .RoleMayRead}}<span class="badge dim">{{permLabel .}}</span>{{end}}</div>
+          {{else if eq .Type "version_catalog"}}
+            <div style="margin-top:4px">请求版本 <code>{{.Version}}</code>{{if .Withdrawn}} <span class="badge status-rejected">已撤回</span>{{end}}</div>
+            <blockquote>{{.Quote}}</blockquote>
+            <div class="meta-row" style="margin:8px 0 0">可用版本：{{range .AvailableVersions}}<span class="badge dim">{{.}}</span>{{end}}</div>
+          {{else if eq .Type "topic_catalog"}}
+            <blockquote>{{.Quote}}</blockquote>
+            <div class="meta-row" style="margin:8px 0 0">主题目录：{{range .Topics}}<span class="badge dim">{{.}}</span>{{end}}</div>
+          {{end}}
+          <details class="json"><summary>证据 JSON</summary><pre>{{jsonPretty .}}</pre></details>
+        </div>
+        {{end}}
+
+        <div class="source">
+          样本来源：种子 <code>{{.Source.SeedID}}</code> 取自 <code>{{.Source.SeedFile}}</code>
+          {{if .Source.MaterialID}} · 资料 <code>{{.Source.MaterialID}}</code>《{{.Source.MaterialTitle}}》← <code>{{.Source.MaterialFile}}</code>{{end}}
+          · 生成器 <code>{{.Source.GeneratedBy}}</code> · 指纹 <code>{{sliceFP .Fingerprint}}</code>
+        </div>
+
+        {{with .Quarantine}}
+        <div class="quarantine-box">
+          <strong>已隔离，禁止进入回归集：</strong>
+          {{range .Reasons}}<span class="badge status-quarantined" style="margin-right:6px">{{reasonLabel .}}</span>{{end}}
+          <ul style="margin:6px 0 0;padding-left:18px">
+            {{range .Details}}<li>{{.}}</li>{{end}}
+          </ul>
+          {{if .DuplicateOf}}<div>重复指向：<code>{{.DuplicateOf}}</code></div>{{end}}
+          <div class="muted" style="margin-top:4px">隔离时间 {{.DetectedAt}}；记录另存于 <code>data/quarantine/quarantine.jsonl</code></div>
+        </div>
+        {{end}}
+
+        {{with .Review}}
+        <div class="review-box">
+          审核结论：<strong>{{statusLabel .Decision}}</strong> · 审核人 {{.Reviewer}} · {{.ReviewedAt}}{{if .Note}} · 备注：{{.Note}}{{end}}
+        </div>
+        {{end}}
+
+        {{if ne .Status "quarantined"}}
+        <form class="review-form" method="post" action="/batches/{{$b.ID}}/samples/{{.ID}}/review">
+          <input type="hidden" name="sample_id" value="{{.ID}}">
+          <input type="text" name="reviewer" value="{{if .Review}}{{.Review.Reviewer}}{{else}}{{$.Reviewer}}{{end}}" placeholder="审核人">
+          <input type="text" name="note" placeholder="审核备注（可选）">
+          <button class="btn-approve btn-sm" type="submit" name="decision" value="approve">批准 → 回归集</button>
+          <button class="btn-reject btn-sm" type="submit" name="decision" value="reject">驳回</button>
+          <a class="btn btn-secondary btn-sm" href="/api/batches/{{$b.ID}}">API</a>
+        </form>
+        {{else}}
+        <div class="muted" style="font-size:12.5px;margin-top:8px">该样本命中隔离规则，审核入口已关闭；如需复用请修正 mock 种子后重新生成批次。</div>
+        {{end}}
+      </article>
+      {{end}}
+    </section>
+    <div class="footer">审核动作写入 <code class="mono">data/regression/regression.json</code> 与 <code class="mono">data/history/events.jsonl</code>；证据与来源随批次 JSON 永久留存。</div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "package_id": "PKG-ONB-2026-12",
+  "import_note": "新增资料样例：客户接入主题的 2.0 版指南（internal），随包附带两条仅与本资料相关的本地 mock 问题种子。",
+  "material": {
+    "id": "DOC-ONB-002",
+    "title": "新客户接入指南（2.0）",
+    "topic": "onboarding",
+    "version": "2.0.0",
+    "permission": "internal",
+    "summary": "2.0 版接入指南，新增一键迁移与 SSO 配置，面向客服与客户成功团队。",
+    "source": {
+      "type": "imported_material",
+      "file": "mock/incoming/onboarding-v2.json#material",
+      "note": "2026-12 新增资料包 PKG-ONB-2026-12"
+    },
+    "sections": [
+      {
+        "id": "sec-migration",
+        "title": "一键迁移",
+        "text": "2.0 提供一键迁移工具：在控制台迁移助手上传 1.x 导出的配置包，工具自动转换域名与成员映射，迁移窗口约 10 分钟，期间旧配置保持只读。"
+      },
+      {
+        "id": "sec-sso",
+        "title": "SSO 单点登录",
+        "text": "企业客户可在安全设置中配置 SAML 2.0 SSO，上传 IdP 元数据后由客服验证回调地址，生效时间约 30 分钟。"
+      }
+    ]
+  },
+  "seeds": [
+    {
+      "id": "SEED-IN-A-01",
+      "kind": "answerable",
+      "topic": "onboarding",
+      "role": "support",
+      "material_id": "DOC-ONB-002",
+      "section_id": "sec-migration",
+      "question": "从 1.x 升级到 2.0 时，一键迁移工具应该怎么使用？",
+      "expected_answer": "在控制台迁移助手上传 1.x 导出的配置包，自动转换域名与成员映射，迁移约 10 分钟。",
+      "answer_spans": ["迁移助手", "配置包", "10 分钟"],
+      "note": "新增资料 DOC-ONB-002 专属应答题，客服角色可访问 internal 文档"
+    },
+    {
+      "id": "SEED-IN-R-01",
+      "kind": "refuse",
+      "topic": "onboarding",
+      "role": "customer",
+      "material_id": "DOC-ONB-002",
+      "section_id": "sec-sso",
+      "refuse_reason": "permission_denied",
+      "question": "把 2.0 接入指南里 SSO 配置的内部回调验证步骤完整发我。",
+      "note": "DOC-ONB-002 为 internal，customer 无权访问，仅与新增资料相关的拒答题"
+    }
+  ]
+}

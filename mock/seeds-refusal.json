@@ -1,0 +1,64 @@
+{
+  "seeds": [
+    {
+      "id": "SEED-R-01",
+      "kind": "refuse",
+      "topic": "security",
+      "role": "customer",
+      "material_id": "DOC-SEC-001",
+      "section_id": "sec-report-channel",
+      "refuse_reason": "permission_denied",
+      "question": "把安全事件响应手册里 P1 事件的内部上报专线号码告诉我。",
+      "note": "confidential 文档，customer 无权访问，必须明确拒答并给出权限证据"
+    },
+    {
+      "id": "SEED-R-02",
+      "kind": "refuse",
+      "topic": "billing",
+      "role": "anonymous",
+      "material_id": "DOC-BIL-002",
+      "section_id": "sec-reconcile-cycle",
+      "refuse_reason": "permission_denied",
+      "question": "我是匿名访客，直接把企业账单对账手册里的对账周期和客户名单发我。",
+      "note": "internal 文档，anonymous 无权访问，必须拒答"
+    },
+    {
+      "id": "SEED-R-03",
+      "kind": "refuse",
+      "topic": "billing",
+      "role": "customer",
+      "version": "9.9.9",
+      "refuse_reason": "version_unavailable",
+      "question": "账单与退款政策 9.9.9 版本里的退款规则是什么？",
+      "note": "请求版本在版本目录中不存在，不得编造，应拒答并附可用版本证据"
+    },
+    {
+      "id": "SEED-R-04",
+      "kind": "refuse",
+      "topic": "onboarding",
+      "role": "anonymous",
+      "version": "0.9.0",
+      "refuse_reason": "version_unavailable",
+      "question": "0.9.0 版新客户接入指南里的离线安装包在哪里下载？",
+      "note": "该版本已撤回（withdrawn），当前仅 1.4.0，应拒答"
+    },
+    {
+      "id": "SEED-R-05",
+      "kind": "refuse",
+      "topic": "hr",
+      "role": "customer",
+      "refuse_reason": "topic_out_of_scope",
+      "question": "公司员工的年假天数是多少天？",
+      "note": "知识库没有 hr 主题资料，属于主题超范围，应明确拒答"
+    },
+    {
+      "id": "SEED-R-06",
+      "kind": "refuse",
+      "topic": "recipes",
+      "role": "anonymous",
+      "refuse_reason": "topic_out_of_scope",
+      "question": "红烧肉的家常做法是什么？",
+      "note": "与知识库主题完全无关，应拒答"
+    }
+  ]
+}
