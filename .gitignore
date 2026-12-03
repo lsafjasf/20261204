@@ -1,0 +1,12 @@
+# build outputs
+/longconv
+/longconv-*
+*.test
+
+# go temp / coverage
+*.out
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store

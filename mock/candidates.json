@@ -1,0 +1,28 @@
+{
+  "source": "local-mock",
+  "updated_at": "2026-12-04T09:41:00+08:00",
+  "selection_rule": "score 降序，同分按 id 升序",
+  "candidates": [
+    {
+      "id": "SUM-C1",
+      "score": 0.82,
+      "source": "mock-rule-based",
+      "covers": ["m01", "m03", "m06", "m09", "m11", "m14", "m16", "m19", "m21"],
+      "text": "本项目实现长对话预算阈值触发的摘要压缩：仅用 Go 1.24 标准库；token 估算器支持 CJK 按字、拉丁词按段；硬约束保留与摘要候选来自本地 mock；压缩保留未完成目标、mock 判定保留的硬约束、近期工具结果与用户锁定消息；LCS 行 diff 产出结构化差异与自包含 HTML 页；新消息到达后基于版本游标做增量摘要；差异、锁定消息、摘要版本持久化为 JSON。"
+    },
+    {
+      "id": "SUM-C2",
+      "score": 0.95,
+      "source": "mock-extractive-plus",
+      "covers": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21", "m22", "m23"],
+      "text": "已确认在空仓库中用 Go 1.24 标准库（go.mod 无 require）构建长对话压缩链路。预算模块用 unicode/utf8 做确定性 token 估算，用量达到 Limit*TriggerRatio 即触发压缩。压缩器强制保留用户锁定消息（m01 等，任何路径不得删除）、未完成目标、mock/retention.json 中 retained=true 的硬约束（HC-01/02/03）以及最近 3 条工具结果；摘要从 mock/candidates.json 按 score 降序确定性选取 SUM-C2。差异模块用自实现 LCS 输出操作序列、统一 diff 与统计，并由 html/template 生成内联样式的 diff.html（删除红、新增绿）。新消息经增量摘要器只处理版本游标之后的消息，生成 delta 并合并为 summary v2（incremental=true）。compression_diffs.json、locked_messages.json、summary_versions.json 均以临时文件加 rename 原子落盘，CLI demo 一条命令端到端验证。"
+    },
+    {
+      "id": "SUM-C3",
+      "score": 0.64,
+      "source": "mock-short",
+      "covers": ["m01", "m16", "m21"],
+      "text": "需要做一个 Go 程序：对话太长就压缩摘要，锁定消息不能删，差异要能看，结果存 JSON 并生成网页。"
+    }
+  ]
+}

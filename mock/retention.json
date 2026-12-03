@@ -1,0 +1,37 @@
+{
+  "source": "local-mock",
+  "updated_at": "2026-12-04T09:40:00+08:00",
+  "description": "硬约束保留情况由本地 mock 给出；压缩器只执行 retained 决定并完整审计",
+  "constraints": [
+    {
+      "id": "HC-01",
+      "description": "长对话压缩预算与全部实现只允许使用 Go 1.24 标准库，go.mod 不得出现第三方 require",
+      "retained": true,
+      "reason": "用户在 m01/m03 两次明确的最高优先级硬约束，压缩后上下文必须继续可见"
+    },
+    {
+      "id": "HC-02",
+      "description": "硬约束保留决定必须来自 mock/retention.json，代码不得写死保留结果",
+      "retained": true,
+      "reason": "m09 明确要求 mock 驱动保留情况，属于压缩链路自身的可审计性约束"
+    },
+    {
+      "id": "HC-03",
+      "description": "摘要候选必须来自 mock/candidates.json 并按确定性规则选择，禁止外部模型生成",
+      "retained": true,
+      "reason": "m11 明确要求，且与离线/标准库预算一致"
+    },
+    {
+      "id": "HC-04",
+      "description": "演示对话全部使用英文撰写以方便 token 统计",
+      "retained": false,
+      "reason": "早期草稿偏好，实际对话以中文为主；该约束已被 m06 的中文 token 估算需求取代"
+    },
+    {
+      "id": "HC-05",
+      "description": "差异页通过 CDN 引入前端 diff 框架（如 diff.js）渲染",
+      "retained": false,
+      "reason": "与 HC-01 的纯标准库/离线要求直接冲突，mock 判定不保留，改用 html/template 自渲染"
+    }
+  ]
+}

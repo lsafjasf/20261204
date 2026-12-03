@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长对话压缩前后差异页</title>
+<style>
+  :root { --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f8fa;
+    --del-bg:#fdecea; --del-ink:#b3261e; --ins-bg:#e6f4ea; --ins-ink:#1e7e34;
+    --keep-bg:#e8f0fe; --keep-ink:#1a56db; --drop-bg:#f1f3f5; --drop-ink:#6b7280; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+  header.top { background:#0f172a; color:#f8fafc; padding:24px 28px; }
+  header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top .meta { margin:0; color:#cbd5e1; font-size:13px; }
+  .legend { margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; }
+  .legend span { font-size:12px; padding:2px 10px; border-radius:999px; }
+  .lg-del { background:var(--del-bg); color:var(--del-ink); }
+  .lg-ins { background:var(--ins-bg); color:var(--ins-ink); }
+  .lg-eq { background:#e5e7eb; color:#374151; }
+  main { max-width:1180px; margin:0 auto; padding:20px 16px 60px; }
+  .panel, .record { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:22px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  h2 { font-size:18px; margin:0 0 12px; }
+  h3 { font-size:15px; margin:20px 0 8px; }
+  code { background:#f3f4f6; padding:1px 6px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; }
+  .tag { font-size:12px; background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; padding:2px 10px; border-radius:999px; vertical-align:middle; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; background:#fbfcfd; }
+  .card .k { color:var(--muted); font-size:12px; }
+  .card .v { font-size:20px; font-weight:700; }
+  .card.good .v { color:var(--ins-ink); }
+  .card.warn .v { color:var(--del-ink); }
+  .card.lock .v { color:var(--keep-ink); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:#f9fafb; font-weight:600; }
+  tr.row-keep { background:#f8fbff; }
+  tr.row-drop { background:#fafafa; color:var(--drop-ink); }
+  .badge { display:inline-block; padding:1px 9px; border-radius:999px; font-size:12px; white-space:nowrap; }
+  .badge.keep { background:var(--keep-bg); color:var(--keep-ink); }
+  .badge.drop { background:var(--drop-bg); color:var(--drop-ink); }
+  .chip-label { margin:12px 0 4px; font-size:13px; color:#374151; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; padding:2px 8px; border-radius:6px; border:1px solid transparent; }
+  .chip.keep { background:var(--keep-bg); color:var(--keep-ink); border-color:#c7d7fe; }
+  .chip.drop { background:var(--drop-bg); color:var(--drop-ink); border-color:#dee2e6; text-decoration:line-through; }
+  .summary-text { background:#f8fafc; border:1px solid var(--line); border-left:4px solid var(--keep-ink); border-radius:8px; padding:12px 14px; white-space:pre-wrap; word-break:break-word; margin:6px 0; }
+  .diff { border:1px solid var(--line); border-radius:8px; overflow:hidden; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; }
+  .row { display:grid; grid-template-columns:52px 22px 1fr; align-items:start; }
+  .row .ln { color:#9ca3af; text-align:right; padding:0 8px; user-select:none; border-right:1px solid var(--line); }
+  .row .sym { text-align:center; user-select:none; font-weight:700; }
+  .row .text { padding:0 10px; white-space:pre-wrap; word-break:break-word; }
+  .row.op-equal { background:#fff; }
+  .row.op-equal .sym { color:#9ca3af; }
+  .row.op-insert { background:var(--ins-bg); }
+  .row.op-insert .sym, .row.op-insert .text { color:var(--ins-ink); }
+  .row.op-delete { background:var(--del-bg); }
+  .row.op-delete .sym, .row.op-delete .text { color:var(--del-ink); }
+  details { margin-top:12px; }
+  summary { cursor:pointer; font-size:13px; color:var(--keep-ink); }
+  pre.unified { background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; font-size:12px; white-space:pre; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:20px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>长对话压缩 · 前后差异页</h1>
+  <p class="meta">生成时间 2026-12-04 01:34:15 CST ｜ 压缩记录 1 条 ｜ 锁定消息 2 条 ｜ 摘要版本 2 个 ｜ 数据来源：本地 mock + JSON 产物</p>
+  <div class="legend">
+    <span class="lg-eq">灰色：压缩前后一致</span>
+    <span class="lg-del">红色 -：压缩前存在、压缩后移除</span>
+    <span class="lg-ins">绿色 +：压缩后新增的结构化上下文/摘要</span>
+  </div>
+</header>
+<main>
+  <section class="panel" id="locked-messages">
+    <h2>用户锁定消息（压缩路径不得删除）</h2>
+    
+    <table>
+      <thead><tr><th>消息 ID</th><th>来源</th><th>锁定时间</th><th>内容原文</th></tr></thead>
+      <tbody>
+      
+        <tr><td><code>m01</code></td><td>mock-fixture</td><td>2026-12-04 09:00:10</td><td>我们的长对话系统需要在上下文达到预算阈值时触发摘要压缩。压缩后必须保留三类信息：仍未完成的目标、用户给出的硬约束、以及最近的工具结果。整条压缩预算链路只能使用 Go 1.24 标准库，不允许引入任何第三方 tokenizer 或 diff 依赖。</td></tr>
+      
+        <tr><td><code>m06</code></td><td>user-demo-lock</td><td>2026-12-04 01:34:15</td><td>预算阈值不要按字节数拍脑袋。请实现一个确定性的 token 估算器：中日韩字符按单字计，连续的拉丁字母/数字串按一个词元计，空白忽略，标点单独计数。估算结果要可单测、可复现。</td></tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="panel" id="summary-versions">
+    <h2>摘要版本（summary_versions.json）</h2>
+    
+    <table>
+      <thead><tr><th>版本</th><th>基线</th><th>重算范围</th><th>候选/来源</th><th>增量消息</th><th>处理 token</th><th>时间</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><strong>v1</strong></td>
+          <td>—</td>
+          <td>full（全量）</td>
+          <td><code>SUM-C2</code></td>
+          <td>0 条</td>
+          <td>1655</td>
+          <td>2026-12-04 01:34:15</td>
+        </tr>
+      
+        <tr>
+          <td><strong>v2</strong></td>
+          <td>v1</td>
+          <td>delta（增量）</td>
+          <td>local-incremental-extractive</td>
+          <td>3 条：m24 m25 m26 </td>
+          <td>170</td>
+          <td>2026-12-04 01:36:15</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    
+    <details>
+      <summary>摘要 v1 全文（full；mock-extractive-plus）</summary>
+      <pre class="summary-text">已确认在空仓库中用 Go 1.24 标准库（go.mod 无 require）构建长对话压缩链路。预算模块用 unicode/utf8 做确定性 token 估算，用量达到 Limit*TriggerRatio 即触发压缩。压缩器强制保留用户锁定消息（m01 等，任何路径不得删除）、未完成目标、mock/retention.json 中 retained=true 的硬约束（HC-01/02/03）以及最近 3 条工具结果；摘要从 mock/candidates.json 按 score 降序确定性选取 SUM-C2。差异模块用自实现 LCS 输出操作序列、统一 diff 与统计，并由 html/template 生成内联样式的 diff.html（删除红、新增绿）。新消息经增量摘要器只处理版本游标之后的消息，生成 delta 并合并为 summary v2（incremental=true）。compression_diffs.json、locked_messages.json、summary_versions.json 均以临时文件加 rename 原子落盘，CLI demo 一条命令端到端验证。</pre>
+    </details>
+    
+    <details>
+      <summary>摘要 v2 全文（delta，增量合并；local-incremental-extractive）</summary>
+      <pre class="summary-text">已确认在空仓库中用 Go 1.24 标准库（go.mod 无 require）构建长对话压缩链路。预算模块用 unicode/utf8 做确定性 token 估算，用量达到 Limit*TriggerRatio 即触发压缩。压缩器强制保留用户锁定消息（m01 等，任何路径不得删除）、未完成目标、mock/retention.json 中 retained=true 的硬约束（HC-01/02/03）以及最近 3 条工具结果；摘要从 mock/candidates.json 按 score 降序确定性选取 SUM-C2。差异模块用自实现 LCS 输出操作序列、统一 diff 与统计，并由 html/template 生成内联样式的 diff.html（删除红、新增绿）。新消息经增量摘要器只处理版本游标之后的消息，生成 delta 并合并为 summary v2（incremental=true）。compression_diffs.json、locked_messages.json、summary_versions.json 均以临时文件加 rename 原子落盘，CLI demo 一条命令端到端验证。
+
+【增量补充 v2 · 仅重算 3 条新消息 · 历史摘要 v1 未重新处理】
+- [m24|user] 刚收到一个新要求：差异页除了统一视图，还要在页面顶部给出压缩前后 token 数、压缩率和保留/删除消息计数，方便验收时一眼判断。
+- [m25|assistant] 已在 DiffReport.Stats 与 HTML 头部加入 BeforeTokens、AfterTokens、ReductionPercent、KeptCount、RemovedCount 指标，页面用卡片展示；这些指标全部来自压缩记录，不需要重新计算历史。
+- [m26|tool:exec_command] 增量自检：追加 m24-m26 后 IncrementalSummarizer 仅处理 3 条新消息，产出 summary version 2，RecomputedScope=delta，旧版 SUM-C2 文本完整保留在 v2 中，summary_versions.json 共 2 个版本。</pre>
+    </details>
+    
+    
+  </section>
+
+  
+  <section class="record" id="CMP-001">
+    <h2>压缩 #1 <code>CMP-001</code> <span class="tag">触发原因：budget_threshold</span></h2>
+    <div class="cards">
+      <div class="card"><span class="k">压缩前渲染 token</span><span class="v">2320</span></div>
+      <div class="card"><span class="k">压缩后渲染 token</span><span class="v">1707</span></div>
+      <div class="card good"><span class="k">token 压缩率</span><span class="v">26.4%</span></div>
+      <div class="card"><span class="k">对话预算 used/threshold/limit</span><span class="v" style="font-size:15px">1655 / 1440 / 1800</span></div>
+      <div class="card"><span class="k">保留消息</span><span class="v">9</span></div>
+      <div class="card warn"><span class="k">裁剪消息</span><span class="v">14</span></div>
+      <div class="card lock"><span class="k">锁定消息全部保留</span><span class="v">2</span></div>
+    </div>
+
+    <h3>硬约束保留情况（决定来自本地 mock/retention.json）</h3>
+    <table>
+      <thead><tr><th>ID</th><th>硬约束</th><th>mock 决定</th><th>原因</th></tr></thead>
+      <tbody>
+      
+        <tr class="row-keep">
+          <td><code>HC-01</code></td>
+          <td>长对话压缩预算与全部实现只允许使用 Go 1.24 标准库，go.mod 不得出现第三方 require</td>
+          <td><span class="badge keep">保留</span></td>
+          <td>用户在 m01/m03 两次明确的最高优先级硬约束，压缩后上下文必须继续可见</td>
+        </tr>
+      
+        <tr class="row-keep">
+          <td><code>HC-02</code></td>
+          <td>硬约束保留决定必须来自 mock/retention.json，代码不得写死保留结果</td>
+          <td><span class="badge keep">保留</span></td>
+          <td>m09 明确要求 mock 驱动保留情况，属于压缩链路自身的可审计性约束</td>
+        </tr>
+      
+        <tr class="row-keep">
+          <td><code>HC-03</code></td>
+          <td>摘要候选必须来自 mock/candidates.json 并按确定性规则选择，禁止外部模型生成</td>
+          <td><span class="badge keep">保留</span></td>
+          <td>m11 明确要求，且与离线/标准库预算一致</td>
+        </tr>
+      
+        <tr class="row-drop">
+          <td><code>HC-04</code></td>
+          <td>演示对话全部使用英文撰写以方便 token 统计</td>
+          <td><span class="badge drop">不保留</span></td>
+          <td>早期草稿偏好，实际对话以中文为主；该约束已被 m06 的中文 token 估算需求取代</td>
+        </tr>
+      
+        <tr class="row-drop">
+          <td><code>HC-05</code></td>
+          <td>差异页通过 CDN 引入前端 diff 框架（如 diff.js）渲染</td>
+          <td><span class="badge drop">不保留</span></td>
+          <td>与 HC-01 的纯标准库/离线要求直接冲突，mock 判定不保留，改用 html/template 自渲染</td>
+        </tr>
+      
+      </tbody>
+    </table>
+
+    <h3>消息去向</h3>
+    <p class="chip-label">保留进入压缩上下文（9 条）：</p>
+    <div class="chips"><span class="chip keep">m01</span><span class="chip keep">m06</span><span class="chip keep">m13</span><span class="chip keep">m18</span><span class="chip keep">m19</span><span class="chip keep">m20</span><span class="chip keep">m21</span><span class="chip keep">m22</span><span class="chip keep">m23</span></div>
+    <p class="chip-label">压缩后由摘要承载、原文移出上下文（14 条）：</p>
+    <div class="chips"><span class="chip drop">m02</span><span class="chip drop">m03</span><span class="chip drop">m04</span><span class="chip drop">m05</span><span class="chip drop">m07</span><span class="chip drop">m08</span><span class="chip drop">m09</span><span class="chip drop">m10</span><span class="chip drop">m11</span><span class="chip drop">m12</span><span class="chip drop">m14</span><span class="chip drop">m15</span><span class="chip drop">m16</span><span class="chip drop">m17</span></div>
+
+    <h3>本次摘要（版本 v1，mock 候选 SUM-C2，mock-extractive-plus）</h3>
+    <pre class="summary-text">已确认在空仓库中用 Go 1.24 标准库（go.mod 无 require）构建长对话压缩链路。预算模块用 unicode/utf8 做确定性 token 估算，用量达到 Limit*TriggerRatio 即触发压缩。压缩器强制保留用户锁定消息（m01 等，任何路径不得删除）、未完成目标、mock/retention.json 中 retained=true 的硬约束（HC-01/02/03）以及最近 3 条工具结果；摘要从 mock/candidates.json 按 score 降序确定性选取 SUM-C2。差异模块用自实现 LCS 输出操作序列、统一 diff 与统计，并由 html/template 生成内联样式的 diff.html（删除红、新增绿）。新消息经增量摘要器只处理版本游标之后的消息，生成 delta 并合并为 summary v2（incremental=true）。compression_diffs.json、locked_messages.json、summary_versions.json 均以临时文件加 rename 原子落盘，CLI demo 一条命令端到端验证。</pre>
+
+    <h3>压缩前后内容差异（行级 LCS，共 73 个操作；删除 33 行 / 新增 23 行 / 一致 17 行）</h3>
+    <div class="diff">
+      
+      <div class="row op-delete">
+        <span class="ln">1</span>
+        <span class="sym">-</span>
+        <span class="text"># 压缩前完整对话快照（before compression）</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">1</span>
+        <span class="sym">&#43;</span>
+        <span class="text"># 压缩后上下文（after compression）</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">2</span>
+        <span class="sym"> </span>
+        <span class="text"># generated_at=2026-12-04T01:34:15&#43;08:00</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">3</span>
+        <span class="sym">-</span>
+        <span class="text"># message_count=23</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">4</span>
+        <span class="sym">-</span>
+        <span class="text"># 说明：以下为压缩前全部消息原文，锁定消息与被裁剪消息都在此快照中。</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">3</span>
+        <span class="sym">&#43;</span>
+        <span class="text"># compression_seq=1 reason=budget_threshold</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">4</span>
+        <span class="sym">&#43;</span>
+        <span class="text"># budget used=1655 threshold=1440 limit=1800 ratio=0.80</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">5</span>
+        <span class="sym">&#43;</span>
+        <span class="text"></span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">6</span>
+        <span class="sym">&#43;</span>
+        <span class="text">## 未完成目标（保留 2 条，已完成目标不进入压缩上下文）</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">7</span>
+        <span class="sym">&#43;</span>
+        <span class="text">- [G-01] 实现预算阈值触发的摘要压缩链路，并通过 go vet 与 go test ./...（status=active）</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">8</span>
+        <span class="sym">&#43;</span>
+        <span class="text">- [G-02] 生成可直接打开的压缩前后差异 HTML 页，并将差异、锁定消息、摘要版本落盘为 JSON（status=active）</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">9</span>
+        <span class="sym">&#43;</span>
+        <span class="text"></span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">10</span>
+        <span class="sym">&#43;</span>
+        <span class="text">## 硬约束（mock 保留 3 / 评估 5；仅 retained=true 进入上下文）</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">11</span>
+        <span class="sym">&#43;</span>
+        <span class="text">- [HC-01] 长对话压缩预算与全部实现只允许使用 Go 1.24 标准库，go.mod 不得出现第三方 require（保留原因：用户在 m01/m03 两次明确的最高优先级硬约束，压缩后上下文必须继续可见）</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">12</span>
+        <span class="sym">&#43;</span>
+        <span class="text">- [HC-02] 硬约束保留决定必须来自 mock/retention.json，代码不得写死保留结果（保留原因：m09 明确要求 mock 驱动保留情况，属于压缩链路自身的可审计性约束）</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">13</span>
+        <span class="sym">&#43;</span>
+        <span class="text">- [HC-03] 摘要候选必须来自 mock/candidates.json 并按确定性规则选择，禁止外部模型生成（保留原因：m11 明确要求，且与离线/标准库预算一致）</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">14</span>
+        <span class="sym">&#43;</span>
+        <span class="text"></span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">15</span>
+        <span class="sym">&#43;</span>
+        <span class="text">## 用户锁定消息（2 条，任何压缩路径不得删除，原样保留）</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">5</span>
+        <span class="sym"> </span>
+        <span class="text">[m01] role=user at=2026-12-04T09:00:10&#43;08:00 locked=true kind=requirement</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">6</span>
+        <span class="sym"> </span>
+        <span class="text">我们的长对话系统需要在上下文达到预算阈值时触发摘要压缩。压缩后必须保留三类信息：仍未完成的目标、用户给出的硬约束、以及最近的工具结果。整条压缩预算链路只能使用 Go 1.24 标准库，不允许引入任何第三方 tokenizer 或 diff 依赖。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">7</span>
+        <span class="sym">-</span>
+        <span class="text">[m02] role=assistant at=2026-12-04T09:01:02&#43;08:00 kind=plan</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">8</span>
+        <span class="sym">-</span>
+        <span class="text">收到。我会拆成六个模块：预算计量与阈值判定、本地 mock 数据源、压缩选择器、LCS 差异计算、增量摘要器、JSON 存储与 HTML 差异页。go.mod 声明 go 1.24 且不写任何 require。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">9</span>
+        <span class="sym">-</span>
+        <span class="text">[m03] role=user at=2026-12-04T09:02:20&#43;08:00 kind=constraint</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">10</span>
+        <span class="sym">-</span>
+        <span class="text">补充硬约束：用 go list -deps ./... 检查时，依赖列表里只能出现标准库路径；go.mod 里不能有 require 块。CI 里会跑 go test ./... 和 go vet ./...。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">11</span>
+        <span class="sym">-</span>
+        <span class="text">[m04] role=assistant at=2026-12-04T09:03:11&#43;08:00 kind=plan</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">12</span>
+        <span class="sym">-</span>
+        <span class="text">确认。token 估算用 unicode/utf8 遍历 rune，差异用自己实现的 LCS 行 diff，页面用 html/template，持久化用 encoding/json 加 os 原子重命名，HTTP 预览用 net/http。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">13</span>
+        <span class="sym">-</span>
+        <span class="text">[m05] role=tool at=2026-12-04T09:04:00&#43;08:00 kind=tool_result tool=exec_command</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">14</span>
+        <span class="sym">-</span>
+        <span class="text">执行 go version 输出：go version go1.27.4 linux/amd64。环境已安装 Go，GOTOOLCHAIN=auto，GOPATH=/home/hj/.codex-relay-home-nt9famm2/go。</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">15</span>
+        <span class="sym"> </span>
+        <span class="text">[m06] role=user at=2026-12-04T09:05:40&#43;08:00 locked=true kind=requirement</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">16</span>
+        <span class="sym"> </span>
+        <span class="text">预算阈值不要按字节数拍脑袋。请实现一个确定性的 token 估算器：中日韩字符按单字计，连续的拉丁字母/数字串按一个词元计，空白忽略，标点单独计数。估算结果要可单测、可复现。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">17</span>
+        <span class="sym">-</span>
+        <span class="text">[m07] role=assistant at=2026-12-04T09:07:15&#43;08:00 kind=implementation</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">18</span>
+        <span class="sym">-</span>
+        <span class="text">EstimateTokens 放在 internal/conv/budget.go：用 utf8.DecodeRuneInString 遍历，CJK 区间（含 Hiragana/Katakana/Hangul）每个 rune 计 1；拉丁/数字连续段计 1；其余可见标点计 1。Budget 结构含 Limit 与 TriggerRatio，ShouldCompress 在 used &gt;= Limit*Ratio 时为真。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">19</span>
+        <span class="sym">-</span>
+        <span class="text">[m08] role=tool at=2026-12-04T09:08:03&#43;08:00 kind=tool_result tool=exec_command</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">20</span>
+        <span class="sym">-</span>
+        <span class="text">执行 rg --files 扫描工作区：仅有 README.md（内容为 # 20261204）与 artifacts/workspace.json，没有现成 Go 代码，属于全新仓库，需要从零初始化 go.mod 与目录结构。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">21</span>
+        <span class="sym">-</span>
+        <span class="text">[m09] role=user at=2026-12-04T09:09:30&#43;08:00 kind=constraint</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">22</span>
+        <span class="sym">-</span>
+        <span class="text">硬约束的保留情况必须来自本地 mock：mock/retention.json 里逐条给出 retained 布尔值和原因。压缩器只能读取并执行这个决定，不能在代码里写死哪些约束保留或丢弃。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">23</span>
+        <span class="sym">-</span>
+        <span class="text">[m10] role=assistant at=2026-12-04T09:11:02&#43;08:00 kind=design</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">24</span>
+        <span class="sym">-</span>
+        <span class="text">定义 MockSource.LoadRetention 返回 []HardConstraintRetention；Compress 时把全部约束及其 retained 状态写入 CompressionRecord.ConstraintsEvaluated，渲染压缩上下文时只拼接 retained=true 的条目，被 mock 判定丢弃的条目仍留在记录里可审计。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">25</span>
+        <span class="sym">-</span>
+        <span class="text">[m11] role=user at=2026-12-04T09:12:25&#43;08:00 kind=constraint</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">26</span>
+        <span class="sym">-</span>
+        <span class="text">摘要候选同样从本地 mock 的 mock/candidates.json 取得，每个候选带 id、score、覆盖范围和文本。选择规则要确定：score 降序，同分按 id 升序。不允许调用外部模型生成摘要。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">27</span>
+        <span class="sym">-</span>
+        <span class="text">[m12] role=assistant at=2026-12-04T09:14:40&#43;08:00 kind=design</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">28</span>
+        <span class="sym">-</span>
+        <span class="text">CandidateSelector.Select 先按 Score 降序再按 ID 升序排序后取首项；选中候选的 ID 写入 SummaryVersion.CandidateID，候选全文作为压缩上下文的摘要段。mock 中 SUM-C2 分数最高，首次压缩应选中它。</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">20</span>
+        <span class="sym">&#43;</span>
+        <span class="text"></span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">21</span>
+        <span class="sym">&#43;</span>
+        <span class="text">## 近期工具结果（最近 3 条）</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">29</span>
+        <span class="sym"> </span>
+        <span class="text">[m13] role=tool at=2026-12-04T09:16:00&#43;08:00 kind=tool_result tool=apply_patch</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">30</span>
+        <span class="sym"> </span>
+        <span class="text">已创建 go.mod：module github.com/lsafjasf/20261204/longconv，go 1.24，无 require 块。随后创建 mock/messages.json、mock/retention.json、mock/candidates.json 三个本地夹具。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">31</span>
+        <span class="sym">-</span>
+        <span class="text">[m14] role=user at=2026-12-04T09:18:10&#43;08:00 kind=requirement</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">32</span>
+        <span class="sym">-</span>
+        <span class="text">压缩前后的内容差异必须可见：既要在 JSON 里保存结构化 diff（操作序列与统计），也要生成一个可以直接打开的前后差异 HTML 页，删除行红色、新增行绿色、未变行灰色，并展示保留/删除的消息 ID 清单。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">33</span>
+        <span class="sym">-</span>
+        <span class="text">[m15] role=assistant at=2026-12-04T09:20:33&#43;08:00 kind=implementation</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">34</span>
+        <span class="sym">-</span>
+        <span class="text">diff.go 实现基于 LCS 的行级差分：DP 表回溯出 equal/insert/delete 操作，同时生成统一 diff 文本（前缀空格、&#43;、-）与增删行数统计。page.go 用 html/template 渲染自包含 diff.html，样式内联，不引用任何外部资源。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">35</span>
+        <span class="sym">-</span>
+        <span class="text">[m16] role=user at=2026-12-04T09:22:05&#43;08:00 kind=constraint</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">36</span>
+        <span class="sym">-</span>
+        <span class="text">用户手动锁定的消息在任何压缩路径下都不得删除，必须原样完整出现在压缩后的上下文里。锁定关系要持久化到 locked_messages.json，重启或重新生成页面后依然有效。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">37</span>
+        <span class="sym">-</span>
+        <span class="text">[m17] role=assistant at=2026-12-04T09:24:50&#43;08:00 kind=implementation</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">38</span>
+        <span class="sym">-</span>
+        <span class="text">选择器把 Locked 消息作为强制保留集合，优先于预算裁剪；即使目标预算装不下，锁定消息也全部保留并计入预算溢出提示。Compress 后校验 LockedKeptIDs 与输入锁定集合一致，不一致直接返回错误。</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">39</span>
+        <span class="sym"> </span>
+        <span class="text">[m18] role=tool at=2026-12-04T09:26:12&#43;08:00 kind=tool_result tool=exec_command</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">40</span>
+        <span class="sym"> </span>
+        <span class="text">阶段性运行 go test ./internal/conv/... ：预算估算、LCS diff、mock 加载三个测试通过；压缩选择器测试验证 m01 锁定消息在 after 文本中原样存在，且 HC-04/HC-05 未被渲染。</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">26</span>
+        <span class="sym">&#43;</span>
+        <span class="text">[m23] role=tool at=2026-12-04T09:38:02&#43;08:00 kind=tool_result tool=exec_command</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">27</span>
+        <span class="sym">&#43;</span>
+        <span class="text">端到端自检：go run ./cmd/longconv demo 退出码 0；output/ 下生成 compression_diffs.json、locked_messages.json、summary_versions.json 与 diff.html；HTML 中包含 op-del 与 op-ins 行，JSON 可被重新解析。</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">28</span>
+        <span class="sym">&#43;</span>
+        <span class="text"></span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">29</span>
+        <span class="sym">&#43;</span>
+        <span class="text">## 摘要（本地 mock 候选 SUM-C2，score=0.95，source=mock-extractive-plus，确定性选中）</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">30</span>
+        <span class="sym">&#43;</span>
+        <span class="text">已确认在空仓库中用 Go 1.24 标准库（go.mod 无 require）构建长对话压缩链路。预算模块用 unicode/utf8 做确定性 token 估算，用量达到 Limit*TriggerRatio 即触发压缩。压缩器强制保留用户锁定消息（m01 等，任何路径不得删除）、未完成目标、mock/retention.json 中 retained=true 的硬约束（HC-01/02/03）以及最近 3 条工具结果；摘要从 mock/candidates.json 按 score 降序确定性选取 SUM-C2。差异模块用自实现 LCS 输出操作序列、统一 diff 与统计，并由 html/template 生成内联样式的 diff.html（删除红、新增绿）。新消息经增量摘要器只处理版本游标之后的消息，生成 delta 并合并为 summary v2（incremental=true）。compression_diffs.json、locked_messages.json、summary_versions.json 均以临时文件加 rename 原子落盘，CLI demo 一条命令端到端验证。</span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">31</span>
+        <span class="sym">&#43;</span>
+        <span class="text"></span>
+      </div>
+      
+      <div class="row op-insert">
+        <span class="ln">32</span>
+        <span class="sym">&#43;</span>
+        <span class="text">## 近期对话（最近 4 条未锁定 user/assistant 消息）</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">41</span>
+        <span class="sym"> </span>
+        <span class="text">[m19] role=user at=2026-12-04T09:28:44&#43;08:00 kind=requirement</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">42</span>
+        <span class="sym"> </span>
+        <span class="text">新消息到达后只做增量摘要重算：不能把全部历史重新喂给候选选择。要记录上一版本覆盖到的消息游标，只对游标之后的新消息做抽取式 delta 摘要，再与上一版摘要合并，版本号递增并标记 incremental=true。</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">43</span>
+        <span class="sym"> </span>
+        <span class="text">[m20] role=assistant at=2026-12-04T09:31:20&#43;08:00 kind=design</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">44</span>
+        <span class="sym"> </span>
+        <span class="text">IncrementalSummarizer 持有 LastVersion 与 CoveredThroughID；Apply 时仅遍历 AddedMessages，用本地抽取规则（取每条用户/助手消息的首句与工具结果摘要）生成 delta，合并文本为 旧摘要 &#43; 增量补充 段，产出 SummaryVersion{Version:2, RecomputedScope:&#34;delta&#34;, AddedMessageIDs:...}。</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">45</span>
+        <span class="sym"> </span>
+        <span class="text">[m21] role=user at=2026-12-04T09:33:55&#43;08:00 kind=requirement</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">46</span>
+        <span class="sym"> </span>
+        <span class="text">最后把三类产物持久化为 JSON：压缩前后差异写入 compression_diffs.json，锁定消息写入 locked_messages.json，摘要版本写入 summary_versions.json。写入要原子（临时文件加 rename），CLI demo 一条命令端到端跑完并打印产物路径。</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">47</span>
+        <span class="sym"> </span>
+        <span class="text">[m22] role=assistant at=2026-12-04T09:36:10&#43;08:00 kind=implementation</span>
+      </div>
+      
+      <div class="row op-equal">
+        <span class="ln">48</span>
+        <span class="sym"> </span>
+        <span class="text">store.go 实现 JSONStore：SaveCompressionRecord 追加记录、SaveLockedMessages 全量写锁定集合、AppendSummaryVersion 追加版本；全部走 writeJSONAtomic。cmd/longconv 提供 demo（默认）、compress、page、serve 四个子命令。</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">49</span>
+        <span class="sym">-</span>
+        <span class="text">[m23] role=tool at=2026-12-04T09:38:02&#43;08:00 kind=tool_result tool=exec_command</span>
+      </div>
+      
+      <div class="row op-delete">
+        <span class="ln">50</span>
+        <span class="sym">-</span>
+        <span class="text">端到端自检：go run ./cmd/longconv demo 退出码 0；output/ 下生成 compression_diffs.json、locked_messages.json、summary_versions.json 与 diff.html；HTML 中包含 op-del 与 op-ins 行，JSON 可被重新解析。</span>
+      </div>
+      
+    </div>
+    <details>
+      <summary>查看统一 diff（unified）文本</summary>
+      <pre class="unified">--- before compression (50 lines)
+&#43;&#43;&#43; after compression (40 lines)
+-# 压缩前完整对话快照（before compression）
+&#43;# 压缩后上下文（after compression）
+ # generated_at=2026-12-04T01:34:15&#43;08:00
+-# message_count=23
+-# 说明：以下为压缩前全部消息原文，锁定消息与被裁剪消息都在此快照中。
+&#43;# compression_seq=1 reason=budget_threshold
+&#43;# budget used=1655 threshold=1440 limit=1800 ratio=0.80
+&#43;
+&#43;## 未完成目标（保留 2 条，已完成目标不进入压缩上下文）
+&#43;- [G-01] 实现预算阈值触发的摘要压缩链路，并通过 go vet 与 go test ./...（status=active）
+&#43;- [G-02] 生成可直接打开的压缩前后差异 HTML 页，并将差异、锁定消息、摘要版本落盘为 JSON（status=active）
+&#43;
+&#43;## 硬约束（mock 保留 3 / 评估 5；仅 retained=true 进入上下文）
+&#43;- [HC-01] 长对话压缩预算与全部实现只允许使用 Go 1.24 标准库，go.mod 不得出现第三方 require（保留原因：用户在 m01/m03 两次明确的最高优先级硬约束，压缩后上下文必须继续可见）
+&#43;- [HC-02] 硬约束保留决定必须来自 mock/retention.json，代码不得写死保留结果（保留原因：m09 明确要求 mock 驱动保留情况，属于压缩链路自身的可审计性约束）
+&#43;- [HC-03] 摘要候选必须来自 mock/candidates.json 并按确定性规则选择，禁止外部模型生成（保留原因：m11 明确要求，且与离线/标准库预算一致）
+&#43;
+&#43;## 用户锁定消息（2 条，任何压缩路径不得删除，原样保留）
+ [m01] role=user at=2026-12-04T09:00:10&#43;08:00 locked=true kind=requirement
+ 我们的长对话系统需要在上下文达到预算阈值时触发摘要压缩。压缩后必须保留三类信息：仍未完成的目标、用户给出的硬约束、以及最近的工具结果。整条压缩预算链路只能使用 Go 1.24 标准库，不允许引入任何第三方 tokenizer 或 diff 依赖。
+-[m02] role=assistant at=2026-12-04T09:01:02&#43;08:00 kind=plan
+-收到。我会拆成六个模块：预算计量与阈值判定、本地 mock 数据源、压缩选择器、LCS 差异计算、增量摘要器、JSON 存储与 HTML 差异页。go.mod 声明 go 1.24 且不写任何 require。
+-[m03] role=user at=2026-12-04T09:02:20&#43;08:00 kind=constraint
+-补充硬约束：用 go list -deps ./... 检查时，依赖列表里只能出现标准库路径；go.mod 里不能有 require 块。CI 里会跑 go test ./... 和 go vet ./...。
+-[m04] role=assistant at=2026-12-04T09:03:11&#43;08:00 kind=plan
+-确认。token 估算用 unicode/utf8 遍历 rune，差异用自己实现的 LCS 行 diff，页面用 html/template，持久化用 encoding/json 加 os 原子重命名，HTTP 预览用 net/http。
+-[m05] role=tool at=2026-12-04T09:04:00&#43;08:00 kind=tool_result tool=exec_command
+-执行 go version 输出：go version go1.27.4 linux/amd64。环境已安装 Go，GOTOOLCHAIN=auto，GOPATH=/home/hj/.codex-relay-home-nt9famm2/go。
+ [m06] role=user at=2026-12-04T09:05:40&#43;08:00 locked=true kind=requirement
+ 预算阈值不要按字节数拍脑袋。请实现一个确定性的 token 估算器：中日韩字符按单字计，连续的拉丁字母/数字串按一个词元计，空白忽略，标点单独计数。估算结果要可单测、可复现。
+-[m07] role=assistant at=2026-12-04T09:07:15&#43;08:00 kind=implementation
+-EstimateTokens 放在 internal/conv/budget.go：用 utf8.DecodeRuneInString 遍历，CJK 区间（含 Hiragana/Katakana/Hangul）每个 rune 计 1；拉丁/数字连续段计 1；其余可见标点计 1。Budget 结构含 Limit 与 TriggerRatio，ShouldCompress 在 used &gt;= Limit*Ratio 时为真。
+-[m08] role=tool at=2026-12-04T09:08:03&#43;08:00 kind=tool_result tool=exec_command
+-执行 rg --files 扫描工作区：仅有 README.md（内容为 # 20261204）与 artifacts/workspace.json，没有现成 Go 代码，属于全新仓库，需要从零初始化 go.mod 与目录结构。
+-[m09] role=user at=2026-12-04T09:09:30&#43;08:00 kind=constraint
+-硬约束的保留情况必须来自本地 mock：mock/retention.json 里逐条给出 retained 布尔值和原因。压缩器只能读取并执行这个决定，不能在代码里写死哪些约束保留或丢弃。
+-[m10] role=assistant at=2026-12-04T09:11:02&#43;08:00 kind=design
+-定义 MockSource.LoadRetention 返回 []HardConstraintRetention；Compress 时把全部约束及其 retained 状态写入 CompressionRecord.ConstraintsEvaluated，渲染压缩上下文时只拼接 retained=true 的条目，被 mock 判定丢弃的条目仍留在记录里可审计。
+-[m11] role=user at=2026-12-04T09:12:25&#43;08:00 kind=constraint
+-摘要候选同样从本地 mock 的 mock/candidates.json 取得，每个候选带 id、score、覆盖范围和文本。选择规则要确定：score 降序，同分按 id 升序。不允许调用外部模型生成摘要。
+-[m12] role=assistant at=2026-12-04T09:14:40&#43;08:00 kind=design
+-CandidateSelector.Select 先按 Score 降序再按 ID 升序排序后取首项；选中候选的 ID 写入 SummaryVersion.CandidateID，候选全文作为压缩上下文的摘要段。mock 中 SUM-C2 分数最高，首次压缩应选中它。
+&#43;
+&#43;## 近期工具结果（最近 3 条）
+ [m13] role=tool at=2026-12-04T09:16:00&#43;08:00 kind=tool_result tool=apply_patch
+ 已创建 go.mod：module github.com/lsafjasf/20261204/longconv，go 1.24，无 require 块。随后创建 mock/messages.json、mock/retention.json、mock/candidates.json 三个本地夹具。
+-[m14] role=user at=2026-12-04T09:18:10&#43;08:00 kind=requirement
+-压缩前后的内容差异必须可见：既要在 JSON 里保存结构化 diff（操作序列与统计），也要生成一个可以直接打开的前后差异 HTML 页，删除行红色、新增行绿色、未变行灰色，并展示保留/删除的消息 ID 清单。
+-[m15] role=assistant at=2026-12-04T09:20:33&#43;08:00 kind=implementation
+-diff.go 实现基于 LCS 的行级差分：DP 表回溯出 equal/insert/delete 操作，同时生成统一 diff 文本（前缀空格、&#43;、-）与增删行数统计。page.go 用 html/template 渲染自包含 diff.html，样式内联，不引用任何外部资源。
+-[m16] role=user at=2026-12-04T09:22:05&#43;08:00 kind=constraint
+-用户手动锁定的消息在任何压缩路径下都不得删除，必须原样完整出现在压缩后的上下文里。锁定关系要持久化到 locked_messages.json，重启或重新生成页面后依然有效。
+-[m17] role=assistant at=2026-12-04T09:24:50&#43;08:00 kind=implementation
+-选择器把 Locked 消息作为强制保留集合，优先于预算裁剪；即使目标预算装不下，锁定消息也全部保留并计入预算溢出提示。Compress 后校验 LockedKeptIDs 与输入锁定集合一致，不一致直接返回错误。
+ [m18] role=tool at=2026-12-04T09:26:12&#43;08:00 kind=tool_result tool=exec_command
+ 阶段性运行 go test ./internal/conv/... ：预算估算、LCS diff、mock 加载三个测试通过；压缩选择器测试验证 m01 锁定消息在 after 文本中原样存在，且 HC-04/HC-05 未被渲染。
+&#43;[m23] role=tool at=2026-12-04T09:38:02&#43;08:00 kind=tool_result tool=exec_command
+&#43;端到端自检：go run ./cmd/longconv demo 退出码 0；output/ 下生成 compression_diffs.json、locked_messages.json、summary_versions.json 与 diff.html；HTML 中包含 op-del 与 op-ins 行，JSON 可被重新解析。
+&#43;
+&#43;## 摘要（本地 mock 候选 SUM-C2，score=0.95，source=mock-extractive-plus，确定性选中）
+&#43;已确认在空仓库中用 Go 1.24 标准库（go.mod 无 require）构建长对话压缩链路。预算模块用 unicode/utf8 做确定性 token 估算，用量达到 Limit*TriggerRatio 即触发压缩。压缩器强制保留用户锁定消息（m01 等，任何路径不得删除）、未完成目标、mock/retention.json 中 retained=true 的硬约束（HC-01/02/03）以及最近 3 条工具结果；摘要从 mock/candidates.json 按 score 降序确定性选取 SUM-C2。差异模块用自实现 LCS 输出操作序列、统一 diff 与统计，并由 html/template 生成内联样式的 diff.html（删除红、新增绿）。新消息经增量摘要器只处理版本游标之后的消息，生成 delta 并合并为 summary v2（incremental=true）。compression_diffs.json、locked_messages.json、summary_versions.json 均以临时文件加 rename 原子落盘，CLI demo 一条命令端到端验证。
+&#43;
+&#43;## 近期对话（最近 4 条未锁定 user/assistant 消息）
+ [m19] role=user at=2026-12-04T09:28:44&#43;08:00 kind=requirement
+ 新消息到达后只做增量摘要重算：不能把全部历史重新喂给候选选择。要记录上一版本覆盖到的消息游标，只对游标之后的新消息做抽取式 delta 摘要，再与上一版摘要合并，版本号递增并标记 incremental=true。
+ [m20] role=assistant at=2026-12-04T09:31:20&#43;08:00 kind=design
+ IncrementalSummarizer 持有 LastVersion 与 CoveredThroughID；Apply 时仅遍历 AddedMessages，用本地抽取规则（取每条用户/助手消息的首句与工具结果摘要）生成 delta，合并文本为 旧摘要 &#43; 增量补充 段，产出 SummaryVersion{Version:2, RecomputedScope:&#34;delta&#34;, AddedMessageIDs:...}。
+ [m21] role=user at=2026-12-04T09:33:55&#43;08:00 kind=requirement
+ 最后把三类产物持久化为 JSON：压缩前后差异写入 compression_diffs.json，锁定消息写入 locked_messages.json，摘要版本写入 summary_versions.json。写入要原子（临时文件加 rename），CLI demo 一条命令端到端跑完并打印产物路径。
+ [m22] role=assistant at=2026-12-04T09:36:10&#43;08:00 kind=implementation
+ store.go 实现 JSONStore：SaveCompressionRecord 追加记录、SaveLockedMessages 全量写锁定集合、AppendSummaryVersion 追加版本；全部走 writeJSONAtomic。cmd/longconv 提供 demo（默认）、compress、page、serve 四个子命令。
+-[m23] role=tool at=2026-12-04T09:38:02&#43;08:00 kind=tool_result tool=exec_command
+-端到端自检：go run ./cmd/longconv demo 退出码 0；output/ 下生成 compression_diffs.json、locked_messages.json、summary_versions.json 与 diff.html；HTML 中包含 op-del 与 op-ins 行，JSON 可被重新解析。</pre>
+    </details>
+  </section>
+  
+</main>
+<footer>由 github.com/lsafjasf/20261204/longconv 生成 ｜ 仅依赖 Go 1.24 标准库 ｜ 本页面为自包含静态 HTML</footer>
+</body>
+</html>

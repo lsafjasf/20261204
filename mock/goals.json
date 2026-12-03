@@ -1,0 +1,21 @@
+{
+  "source": "local-mock",
+  "description": "长对话中追踪的目标；压缩时只保留 status=active 的未完成目标",
+  "goals": [
+    {
+      "id": "G-01",
+      "description": "实现预算阈值触发的摘要压缩链路，并通过 go vet 与 go test ./...",
+      "status": "active"
+    },
+    {
+      "id": "G-02",
+      "description": "生成可直接打开的压缩前后差异 HTML 页，并将差异、锁定消息、摘要版本落盘为 JSON",
+      "status": "active"
+    },
+    {
+      "id": "G-03",
+      "description": "完成 messages/retention/candidates/goals/new_messages 本地 mock 夹具与确定性选择规则",
+      "status": "completed"
+    }
+  ]
+}

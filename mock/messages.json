@@ -1,0 +1,178 @@
+{
+  "source": "local-mock",
+  "description": "长对话压缩演示用本地 mock 对话，主题即本系统自身的需求演进",
+  "messages": [
+    {
+      "id": "m01",
+      "role": "user",
+      "created_at": "2026-12-04T09:00:10+08:00",
+      "locked": true,
+      "kind": "requirement",
+      "content": "我们的长对话系统需要在上下文达到预算阈值时触发摘要压缩。压缩后必须保留三类信息：仍未完成的目标、用户给出的硬约束、以及最近的工具结果。整条压缩预算链路只能使用 Go 1.24 标准库，不允许引入任何第三方 tokenizer 或 diff 依赖。"
+    },
+    {
+      "id": "m02",
+      "role": "assistant",
+      "created_at": "2026-12-04T09:01:02+08:00",
+      "kind": "plan",
+      "content": "收到。我会拆成六个模块：预算计量与阈值判定、本地 mock 数据源、压缩选择器、LCS 差异计算、增量摘要器、JSON 存储与 HTML 差异页。go.mod 声明 go 1.24 且不写任何 require。"
+    },
+    {
+      "id": "m03",
+      "role": "user",
+      "created_at": "2026-12-04T09:02:20+08:00",
+      "kind": "constraint",
+      "content": "补充硬约束：用 go list -deps ./... 检查时，依赖列表里只能出现标准库路径；go.mod 里不能有 require 块。CI 里会跑 go test ./... 和 go vet ./...。"
+    },
+    {
+      "id": "m04",
+      "role": "assistant",
+      "created_at": "2026-12-04T09:03:11+08:00",
+      "kind": "plan",
+      "content": "确认。token 估算用 unicode/utf8 遍历 rune，差异用自己实现的 LCS 行 diff，页面用 html/template，持久化用 encoding/json 加 os 原子重命名，HTTP 预览用 net/http。"
+    },
+    {
+      "id": "m05",
+      "role": "tool",
+      "created_at": "2026-12-04T09:04:00+08:00",
+      "kind": "tool_result",
+      "tool": "exec_command",
+      "tool_call_id": "call-05",
+      "content": "执行 go version 输出：go version go1.27.4 linux/amd64。环境已安装 Go，GOTOOLCHAIN=auto，GOPATH=/home/hj/.codex-relay-home-nt9famm2/go。"
+    },
+    {
+      "id": "m06",
+      "role": "user",
+      "created_at": "2026-12-04T09:05:40+08:00",
+      "kind": "requirement",
+      "content": "预算阈值不要按字节数拍脑袋。请实现一个确定性的 token 估算器：中日韩字符按单字计，连续的拉丁字母/数字串按一个词元计，空白忽略，标点单独计数。估算结果要可单测、可复现。"
+    },
+    {
+      "id": "m07",
+      "role": "assistant",
+      "created_at": "2026-12-04T09:07:15+08:00",
+      "kind": "implementation",
+      "content": "EstimateTokens 放在 internal/conv/budget.go：用 utf8.DecodeRuneInString 遍历，CJK 区间（含 Hiragana/Katakana/Hangul）每个 rune 计 1；拉丁/数字连续段计 1；其余可见标点计 1。Budget 结构含 Limit 与 TriggerRatio，ShouldCompress 在 used >= Limit*Ratio 时为真。"
+    },
+    {
+      "id": "m08",
+      "role": "tool",
+      "created_at": "2026-12-04T09:08:03+08:00",
+      "kind": "tool_result",
+      "tool": "exec_command",
+      "tool_call_id": "call-08",
+      "content": "执行 rg --files 扫描工作区：仅有 README.md（内容为 # 20261204）与 artifacts/workspace.json，没有现成 Go 代码，属于全新仓库，需要从零初始化 go.mod 与目录结构。"
+    },
+    {
+      "id": "m09",
+      "role": "user",
+      "created_at": "2026-12-04T09:09:30+08:00",
+      "kind": "constraint",
+      "content": "硬约束的保留情况必须来自本地 mock：mock/retention.json 里逐条给出 retained 布尔值和原因。压缩器只能读取并执行这个决定，不能在代码里写死哪些约束保留或丢弃。"
+    },
+    {
+      "id": "m10",
+      "role": "assistant",
+      "created_at": "2026-12-04T09:11:02+08:00",
+      "kind": "design",
+      "content": "定义 MockSource.LoadRetention 返回 []HardConstraintRetention；Compress 时把全部约束及其 retained 状态写入 CompressionRecord.ConstraintsEvaluated，渲染压缩上下文时只拼接 retained=true 的条目，被 mock 判定丢弃的条目仍留在记录里可审计。"
+    },
+    {
+      "id": "m11",
+      "role": "user",
+      "created_at": "2026-12-04T09:12:25+08:00",
+      "kind": "constraint",
+      "content": "摘要候选同样从本地 mock 的 mock/candidates.json 取得，每个候选带 id、score、覆盖范围和文本。选择规则要确定：score 降序，同分按 id 升序。不允许调用外部模型生成摘要。"
+    },
+    {
+      "id": "m12",
+      "role": "assistant",
+      "created_at": "2026-12-04T09:14:40+08:00",
+      "kind": "design",
+      "content": "CandidateSelector.Select 先按 Score 降序再按 ID 升序排序后取首项；选中候选的 ID 写入 SummaryVersion.CandidateID，候选全文作为压缩上下文的摘要段。mock 中 SUM-C2 分数最高，首次压缩应选中它。"
+    },
+    {
+      "id": "m13",
+      "role": "tool",
+      "created_at": "2026-12-04T09:16:00+08:00",
+      "kind": "tool_result",
+      "tool": "apply_patch",
+      "tool_call_id": "call-13",
+      "content": "已创建 go.mod：module github.com/lsafjasf/20261204/longconv，go 1.24，无 require 块。随后创建 mock/messages.json、mock/retention.json、mock/candidates.json 三个本地夹具。"
+    },
+    {
+      "id": "m14",
+      "role": "user",
+      "created_at": "2026-12-04T09:18:10+08:00",
+      "kind": "requirement",
+      "content": "压缩前后的内容差异必须可见：既要在 JSON 里保存结构化 diff（操作序列与统计），也要生成一个可以直接打开的前后差异 HTML 页，删除行红色、新增行绿色、未变行灰色，并展示保留/删除的消息 ID 清单。"
+    },
+    {
+      "id": "m15",
+      "role": "assistant",
+      "created_at": "2026-12-04T09:20:33+08:00",
+      "kind": "implementation",
+      "content": "diff.go 实现基于 LCS 的行级差分：DP 表回溯出 equal/insert/delete 操作，同时生成统一 diff 文本（前缀空格、+、-）与增删行数统计。page.go 用 html/template 渲染自包含 diff.html，样式内联，不引用任何外部资源。"
+    },
+    {
+      "id": "m16",
+      "role": "user",
+      "created_at": "2026-12-04T09:22:05+08:00",
+      "kind": "constraint",
+      "content": "用户手动锁定的消息在任何压缩路径下都不得删除，必须原样完整出现在压缩后的上下文里。锁定关系要持久化到 locked_messages.json，重启或重新生成页面后依然有效。"
+    },
+    {
+      "id": "m17",
+      "role": "assistant",
+      "created_at": "2026-12-04T09:24:50+08:00",
+      "kind": "implementation",
+      "content": "选择器把 Locked 消息作为强制保留集合，优先于预算裁剪；即使目标预算装不下，锁定消息也全部保留并计入预算溢出提示。Compress 后校验 LockedKeptIDs 与输入锁定集合一致，不一致直接返回错误。"
+    },
+    {
+      "id": "m18",
+      "role": "tool",
+      "created_at": "2026-12-04T09:26:12+08:00",
+      "kind": "tool_result",
+      "tool": "exec_command",
+      "tool_call_id": "call-18",
+      "content": "阶段性运行 go test ./internal/conv/... ：预算估算、LCS diff、mock 加载三个测试通过；压缩选择器测试验证 m01 锁定消息在 after 文本中原样存在，且 HC-04/HC-05 未被渲染。"
+    },
+    {
+      "id": "m19",
+      "role": "user",
+      "created_at": "2026-12-04T09:28:44+08:00",
+      "kind": "requirement",
+      "content": "新消息到达后只做增量摘要重算：不能把全部历史重新喂给候选选择。要记录上一版本覆盖到的消息游标，只对游标之后的新消息做抽取式 delta 摘要，再与上一版摘要合并，版本号递增并标记 incremental=true。"
+    },
+    {
+      "id": "m20",
+      "role": "assistant",
+      "created_at": "2026-12-04T09:31:20+08:00",
+      "kind": "design",
+      "content": "IncrementalSummarizer 持有 LastVersion 与 CoveredThroughID；Apply 时仅遍历 AddedMessages，用本地抽取规则（取每条用户/助手消息的首句与工具结果摘要）生成 delta，合并文本为 旧摘要 + 增量补充 段，产出 SummaryVersion{Version:2, RecomputedScope:\"delta\", AddedMessageIDs:...}。"
+    },
+    {
+      "id": "m21",
+      "role": "user",
+      "created_at": "2026-12-04T09:33:55+08:00",
+      "kind": "requirement",
+      "content": "最后把三类产物持久化为 JSON：压缩前后差异写入 compression_diffs.json，锁定消息写入 locked_messages.json，摘要版本写入 summary_versions.json。写入要原子（临时文件加 rename），CLI demo 一条命令端到端跑完并打印产物路径。"
+    },
+    {
+      "id": "m22",
+      "role": "assistant",
+      "created_at": "2026-12-04T09:36:10+08:00",
+      "kind": "implementation",
+      "content": "store.go 实现 JSONStore：SaveCompressionRecord 追加记录、SaveLockedMessages 全量写锁定集合、AppendSummaryVersion 追加版本；全部走 writeJSONAtomic。cmd/longconv 提供 demo（默认）、compress、page、serve 四个子命令。"
+    },
+    {
+      "id": "m23",
+      "role": "tool",
+      "created_at": "2026-12-04T09:38:02+08:00",
+      "kind": "tool_result",
+      "tool": "exec_command",
+      "tool_call_id": "call-23",
+      "content": "端到端自检：go run ./cmd/longconv demo 退出码 0；output/ 下生成 compression_diffs.json、locked_messages.json、summary_versions.json 与 diff.html；HTML 中包含 op-del 与 op-ins 行，JSON 可被重新解析。"
+    }
+  ]
+}

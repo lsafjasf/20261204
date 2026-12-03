@@ -1,0 +1,34 @@
+{
+  "updated_at": "2026-12-04T01:36:15.466992608+08:00",
+  "count": 2,
+  "versions": [
+    {
+      "version": 1,
+      "created_at": "2026-12-04T01:34:15.466992608+08:00",
+      "base_version": 0,
+      "candidate_id": "SUM-C2",
+      "source": "mock-extractive-plus",
+      "text": "已确认在空仓库中用 Go 1.24 标准库（go.mod 无 require）构建长对话压缩链路。预算模块用 unicode/utf8 做确定性 token 估算，用量达到 Limit*TriggerRatio 即触发压缩。压缩器强制保留用户锁定消息（m01 等，任何路径不得删除）、未完成目标、mock/retention.json 中 retained=true 的硬约束（HC-01/02/03）以及最近 3 条工具结果；摘要从 mock/candidates.json 按 score 降序确定性选取 SUM-C2。差异模块用自实现 LCS 输出操作序列、统一 diff 与统计，并由 html/template 生成内联样式的 diff.html（删除红、新增绿）。新消息经增量摘要器只处理版本游标之后的消息，生成 delta 并合并为 summary v2（incremental=true）。compression_diffs.json、locked_messages.json、summary_versions.json 均以临时文件加 rename 原子落盘，CLI demo 一条命令端到端验证。",
+      "incremental": false,
+      "recomputed_scope": "full",
+      "covered_through_id": "m23",
+      "processed_tokens": 1655
+    },
+    {
+      "version": 2,
+      "created_at": "2026-12-04T01:36:15.466992608+08:00",
+      "base_version": 1,
+      "source": "local-incremental-extractive",
+      "text": "已确认在空仓库中用 Go 1.24 标准库（go.mod 无 require）构建长对话压缩链路。预算模块用 unicode/utf8 做确定性 token 估算，用量达到 Limit*TriggerRatio 即触发压缩。压缩器强制保留用户锁定消息（m01 等，任何路径不得删除）、未完成目标、mock/retention.json 中 retained=true 的硬约束（HC-01/02/03）以及最近 3 条工具结果；摘要从 mock/candidates.json 按 score 降序确定性选取 SUM-C2。差异模块用自实现 LCS 输出操作序列、统一 diff 与统计，并由 html/template 生成内联样式的 diff.html（删除红、新增绿）。新消息经增量摘要器只处理版本游标之后的消息，生成 delta 并合并为 summary v2（incremental=true）。compression_diffs.json、locked_messages.json、summary_versions.json 均以临时文件加 rename 原子落盘，CLI demo 一条命令端到端验证。\n\n【增量补充 v2 · 仅重算 3 条新消息 · 历史摘要 v1 未重新处理】\n- [m24|user] 刚收到一个新要求：差异页除了统一视图，还要在页面顶部给出压缩前后 token 数、压缩率和保留/删除消息计数，方便验收时一眼判断。\n- [m25|assistant] 已在 DiffReport.Stats 与 HTML 头部加入 BeforeTokens、AfterTokens、ReductionPercent、KeptCount、RemovedCount 指标，页面用卡片展示；这些指标全部来自压缩记录，不需要重新计算历史。\n- [m26|tool:exec_command] 增量自检：追加 m24-m26 后 IncrementalSummarizer 仅处理 3 条新消息，产出 summary version 2，RecomputedScope=delta，旧版 SUM-C2 文本完整保留在 v2 中，summary_versions.json 共 2 个版本。",
+      "incremental": true,
+      "recomputed_scope": "delta",
+      "added_message_ids": [
+        "m24",
+        "m25",
+        "m26"
+      ],
+      "covered_through_id": "m26",
+      "processed_tokens": 170
+    }
+  ]
+}

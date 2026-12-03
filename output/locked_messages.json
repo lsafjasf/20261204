@@ -1,0 +1,30 @@
+{
+  "updated_at": "2026-12-04T01:34:15.466992608+08:00",
+  "count": 2,
+  "locked": [
+    {
+      "message": {
+        "id": "m01",
+        "role": "user",
+        "content": "我们的长对话系统需要在上下文达到预算阈值时触发摘要压缩。压缩后必须保留三类信息：仍未完成的目标、用户给出的硬约束、以及最近的工具结果。整条压缩预算链路只能使用 Go 1.24 标准库，不允许引入任何第三方 tokenizer 或 diff 依赖。",
+        "created_at": "2026-12-04T09:00:10+08:00",
+        "locked": true,
+        "kind": "requirement"
+      },
+      "locked_at": "2026-12-04T09:00:10+08:00",
+      "lock_source": "mock-fixture"
+    },
+    {
+      "message": {
+        "id": "m06",
+        "role": "user",
+        "content": "预算阈值不要按字节数拍脑袋。请实现一个确定性的 token 估算器：中日韩字符按单字计，连续的拉丁字母/数字串按一个词元计，空白忽略，标点单独计数。估算结果要可单测、可复现。",
+        "created_at": "2026-12-04T09:05:40+08:00",
+        "locked": true,
+        "kind": "requirement"
+      },
+      "locked_at": "2026-12-04T01:34:15.466992608+08:00",
+      "lock_source": "user-demo-lock"
+    }
+  ]
+}
