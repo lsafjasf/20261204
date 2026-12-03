@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>补偿计划列表</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2937; }
+    h1 { font-size: 1.3rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #d1d5db; padding: .5rem .75rem; text-align: left; font-size: .9rem; }
+    th { background: #f3f4f6; }
+    a { color: #2563eb; text-decoration: none; }
+    .pill { padding: .15rem .5rem; border-radius: 999px; font-size: .75rem; }
+    .open { background: #fee2e2; color: #b91c1c; }
+    .resolved { background: #dcfce7; color: #15803d; }
+    .ignored { background: #e5e7eb; color: #374151; }
+  </style>
+</head>
+<body>
+  <h1>失败工具调用 · 补偿计划</h1>
+  <p><a href="/irreversible">→ 不可逆步骤维护页（聚合视图）</a></p>
+  <table>
+    <tr><th>计划 ID</th><th>名称</th><th>生成时间 (UTC)</th><th>自动补偿</th><th>待人工</th><th>操作</th></tr>
+    {{range .Plans}}
+    <tr>
+      <td><code>{{.ID}}</code></td>
+      <td>{{.PlanName}}</td>
+      <td>{{.CreatedAt.Format "2006-01-02 15:04:05"}}</td>
+      <td>{{len .Compensations}}</td>
+      <td>
+        {{$open := 0}}{{range .ManualItems}}{{if eq .Status "open"}}{{$open = addOne $open}}{{end}}{{end}}
+        {{if gt $open 0}}<span class="pill open">{{$open}} 待处理 / {{len .ManualItems}}</span>
+        {{else}}<span class="pill resolved">{{len .ManualItems}} 全部闭环</span>{{end}}
+      </td>
+      <td>
+        <a href="/plans/{{.ID}}">详情</a> ·
+        <a href="/plans/{{.ID}}/manual">人工处置</a> ·
+        <a href="/plans/{{.ID}}/json">JSON</a>
+      </td>
+    </tr>
+    {{else}}
+    <tr><td colspan="6">暂无补偿计划。</td></tr>
+    {{end}}
+  </table>
+</body>
+</html>

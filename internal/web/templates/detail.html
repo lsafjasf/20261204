@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>计划 {{.Plan.ID}}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2937; }
+    h1 { font-size: 1.2rem; } h2 { font-size: 1rem; margin-top: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: .5rem; }
+    th, td { border: 1px solid #d1d5db; padding: .45rem .65rem; text-align: left; font-size: .85rem; }
+    th { background: #f3f4f6; }
+    code { font-size: .8rem; }
+    .ok { color: #15803d; } .bad { color: #b91c1c; } .mut { color: #92400e; }
+    .skip { color: #6b7280; }
+    pre { background: #f9fafb; border: 1px solid #e5e7eb; padding: .75rem; overflow:auto; font-size:.8rem; }
+  </style>
+</head>
+<body>
+  <p><a href="/">← 返回列表</a> · <a href="/plans/{{.Plan.ID}}/manual">人工处置页</a></p>
+  <h1>计划 <code>{{.Plan.ID}}</code> · {{.Plan.PlanName}}</h1>
+
+  <h2>正向执行链</h2>
+  <table>
+    <tr><th>步骤</th><th>工具</th><th>状态</th><th>原幂等键</th><th>错误</th></tr>
+    {{range .Plan.ForwardResults}}
+    <tr>
+      <td>{{.Step.ID}}</td><td>{{.Step.Tool}}</td>
+      <td class="{{statusClass .Status}}">{{.Status}}</td>
+      <td><code>{{.Step.IdempotencyKey}}</code></td>
+      <td>{{.Error}}</td>
+    </tr>
+    {{end}}
+  </table>
+
+  <h2>原失败链（保留，不重放）</h2>
+  {{range .Plan.FailureChain}}
+  <pre>step={{.StepID}} tool={{.Tool}} key={{.IdempotencyKey}}
+args={{json .AttemptedArgs}}
+error={{.Error}}</pre>
+  {{end}}
+
+  <h2>自动补偿动作（新幂等键）</h2>
+  <table>
+    <tr><th>回滚步骤</th><th>补偿工具</th><th>原键</th><th>新幂等键</th><th>状态</th></tr>
+    {{range .Plan.Compensations}}
+    <tr>
+      <td>{{.StepID}}</td><td>{{.Tool}}</td>
+      <td><code>{{.OriginalIdempotencyKey}}</code></td>
+      <td><code>{{.CompensationKey}}</code></td>
+      <td>{{.Status}}</td>
+    </tr>
+    {{else}}
+    <tr><td colspan="5">无自动补偿项。</td></tr>
+    {{end}}
+  </table>
+
+  <h2>不可逆步骤（人工处置）</h2>
+  <table>
+    <tr><th>步骤</th><th>工具</th><th>建议</th><th>状态</th><th>备注</th></tr>
+    {{range .Plan.ManualItems}}
+    <tr>
+      <td>{{.StepID}}</td><td>{{.Tool}}</td><td>{{.Advice}}</td>
+      <td class="bad">{{.Status}}</td><td>{{.ResolvedNote}}</td>
+    </tr>
+    {{else}}
+    <tr><td colspan="5">全部可逆。</td></tr>
+    {{end}}
+  </table>
+</body>
+</html>

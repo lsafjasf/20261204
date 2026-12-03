@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>不可逆步骤维护 · {{.Plan.ID}}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2937; }
+    h1 { font-size: 1.2rem; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .pill { padding: .15rem .55rem; border-radius: 999px; font-size: .75rem; }
+    .open { background: #fee2e2; color: #b91c1c; }
+    .resolved { background: #dcfce7; color: #15803d; }
+    .ignored { background: #e5e7eb; color: #374151; }
+    code { font-size: .78rem; }
+    input[type=text] { width: 22rem; padding: .35rem .5rem; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { padding: .4rem .9rem; border: 0; border-radius: 6px; cursor: pointer; margin-right: .5rem; }
+    .resolve { background: #2563eb; color: #fff; }
+    .ignore { background: #6b7280; color: #fff; }
+  </style>
+</head>
+<body>
+  <p><a href="/">← 列表</a> · <a href="/plans/{{.Plan.ID}}">← 计划详情</a></p>
+  <h1>不可逆步骤维护页 · <code>{{.Plan.ID}}</code></h1>
+  <p>这些步骤的副作用无法由程序自动撤销，只能人工处理。处置结果会写回计划 JSON。</p>
+  {{range .Plan.ManualItems}}
+  <div class="card">
+    <p><strong>{{.StepID}} · {{.Tool}}</strong> <span class="pill {{.Status}}">{{.Status}}</span></p>
+    <p>{{.Description}}｜原幂等键：<code>{{.OriginalIdempotencyKey}}</code></p>
+    <p>人工处置建议：{{.Advice}}</p>
+    {{if .ResolvedNote}}<p>处置备注：{{.ResolvedNote}}（{{if .UpdatedAt}}{{.UpdatedAt.Format "2006-01-02 15:04:05"}}{{end}}）</p>{{end}}
+    <form method="post" action="/plans/{{$.Plan.ID}}/manual/{{.StepID}}">
+      <input type="text" name="note" placeholder="填写人工处置说明（工单/联系人/结果）">
+      <button class="resolve" name="status" value="resolved">标记已解决</button>
+      <button class="ignore" name="status" value="ignored">标记忽略</button>
+    </form>
+  </div>
+  {{else}}
+  <p>该计划没有不可逆步骤。</p>
+  {{end}}
+</body>
+</html>

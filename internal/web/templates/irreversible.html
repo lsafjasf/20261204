@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>不可逆步骤总览</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2937; }
+    h1 { font-size: 1.2rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #d1d5db; padding: .45rem .65rem; text-align: left; font-size: .85rem; }
+    th { background: #f3f4f6; }
+    .pill { padding: .15rem .55rem; border-radius: 999px; font-size: .75rem; }
+    .open { background: #fee2e2; color: #b91c1c; }
+    .resolved { background: #dcfce7; color: #15803d; }
+    .ignored { background: #e5e7eb; color: #374151; }
+  </style>
+</head>
+<body>
+  <p><a href="/">← 计划列表</a></p>
+  <h1>不可逆步骤总览（跨计划）</h1>
+  <table>
+    <tr><th>计划</th><th>步骤</th><th>工具</th><th>人工处置建议</th><th>状态</th><th>操作</th></tr>
+    {{range .Rows}}
+    <tr>
+      <td><code>{{.PlanID}}</code></td>
+      <td>{{.Item.StepID}}</td><td>{{.Item.Tool}}</td>
+      <td>{{.Item.Advice}}</td>
+      <td><span class="pill {{.Item.Status}}">{{.Item.Status}}</span></td>
+      <td><a href="/plans/{{.PlanID}}/manual">去维护</a></td>
+    </tr>
+    {{else}}
+    <tr><td colspan="6">当前没有不可逆步骤。</td></tr>
+    {{end}}
+  </table>
+</body>
+</html>
