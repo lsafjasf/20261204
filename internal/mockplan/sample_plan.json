@@ -1,0 +1,37 @@
+{
+  "objective": {
+    "title": "Deploy billing service to staging",
+    "description": "Roll out the new billing service and verify the staging environment before the production window.",
+    "goals": [
+      "Build and push the staging container image",
+      "Run database migration against staging",
+      "Smoke-test the payment endpoints"
+    ]
+  },
+  "plannedSteps": [
+    {
+      "name": "Build container image",
+      "detail": "Run CI build and tag the image billing:staging.",
+      "requiresApproval": false,
+      "risk": "low"
+    },
+    {
+      "name": "Push image to staging registry",
+      "detail": "Push billing:staging to the internal registry.",
+      "requiresApproval": true,
+      "risk": "medium"
+    },
+    {
+      "name": "Run staging database migration",
+      "detail": "Apply schema version 14 to the staging database.",
+      "requiresApproval": true,
+      "risk": "high"
+    },
+    {
+      "name": "Smoke-test payment endpoints",
+      "detail": "Exercise charge and refund against the staging gateway.",
+      "requiresApproval": false,
+      "risk": "low"
+    }
+  ]
+}

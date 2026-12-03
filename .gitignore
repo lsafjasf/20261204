@@ -1,0 +1,5 @@
+# Runtime JSON data directory
+/data/
+
+# Compiled binary
+/takeoverd
