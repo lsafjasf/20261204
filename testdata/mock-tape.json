@@ -1,0 +1,26 @@
+{
+  "name": "support-reply-regression-tape",
+  "targetPrompt": "support-reply@2.1.0",
+  "targetModel": "acme-llm/assistant-7b@2026-11",
+  "requiredTools": ["ticket-lookup"],
+  "metrics": {
+    "accuracy": 0.94,
+    "hallucinationRate": 0.012,
+    "latencyP95Ms": 1450,
+    "schemaValidRate": 0.992
+  },
+  "toolCalls": [
+    {
+      "tool": "ticket-lookup",
+      "requestRef": "req-1001",
+      "status": "recorded",
+      "durationMs": 82
+    },
+    {
+      "tool": "ticket-lookup",
+      "requestRef": "req-1002",
+      "status": "recorded",
+      "durationMs": 75
+    }
+  ]
+}

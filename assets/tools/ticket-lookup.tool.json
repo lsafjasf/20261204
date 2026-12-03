@@ -1,0 +1,8 @@
+{
+  "name": "ticket-lookup",
+  "version": "1.4.0",
+  "description": "Fetch support ticket details by ticket id",
+  "entrypoint": "internal/tools/ticketlookup",
+  "input": { "ticketId": "string" },
+  "output": { "title": "string", "body": "string", "priority": "string" }
+}

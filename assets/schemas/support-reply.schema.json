@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupportReply",
+  "type": "object",
+  "required": ["answer", "confidence"],
+  "properties": {
+    "answer": { "type": "string", "minLength": 1 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "followups": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

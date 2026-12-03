@@ -1,0 +1,45 @@
+{
+  "apiVersion": "promptdeploy/v1",
+  "kind": "PromptDeployment",
+  "metadata": {
+    "name": "support-reply",
+    "version": "2.1.0-bad",
+    "owners": ["ai-platform@example.com"],
+    "description": "故意制造不一致的清单，用于验证发布拦截"
+  },
+  "spec": {
+    "prompt": {
+      "name": "support-reply",
+      "version": "2.1.0",
+      "templatePath": "assets/prompts/support-reply.tmpl",
+      "templateHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "variables": ["bot_name"]
+    },
+    "model": {
+      "provider": "acme-llm",
+      "name": "assistant-7b",
+      "version": "1999-01",
+      "parameters": { "temperature": 2.5 }
+    },
+    "tools": [
+      {
+        "name": "ticket-lookup",
+        "version": "1.4.0",
+        "hash": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+        "scopes": ["ticket:write"]
+      }
+    ],
+    "schemas": [
+      {
+        "name": "support-reply-output",
+        "version": "1.0.0",
+        "schemaPath": "assets/schemas/support-reply.schema.json",
+        "hash": "a269ec4b276eb415cb401486ef59700264a0602660a507032faa5c552d297eea"
+      }
+    ],
+    "evalThresholds": [
+      { "metric": "accuracy", "min": 0.99 },
+      { "metric": "hallucinationRate", "max": 0.03 }
+    ]
+  }
+}

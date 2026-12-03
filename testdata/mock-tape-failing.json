@@ -1,0 +1,20 @@
+{
+  "name": "support-reply-regression-tape-failing",
+  "targetPrompt": "support-reply@2.1.0",
+  "targetModel": "acme-llm/assistant-7b@2026-11",
+  "requiredTools": ["ticket-lookup"],
+  "metrics": {
+    "accuracy": 0.82,
+    "hallucinationRate": 0.07,
+    "latencyP95Ms": 2600,
+    "schemaValidRate": 0.9
+  },
+  "toolCalls": [
+    {
+      "tool": "ticket-lookup",
+      "requestRef": "req-2001",
+      "status": "recorded",
+      "durationMs": 130
+    }
+  ]
+}
