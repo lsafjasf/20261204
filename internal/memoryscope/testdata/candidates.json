@@ -1,0 +1,77 @@
+[
+  {
+    "id": "cand-pref-1",
+    "project_id": "project-alpha",
+    "scope": "preference",
+    "key": "language",
+    "value": "中文回答",
+    "ttl_millis": 7776000000,
+    "source": "local-mock"
+  },
+  {
+    "id": "cand-fact-1",
+    "project_id": "project-alpha",
+    "scope": "task_fact",
+    "key": "deploy_target",
+    "value": "staging 集群",
+    "ttl_millis": 2592000000,
+    "source": "local-mock"
+  },
+  {
+    "id": "cand-temp-1",
+    "project_id": "project-alpha",
+    "scope": "temp_context",
+    "key": "current_ticket",
+    "value": "OPS-2042",
+    "ttl_millis": 1800000,
+    "source": "local-mock"
+  },
+  {
+    "id": "cand-bad-scope",
+    "project_id": "project-alpha",
+    "scope": "global",
+    "key": "wildcard",
+    "value": "不应入库",
+    "ttl_millis": 60000,
+    "source": "local-mock"
+  },
+  {
+    "id": "cand-bad-ttl",
+    "project_id": "project-alpha",
+    "scope": "temp_context",
+    "key": "too_long",
+    "value": "临时上下文却申请 90 天有效期",
+    "ttl_millis": 7776000000,
+    "source": "local-mock"
+  },
+  {
+    "id": "cand-expired",
+    "project_id": "project-alpha",
+    "scope": "temp_context",
+    "key": "stale_ticket",
+    "value": "已过期的工单号 OPS-0001",
+    "ttl_millis": 60000,
+    "expires_at": "2026-11-01T00:00:00Z",
+    "source": "local-mock"
+  },
+  {
+    "id": "cand-erroneous",
+    "project_id": "project-alpha",
+    "scope": "task_fact",
+    "key": "db_host",
+    "value": "错误的数据库地址 10.0.0.255",
+    "ttl_millis": 2592000000,
+    "erroneous": true,
+    "issue": "地址已下线，信息错误",
+    "source": "local-mock"
+  },
+  {
+    "id": "cand-beta-1",
+    "project_id": "project-beta",
+    "scope": "task_fact",
+    "key": "owner",
+    "value": "beta 项目负责人是李雷",
+    "ttl_millis": 2592000000,
+    "source": "local-mock"
+  }
+]
