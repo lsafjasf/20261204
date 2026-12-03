@@ -1,0 +1,36 @@
+{{define "header"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} - 质量与成本路由模拟器</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>质量与成本路由模拟器</h1>
+  <nav>
+    <a href="/">总览</a>
+    <a href="/strategies">策略维护</a>
+    <a href="/preview">阈值预览</a>
+    <a href="/simulate">模拟对比</a>
+    <a href="/snapshots">快照文件</a>
+    <a href="/shadow-results">影子结果</a>
+    <a href="/models">模型目录</a>
+  </nav>
+</header>
+<main>
+{{end}}
+{{define "footer"}}
+</main>
+<footer>仅使用 Go 1.24 标准库 · 模型数据来自本地 mock · 影子运行不改变生产流量</footer>
+</body>
+</html>
+{{end}}
+
+{{define "strategy_badges"}}
+  {{if eq (printf "%s" .Status) "active"}}<span class="badge badge-active">生产</span>
+  {{else if eq (printf "%s" .Status) "shadow"}}<span class="badge badge-shadow">影子</span>
+  {{else}}<span class="badge badge-archived">归档</span>{{end}}
+{{end}}

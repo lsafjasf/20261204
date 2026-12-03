@@ -1,0 +1,35 @@
+{{template "header" .}}
+<h2>阈值影响预览</h2>
+{{if not .HasActive}}
+  <p class="warn">尚无生产策略，无法进行阈值对比预览。</p>
+{{else}}
+  <p class="hint">以生产策略「{{.Active.Name}}」的当前阈值为基线，预览提议阈值会影响哪些历史请求。预览<strong>不会修改任何策略</strong>。</p>
+  <form method="post" action="/preview" class="grid-form">
+    <label>最低通过率 <input name="minPassRate" type="number" step="0.01" min="0" max="1" value="{{.Proposed.MinPassRate}}" required></label>
+    <label>最大延迟(ms) <input name="maxLatencyMs" type="number" min="1" value="{{.Proposed.MaxLatency}}" required></label>
+    <label>最大费用(USD) <input name="maxCostUsd" type="number" step="0.001" min="0.0001" value="{{.Proposed.MaxCost}}" required></label>
+    <button type="submit">预览受影响请求</button>
+  </form>
+  {{with .Summary}}
+  <h3>预览结果</h3>
+  <section class="cards">
+    <div class="card"><h3>样例总数</h3><p class="big">{{.TotalSamples}}</p></div>
+    <div class="card"><h3>受影响请求</h3><p class="big">{{.ImpactedCount}}</p></div>
+    <div class="card"><h3>将无合格模型</h3><p class="big {{if gt .NoEligibleCount 0}}warn{{end}}">{{.NoEligibleCount}}</p></div>
+  </section>
+  <table>
+    <thead><tr><th>请求 ID</th><th>来源</th><th>难度</th><th>当前合格模型数</th><th>提议合格模型数</th><th>触发维度</th></tr></thead>
+    <tbody>
+    {{range .Impacted}}
+      <tr>
+        <td>{{.Sample.ID}}</td><td class="small">{{.Sample.Source}}</td><td>{{.Sample.Difficulty}}</td>
+        <td>{{.CurrentEligible}}</td>
+        <td class="{{if .NoEligible}}warn{{end}}">{{.ProposedEligible}}{{if .NoEligible}}（无合格）{{end}}</td>
+        <td class="small">{{range .Reasons}}<code>{{.}}</code> {{end}}</td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{end}}
+{{end}}
+{{template "footer" .}}

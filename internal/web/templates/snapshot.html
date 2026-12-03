@@ -1,0 +1,55 @@
+{{template "header" .}}
+{{$snap := .Snapshot}}
+<h2>模拟快照 {{$snap.ID}}</h2>
+<div class="provenance">
+  <h3>来源（Provenance）</h3>
+  <ul>
+    <li>生成时间：{{$snap.Provenance.GeneratedAt}}</li>
+    <li>主机：{{$snap.Provenance.Host}} · 应用：{{$snap.Provenance.AppVersion}} · 引擎：{{$snap.Provenance.EngineVersion}}</li>
+    <li>样例集：{{$snap.Provenance.SampleSet}}（{{$snap.Provenance.SampleCount}} 条）</li>
+    <li>模型通过率/费用来源：{{$snap.Provenance.MockSource}}</li>
+  </ul>
+  <p class="small">JSON 文件：<a href="/files/snapshot/snapshot-{{$snap.ID}}.json">snapshot-{{$snap.ID}}.json</a></p>
+</div>
+
+<h3>策略对比（通过率 / 延迟 / 费用）</h3>
+<table>
+  <thead><tr><th>策略</th><th>类型</th><th>状态</th><th>通过率</th><th>平均延迟(ms)</th><th>P95 延迟(ms)</th><th>总费用(USD)</th><th>平均费用(USD)</th><th>无合格模型</th></tr></thead>
+  <tbody>
+  {{range $snap.Reports}}
+    <tr>
+      <td>{{.Strategy.Name}}</td><td>{{.Strategy.Kind}}</td>
+      <td>{{printf "%s" .Strategy.Status}}</td>
+      <td>{{pct .Metrics.PassRate}}%</td>
+      <td>{{.Metrics.AvgLatencyMs}}</td>
+      <td>{{.Metrics.P95LatencyMs}}</td>
+      <td>{{.Metrics.TotalCostUsd}}</td>
+      <td>{{.Metrics.AvgCostUsd}}</td>
+      <td>{{.Metrics.NoEligible}}</td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+
+<h3>各策略路由明细（前 10 条样例）</h3>
+{{range $snap.Reports}}
+<details>
+  <summary>{{.Strategy.Name}}（{{.Strategy.Kind}} / {{printf "%s" .Strategy.Status}}）</summary>
+  <table>
+    <thead><tr><th>请求</th><th>选中模型</th><th>合格数</th><th>通过</th><th>延迟(ms)</th><th>费用(USD)</th></tr></thead>
+    <tbody>
+    {{$decisions := index $snap.Decisions .Strategy.ID}}
+    {{range $i, $d := $decisions}}{{if lt $i 10}}
+      <tr>
+        <td>{{$d.SampleID}}</td>
+        <td>{{if $d.NoEligible}}<span class="warn">无合格模型</span>{{else}}{{$d.SelectedModel}}{{end}}</td>
+        <td>{{$d.EligibleCount}}</td>
+        <td>{{if $d.Passed}}✓{{else if $d.NoEligible}}-{{else}}✗{{end}}</td>
+        <td>{{$d.LatencyMs}}</td><td>{{$d.CostUsd}}</td>
+      </tr>
+    {{end}}{{end}}
+    </tbody>
+  </table>
+</details>
+{{end}}
+{{template "footer" .}}

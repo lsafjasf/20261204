@@ -1,0 +1,16 @@
+{{template "header" .}}
+<h2>{{.Title}}</h2>
+<p class="hint">通过率与定价均由本地 mock 提供（来源：{{.MockSource}}），不调用任何外部供应商。</p>
+<table>
+  <thead><tr><th>模型 ID</th><th>名称</th><th>供应商</th><th>基础通过率</th><th>基础延迟(ms)</th><th>输入价格(USD/百万)</th><th>输出价格(USD/百万)</th></tr></thead>
+  <tbody>
+  {{range .Models}}
+    <tr>
+      <td><code>{{.ID}}</code></td><td>{{.Name}}</td><td>{{.Vendor}}</td>
+      <td>{{pct .BasePassRate}}%</td><td>{{.BaseLatencyMs}}</td>
+      <td>{{.PriceInPerM}}</td><td>{{.PriceOutPerM}}</td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+{{template "footer" .}}

@@ -1,0 +1,20 @@
+{{template "header" .}}
+<h2>{{.Title}}</h2>
+<p class="hint">所有文件为 JSON，内含完整来源（provenance）信息，可直接下载或投递到下游系统。</p>
+{{if .Files}}
+<table>
+  <thead><tr><th>文件</th><th>生成时间</th><th>操作</th></tr></thead>
+  <tbody>
+  {{range .Files}}
+    <tr>
+      <td class="small">{{.Name}}</td>
+      <td>{{.CreatedAt}}</td>
+      <td><a href="/files/{{$.Kind}}/{{.Name}}">下载 JSON</a></td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+{{else}}
+<p>暂无文件。</p>
+{{end}}
+{{template "footer" .}}

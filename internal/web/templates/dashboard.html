@@ -1,0 +1,41 @@
+{{template "header" .}}
+<h2>总览</h2>
+<section class="cards">
+  <div class="card"><h3>历史样例</h3><p class="big">{{.SampleCount}}</p><p>条请求</p></div>
+  <div class="card"><h3>Mock 数据源</h3><p class="small">{{.MockSource}}</p></div>
+  <div class="card">
+    <h3>当前生产策略</h3>
+    {{if .HasActive}}
+      <p class="big">{{.Active.Name}}</p>
+      <p class="small">类型：{{.Active.Kind}} · 修订 r{{.Active.Revision}}</p>
+    {{else}}<p class="warn">尚无生产策略</p>{{end}}
+  </div>
+  <div class="card">
+    <h3>产出文件</h3>
+    <p>模拟快照 {{len .Snapshots}} 个</p>
+    <p>影子结果 {{len .Shadows}} 个</p>
+  </div>
+</section>
+
+<h3>策略列表</h3>
+<table>
+  <thead><tr><th>名称</th><th>类型</th><th>状态</th><th>通过率阈值</th><th>延迟阈值(ms)</th><th>费用阈值(USD)</th><th>修订</th></tr></thead>
+  <tbody>
+  {{range .Strategies}}
+    <tr>
+      <td>{{.Name}}</td><td>{{.Kind}}</td>
+      <td>{{template "strategy_badges" .}}</td>
+      <td>{{.Thresholds.MinPassRate}}</td>
+      <td>{{.Thresholds.MaxLatency}}</td>
+      <td>{{.Thresholds.MaxCost}}</td>
+      <td>r{{.Revision}}</td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+
+<form method="post" action="/simulate" class="inline-form">
+  <input type="hidden" name="notes" value="页面手动触发的全策略对比">
+  <button type="submit">运行全策略模拟对比</button>
+</form>
+{{template "footer" .}}

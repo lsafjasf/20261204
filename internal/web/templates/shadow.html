@@ -1,0 +1,46 @@
+{{template "header" .}}
+{{$r := .Result}}
+<h2>影子运行 {{$r.ID}} <span class="badge badge-shadow">影子流量不影响生产</span>{{if .Promoted}}<span class="badge badge-active">已晋升为生产</span>{{end}}</h2>
+
+<div class="provenance">
+  <h3>来源（Provenance）</h3>
+  <ul>
+    <li>策略：{{$r.StrategyID}}（修订 r{{$r.StrategyRev}}）</li>
+    <li>生成时间：{{$r.Provenance.GeneratedAt}} · 主机：{{$r.Provenance.Host}}</li>
+    <li>样例集：{{$r.Provenance.SampleSet}}（{{$r.Provenance.SampleCount}} 条）</li>
+    <li>模型通过率/费用来源：{{$r.Provenance.MockSource}} · 引擎：{{$r.Provenance.EngineVersion}}</li>
+  </ul>
+  <p class="small">JSON 文件：<a href="/files/shadow/shadow-{{$r.ID}}.json">shadow-{{$r.ID}}.json</a></p>
+</div>
+
+<p class="hint">{{$r.PromotionHint}}</p>
+
+<h3>影子策略 vs 当前生产策略</h3>
+<table>
+  <thead><tr><th>口径</th><th>通过率</th><th>平均延迟(ms)</th><th>P95 延迟(ms)</th><th>总费用(USD)</th><th>平均费用(USD)</th><th>无合格模型</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>影子：{{$r.ShadowReport.Strategy.Name}}</td>
+      <td>{{pct $r.ShadowReport.Metrics.PassRate}}%</td>
+      <td>{{$r.ShadowReport.Metrics.AvgLatencyMs}}</td>
+      <td>{{$r.ShadowReport.Metrics.P95LatencyMs}}</td>
+      <td>{{$r.ShadowReport.Metrics.TotalCostUsd}}</td>
+      <td>{{$r.ShadowReport.Metrics.AvgCostUsd}}</td>
+      <td>{{$r.ShadowReport.Metrics.NoEligible}}</td>
+    </tr>
+    {{with $r.ActiveReport}}
+    <tr>
+      <td>生产：{{.Strategy.Name}}</td>
+      <td>{{pct .Metrics.PassRate}}%</td>
+      <td>{{.Metrics.AvgLatencyMs}}</td>
+      <td>{{.Metrics.P95LatencyMs}}</td>
+      <td>{{.Metrics.TotalCostUsd}}</td>
+      <td>{{.Metrics.AvgCostUsd}}</td>
+      <td>{{.Metrics.NoEligible}}</td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+
+<p><a href="/strategies">返回策略维护</a> · <a href="/shadow-results">查看全部影子结果文件</a></p>
+{{template "footer" .}}
