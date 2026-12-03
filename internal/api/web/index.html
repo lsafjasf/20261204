@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>检索升级策略看板</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:18px; margin:0; }
+  header .tag { font-size:12px; color:var(--muted); border:1px solid var(--line); padding:2px 8px; border-radius:999px; }
+  main { display:grid; grid-template-columns: 380px 1fr; gap:16px; padding:16px 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card h2 { font-size:14px; margin:0 0 12px; color:var(--accent); }
+  label { font-size:12px; color:var(--muted); display:block; margin-bottom:4px; }
+  input { width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:#0b1220; color:var(--text); font-size:13px; }
+  button { padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:#2563eb; color:#fff; cursor:pointer; font-size:13px; }
+  button.secondary { background:#334155; }
+  button.warn { background:#b45309; }
+  button.danger { background:#b91c1c; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .row { display:flex; gap:8px; margin-top:10px; }
+  .level { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+  .level .name { font-weight:600; }
+  .level .desc { font-size:12px; color:var(--muted); margin-top:4px; }
+  .pill { display:inline-block; font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid var(--line); margin-left:6px; color:var(--muted); }
+  .session-item { padding:10px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; cursor:pointer; font-size:13px; }
+  .session-item:hover { border-color:var(--accent); }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px; }
+  .status.running { background:#1d4ed8; } .status.paused { background:#b45309; }
+  .status.succeeded { background:#15803d; } .status.budget_capped,.status.failed { background:#b91c1c; }
+  .status.canceled { background:#475569; }
+  .decision { border-left:3px solid var(--accent); padding:10px 12px; margin-bottom:10px; background:#0b1220; border-radius:0 8px 8px 0; }
+  .decision .reason { font-size:13px; margin:6px 0; }
+  .meta { font-size:12px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap; }
+  .ev { font-size:12px; background:#111c33; border:1px solid var(--line); border-radius:8px; padding:8px; margin-top:6px; }
+  .ev .score { color:var(--ok); }
+  .clarify { border:1px solid var(--warn); background:#422006; border-radius:10px; padding:12px; font-size:13px; }
+  .budget-bar { height:8px; background:#0b1220; border-radius:999px; overflow:hidden; margin:6px 0; }
+  .budget-bar > div { height:100%; background:linear-gradient(90deg,#38bdf8,#2563eb); }
+  .muted { color:var(--muted); font-size:12px; }
+  @media (max-width: 980px) { main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>检索升级策略看板</h1>
+  <span class="tag">Go 1.24 标准库 · 纯本地 mock</span>
+  <span class="tag" id="gateTag">置信度门槛 -</span>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <h2>发起检索</h2>
+      <label>查询内容</label>
+      <input id="query" placeholder="例如：容器内存一直被 OOMKilled 怎么排查？" />
+      <label style="margin-top:10px">总预算（成本单位，可选）</label>
+      <input id="budget" type="number" min="1" placeholder="留空使用默认预算" />
+      <div class="row">
+        <button onclick="createSession()">开始升级链路</button>
+        <button class="secondary" onclick="loadSessions()">刷新列表</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>升级链路（按成本递增）</h2>
+      <div id="levels"></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>会话列表</h2>
+      <div id="sessionList"><div class="muted">暂无会话</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <h2>策略详情 <span id="currentId" class="pill">未选择</span></h2>
+      <div id="detail"><div class="muted">发起或选择一个会话后，这里展示每级原因、剩余预算与新增证据。</div></div>
+    </div>
+  </section>
+</main>
+<script>
+let currentId = null;
+let timer = null;
+async function api(path, options) {
+  const resp = await fetch(path, options);
+  if (!resp.ok) throw new Error((await resp.json()).error || resp.statusText);
+  return resp.json();
+}
+async function loadStrategy() {
+  const data = await api('/api/strategy');
+  document.getElementById('gateTag').textContent = '置信度门槛 ' + data.confidenceGate;
+  document.getElementById('levels').innerHTML = data.levels.map(l =>
+    '<div class="level"><div><span class="name">' + l.name + '</span>'
+    + '<span class="pill">成本 ' + l.cost + '</span>'
+    + '<span class="pill">TopK ' + l.topK + '</span></div>'
+    + '<div class="desc">' + l.description + '</div></div>').join('');
+}
+async function createSession() {
+  const query = document.getElementById('query').value.trim();
+  if (!query) { alert('请输入查询内容'); return; }
+  const budgetRaw = document.getElementById('budget').value;
+  const body = { query };
+  if (budgetRaw) body.budget = Number(budgetRaw);
+  const session = await api('/api/sessions', {
+    method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)
+  });
+  currentId = session.id;
+  document.getElementById('currentId').textContent = session.id;
+  startPolling();
+}
+function startPolling() {
+  if (timer) clearInterval(timer);
+  refresh();
+  timer = setInterval(refresh, 800);
+}
+async function refresh() {
+  await loadSessions(true);
+  if (currentId) await loadDetail(currentId);
+}
+async function loadSessions(silent) {
+  const data = await api('/api/sessions');
+  const box = document.getElementById('sessionList');
+  if (!data.sessions.length) { box.innerHTML = '<div class="muted">暂无会话</div>'; return; }
+  box.innerHTML = data.sessions.map(s =>
+    '<div class="session-item" onclick="selectSession(\'' + s.id + '\')">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center">'
+    + '<strong>' + escapeHtml(s.query.slice(0, 22)) + '</strong>'
+    + '<span class="status ' + s.status + '">' + statusText(s.status) + '</span></div>'
+    + '<div class="muted" style="margin-top:4px">预算 ' + s.budgetLeft + '/' + s.budgetTotal
+    + ' · 置信度 ' + s.confidence.toFixed(2) + '</div></div>').join('');
+}
+function selectSession(id) {
+  currentId = id;
+  document.getElementById('currentId').textContent = id;
+  startPolling();
+}
+async function loadDetail(id) {
+  const s = await api('/api/sessions/' + id);
+  const usedPct = s.budgetTotal ? Math.round(100 * s.budgetUsed / s.budgetTotal) : 0;
+  let html = '<div class="meta"><span>状态：<span class="status ' + s.status + '">' + statusText(s.status) + '</span></span>'
+    + '<span>置信度：' + s.confidence.toFixed(2) + ' / ' + s.confidenceGate + '</span>'
+    + '<span>预算：剩 ' + s.budgetLeft + '（已用 ' + s.budgetUsed + '/' + s.budgetTotal + '）</span></div>'
+    + '<div class="budget-bar"><div style="width:' + usedPct + '%"></div></div>'
+    + '<div class="row"><button class="warn" onclick="control(\'pause\')">暂停</button>'
+    + '<button class="secondary" onclick="control(\'resume\')">恢复</button>'
+    + '<button class="danger" onclick="control(\'cancel\')">取消</button></div>';
+  if (s.clarification) {
+    html += '<div class="clarify" style="margin-top:12px"><strong>本地 Mock 澄清问题</strong>'
+      + '<div style="margin:6px 0">' + escapeHtml(s.clarification.question) + '</div>'
+      + '<ol style="margin:0;padding-left:18px">' + s.clarification.options.map(o => '<li>' + escapeHtml(o) + '</li>').join('') + '</ol>'
+      + '<div class="muted" style="margin-top:6px">原因：' + escapeHtml(s.clarification.reason) + '</div></div>';
+  }
+  html += '<h2 style="margin-top:16px">逐级决策与新增证据（已持久化为 JSON）</h2>';
+  html += s.decisions.map(d => renderDecision(d)).join('') || '<div class="muted">尚无决策记录</div>';
+  if (s.error) html += '<div class="muted" style="color:var(--bad)">错误：' + escapeHtml(s.error) + '</div>';
+  document.getElementById('detail').innerHTML = html;
+}
+function renderDecision(d) {
+  const ev = d.newEvidence.map(e =>
+    '<div class="ev"><div><strong>' + escapeHtml(e.title) + '</strong> <span class="pill">' + escapeHtml(e.category) + '</span>'
+    + ' <span class="score">分数 ' + e.score.toFixed(3) + '</span></div>'
+    + '<div class="muted">' + escapeHtml(e.content.slice(0, 70)) + '…</div></div>').join('');
+  return '<div class="decision"><div class="meta"><strong>L' + (d.level + 1) + ' · ' + d.levelName + '</strong>'
+    + '<span>置信度 ' + d.confidence.toFixed(2) + ' / 门槛 ' + d.confidenceGate + '</span>'
+    + '<span>成本 ' + d.cost + '</span><span>预算 ' + d.budgetBefore + ' → ' + d.budgetAfter + '</span></div>'
+    + '<div class="reason">' + escapeHtml(d.reason) + '</div>'
+    + (ev || '<div class="muted">本级别无新增证据</div>') + '</div>';
+}
+async function control(action) {
+  if (!currentId) return;
+  await api('/api/sessions/' + currentId + '/' + action, { method: 'POST' });
+  refresh();
+}
+function statusText(s) {
+  return {running:'运行中', paused:'已暂停', succeeded:'已达标', budget_capped:'预算上限', canceled:'已取消', failed:'失败'}[s] || s;
+}
+function escapeHtml(v) {
+  return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+loadStrategy();
+loadSessions();
+</script>
+</body>
+</html>

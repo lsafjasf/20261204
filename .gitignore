@@ -1,0 +1,5 @@
+/data/
+*.tmp
+esc-server
+esc-demo
+.plan/
