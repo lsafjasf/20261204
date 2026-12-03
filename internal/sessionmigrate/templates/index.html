@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会话状态升级 · 恢复页</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#ffffff; --ink:#1f2733; --muted:#6b7686; --line:#e3e8f0;
+    --brand:#2f5fe0; --brand-dark:#1d3f9e; --ok:#1a7f4b; --okbg:#e6f6ee;
+    --warn:#9a6200; --warnbg:#fff3df; --bad:#c0392b; --badbg:#fdecea;
+    --info:#2456a6; --infobg:#e9f1fe; --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  header.top { background:linear-gradient(120deg,var(--brand-dark),var(--brand)); color:#fff; padding:22px 28px; }
+  header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top .meta { opacity:.92; font-size:13px; display:flex; flex-wrap:wrap; gap:6px 18px; }
+  .wrap { max-width:1280px; margin:0 auto; padding:22px 28px 60px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:0 1px 2px rgba(20,40,80,.04); }
+  .card .num { font-size:26px; font-weight:700; line-height:1.2; }
+  .card .lbl { color:var(--muted); font-size:12px; margin-top:2px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:20px; }
+  h2 { font-size:17px; margin:0 0 12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  h2 .hint { font-weight:400; font-size:12px; color:var(--muted); }
+  h3 { font-size:14px; margin:16px 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; background:#fafbfe; white-space:nowrap; }
+  tr:hover td { background:#f8faff; }
+  code,.mono { font-family:var(--mono); font-size:12px; background:#f1f4fa; padding:1px 6px; border-radius:5px; word-break:break-all; }
+  pre.graph { font-family:var(--mono); font-size:12.5px; background:#0f1730; color:#d7e3ff; padding:14px 16px; border-radius:10px; overflow:auto; line-height:1.55; white-space:pre; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .badge.ok { color:var(--ok); background:var(--okbg); }
+  .badge.warn { color:var(--warn); background:var(--warnbg); }
+  .badge.bad { color:var(--bad); background:var(--badbg); }
+  .badge.info { color:var(--info); background:var(--infobg); }
+  .badge.muted { color:var(--muted); background:#eef1f6; }
+  .btn { display:inline-block; border:1px solid var(--brand); background:var(--brand); color:#fff; border-radius:8px; padding:6px 14px; font-size:13px; cursor:pointer; font-family:inherit; }
+  .btn:hover { filter:brightness(1.05); }
+  .btn.ghost { background:#fff; color:var(--brand); }
+  .btn.danger { border-color:var(--bad); background:#fff; color:var(--bad); }
+  .btn.danger:hover { background:var(--badbg); }
+  .btn:disabled { opacity:.55; cursor:wait; }
+  .record { border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; background:#fcfdff; }
+  .record-head { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+  .record-head .rid { font-family:var(--mono); font-size:12.5px; font-weight:700; }
+  .timeline { list-style:none; margin:10px 0 0; padding:0; }
+  .timeline li { display:flex; gap:10px; align-items:flex-start; padding:5px 0; border-bottom:1px dashed var(--line); font-size:13px; }
+  .timeline li:last-child { border-bottom:none; }
+  .stage-name { min-width:96px; font-family:var(--mono); font-size:12px; font-weight:700; }
+  .stage-detail { color:#33405a; flex:1; }
+  .stage-at { color:var(--muted); font-size:11.5px; font-family:var(--mono); white-space:nowrap; }
+  .kv { color:var(--muted); font-size:12.5px; }
+  .reason { color:var(--bad); font-size:13px; margin:6px 0; }
+  .ok-reason { color:var(--ok); font-size:13px; margin:6px 0; }
+  .toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:#1f2733; color:#fff; padding:10px 18px; border-radius:10px; font-size:13px; opacity:0; pointer-events:none; transition:all .25s; max-width:80vw; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  .api-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:8px 18px; }
+  .api-item { font-size:13px; display:flex; gap:8px; align-items:baseline; }
+  .method { font-family:var(--mono); font-size:11px; font-weight:700; border-radius:5px; padding:1px 7px; min-width:52px; text-align:center; }
+  .method.get { background:var(--infobg); color:var(--info); }
+  .method.post { background:var(--okbg); color:var(--ok); }
+  .empty { color:var(--muted); padding:10px 2px; }
+  .scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>会话状态升级 · 迁移与恢复页</h1>
+  <div class="meta">
+    <span>模块 <code style="background:rgba(255,255,255,.18);color:#fff">{{.Module}}</code></span>
+    <span>工具链 {{.Toolchain}}（Go 1.24 标准库）</span>
+    <span>兼容判定 {{.MockModel.Name}} v{{.MockModel.Version}}（本地 mock，无网络）</span>
+    <span>报告生成 {{.GeneratedAt}}</span>
+  </div>
+</header>
+<div class="wrap">
+  <div class="cards">
+    <div class="card"><div class="num">{{.Totals.Sessions}}</div><div class="lbl">会话</div></div>
+    <div class="card"><div class="num">{{.Totals.Records}}</div><div class="lbl">迁移记录</div></div>
+    <div class="card"><div class="num" style="color:var(--ok)">{{.Totals.Succeeded}}</div><div class="lbl">迁移成功</div></div>
+    <div class="card"><div class="num" style="color:var(--bad)">{{.Totals.RolledBack}}</div><div class="lbl">已回退</div></div>
+    <div class="card"><div class="num">{{.Totals.RollbackPoints}}</div><div class="lbl">回退点</div></div>
+    <div class="card"><div class="num">{{.Totals.Snapshots}}</div><div class="lbl">旧结构快照</div></div>
+    <div class="card"><div class="num">{{.Totals.Findings}}</div><div class="lbl">兼容性发现</div></div>
+    <div class="card"><div class="num" style="color:var(--bad)">{{.Totals.BlockedVerdicts}}</div><div class="lbl">阻断判定</div></div>
+    <div class="card"><div class="num" style="color:var(--ok)">{{.Totals.GraphsPreserved}}</div><div class="lbl">分支图保留</div></div>
+    <div class="card"><div class="num" style="color:var(--bad)">{{.Totals.GraphsBroken}}</div><div class="lbl">分支图破损</div></div>
+  </div>
+
+  <section>
+    <h2>会话清单 <span class="hint">消息 / 分支 / 摘要 / 待执行工具计划计数；仍是 <code>session-state/1.0</code> 的会话可直接触发迁移</span>
+      <button class="btn ghost" style="margin-left:auto" onclick="location.reload()">刷新页面</button>
+    </h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>会话</th><th>当前 schema</th><th>分支</th><th>消息</th><th>摘要</th><th>工具计划</th><th>文件大小</th><th>最近迁移</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody>
+      {{range .State.Sessions}}
+        <tr>
+          <td class="mono">{{.ID}}</td>
+          <td><span class="badge info">{{.SchemaVersion}}</span></td>
+          <td>{{.Branches}}</td><td>{{.Messages}}</td><td>{{.Summaries}}</td><td>{{.ToolPlans}}</td>
+          <td class="kv">{{.Bytes}} B</td>
+          <td class="mono" style="font-size:11.5px">{{.LastMigrationID}}</td>
+          <td>{{if .LastStatus}}<span class="badge {{badgeClass .LastStatus}}">{{statusLabel .LastStatus}}</span>{{else}}<span class="kv">-</span>{{end}}</td>
+          <td>
+            {{if eq .SchemaVersion "session-state/1.0"}}
+            <button class="btn" data-action="migrate" data-session="{{.ID}}">迁移到 v2</button>
+            {{else}}<span class="badge ok">已是 v2</span>{{end}}
+          </td>
+        </tr>
+      {{else}}
+        <tr><td colspan="10" class="empty">暂无会话，请先运行 <code>go run ./cmd/sessionmigrate demo</code> 生成演示数据。</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section>
+    <h2>迁移记录与阶段时间线 <span class="hint">每次迁移生成 <code>migrations/&lt;id&gt;.json</code> 日志；失败时自动使用回退点恢复旧快照</span></h2>
+    {{range newestRecords .State.Records}}
+    <div class="record">
+      <div class="record-head">
+        <span class="rid">{{.MigrationID}}</span>
+        <span class="mono">{{.SessionID}}</span>
+        <span class="kv">触发 {{.Trigger}}</span>
+        <span class="kv">{{.FromVersion}} → {{.ToVersion}}</span>
+        <span class="badge {{badgeClass .Status}}">{{statusLabel .Status}}</span>
+        {{if .FailStage}}<span class="badge bad">失败阶段：{{.FailStage}}</span>{{end}}
+        <button class="btn danger" style="margin-left:auto" data-action="rollback" data-migration="{{.MigrationID}}">回退到此迁移前</button>
+      </div>
+      {{if .FailReason}}<div class="reason">{{.FailReason}}</div>{{end}}
+      {{if .Rollback}}<div class="{{if .Rollback.Manual}}ok-reason{{else}}reason{{end}}">回退记录：{{.Rollback.Reason}}（恢复 SHA-256 <code>{{short .Rollback.RestoredSHA256}}</code>…，点状态 {{rbStatusLabel .Rollback.RollbackPointStatus}}）</div>{{end}}
+      <ul class="timeline">
+        {{range .Stages}}
+        <li>
+          <span class="stage-name"><span class="badge {{badgeClass .Status}}">{{.Name}}</span></span>
+          <span class="stage-detail">{{.Detail}}</span>
+          <span class="stage-at">{{.At}}</span>
+        </li>
+        {{end}}
+      </ul>
+      {{if .Compat}}
+      <div class="kv" style="margin-top:8px">兼容性汇总：findings={{.Compat.Total}} blocked={{.Compat.Blocked}} legacy_compatible={{.Compat.LegacyCompatible}} decisions={{.Compat.ByDecision}} judge={{.Compat.Judge}}</div>
+      {{end}}
+    </div>
+    {{else}}
+    <div class="empty">暂无迁移记录。</div>
+    {{end}}
+  </section>
+
+  <section>
+    <h2>未知字段与兼容性判定 <span class="hint">判定全部来自本地 mock 规则 <code>local-mock-compat-judge</code>，替代真实模型；<code>block</code> 会中止迁移并回退</span></h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>迁移记录</th><th>路径</th><th>来源</th><th>类型</th><th>实际值</th><th>判定</th><th>旧客户端可读</th><th>用例</th><th>理由</th></tr></thead>
+      <tbody>
+      {{range verdictRows .}}
+        <tr>
+          <td class="mono" style="font-size:11px">{{.MigrationID}}</td>
+          <td class="mono">{{.Verdict.FindingPath}}</td>
+          <td>{{.Verdict.Source}}</td>
+          <td>{{.Verdict.Kind}}</td>
+          <td class="mono">{{.Verdict.Actual}}</td>
+          <td><span class="badge {{decisionClass .Verdict.Decision}}">{{.Verdict.Decision}}</span></td>
+          <td>{{if .Verdict.LegacyReadable}}<span class="badge ok">是</span>{{else}}<span class="badge bad">否</span>{{end}}</td>
+          <td class="mono">{{.Verdict.CaseID}}</td>
+          <td style="min-width:260px">{{.Verdict.Reason}}</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="9" class="empty">暂无兼容性判定。</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section>
+    <h2>分支图保留校验 <span class="hint">迁移前后对父边与合并边做规范化 SHA-256 指纹比对，分支图拓扑完整保留</span></h2>
+    {{range graphRecords .}}
+    <div class="record">
+      <div class="record-head">
+        <span class="rid">{{.SessionID}} · {{.MigrationID}}</span>
+        {{if .Graph.Preserved}}<span class="badge ok">指纹一致 · 分支图已保留</span>{{else}}<span class="badge bad">指纹不一致 · 分支图破损</span>{{end}}
+        <span class="kv">nodes={{.Graph.Nodes}} parent_edges={{.Graph.ParentEdges}} merge_edges={{.Graph.MergeEdges}} roots={{range .Graph.Roots}}{{.}} {{end}}</span>
+      </div>
+      <div class="kv" style="margin:6px 0">before <code>{{.Graph.FingerprintBefore}}</code></div>
+      <div class="kv" style="margin:0 0 8px">after&nbsp;&nbsp;<code>{{.Graph.FingerprintAfter}}</code></div>
+      <pre class="graph">{{.Graph.Tree}}</pre>
+      <details style="margin-top:8px">
+        <summary class="kv" style="cursor:pointer">规范化边序列（{{len .Graph.EdgeLines}} 条）</summary>
+        <ul class="timeline">
+          {{range .Graph.EdgeLines}}<li><span class="stage-detail mono">{{.}}</span></li>{{end}}
+        </ul>
+      </details>
+    </div>
+    {{else}}
+    <div class="empty">暂无到达图校验阶段的迁移记录。</div>
+    {{end}}
+  </section>
+
+  <section>
+    <h2>旧结构快照与回退点 <span class="hint">旧结构原样快照保存为 JSON；回退点索引写入 <code>rollback-points.json</code>，可经 API 或本页按钮恢复</span></h2>
+    <h3>回退点</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>回退点</th><th>迁移</th><th>会话</th><th>创建时间</th><th>快照文件</th><th>SHA-256</th><th>原 schema</th><th>状态</th><th>原因</th><th>操作</th></tr></thead>
+      <tbody>
+      {{range .State.RollbackPoints}}
+        <tr>
+          <td class="mono" style="font-size:11px">{{.RollbackPointID}}</td>
+          <td class="mono" style="font-size:11px">{{.MigrationID}}</td>
+          <td class="mono">{{.SessionID}}</td>
+          <td class="stage-at">{{.CreatedAt}}</td>
+          <td class="mono" style="font-size:11px">{{.SnapshotFile}}</td>
+          <td class="mono" style="font-size:11px">{{short .SnapshotSHA256}}…</td>
+          <td><span class="badge info">{{.OriginalSchema}}</span></td>
+          <td><span class="badge {{badgeClass .Status}}">{{rbStatusLabel .Status}}</span></td>
+          <td style="min-width:220px">{{.Reason}}</td>
+          <td><button class="btn danger" data-action="rollback" data-migration="{{.MigrationID}}">回退</button></td>
+        </tr>
+      {{else}}
+        <tr><td colspan="10" class="empty">暂无回退点。</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+    </div>
+    <h3>快照文件</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>相对路径</th><th>会话</th><th>迁移</th><th>字节</th><th>修改时间</th><th>SHA-256</th></tr></thead>
+      <tbody>
+      {{range .State.Snapshots}}
+        <tr>
+          <td class="mono" style="font-size:11px">{{.RelPath}}</td>
+          <td class="mono">{{.SessionID}}</td>
+          <td class="mono" style="font-size:11px">{{.MigrationID}}</td>
+          <td>{{.Bytes}}</td>
+          <td class="stage-at">{{.ModTime}}</td>
+          <td class="mono" style="font-size:11px">{{short .SHA256}}…</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="6" class="empty">暂无快照文件。</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>恢复接口 <span class="hint">恢复页所有动作都通过以下 JSON 接口完成；旧客户端读取严格 v1 投影</span></h2>
+    <div class="api-list">
+      <div class="api-item"><span class="method get">GET</span><code>/healthz</code><span class="kv">健康检查</span></div>
+      <div class="api-item"><span class="method get">GET</span><code>/</code><span class="kv">本恢复页（服务端渲染）</span></div>
+      <div class="api-item"><span class="method get">GET</span><code>/api/recovery</code><span class="kv">完整恢复报告 JSON</span></div>
+      <div class="api-item"><span class="method get">GET</span><code>/api/sessions</code><span class="kv">会话清单与计数</span></div>
+      <div class="api-item"><span class="method get">GET</span><code>/api/sessions/{id}</code><span class="kv">当前会话文档</span></div>
+      <div class="api-item"><span class="method get">GET</span><code>/api/sessions/{id}/legacy</code><span class="kv">严格 v1 旧客户端投影</span></div>
+      <div class="api-item"><span class="method get">GET</span><code>/api/migrations</code><span class="kv">迁移记录列表</span></div>
+      <div class="api-item"><span class="method get">GET</span><code>/api/migrations/{id}</code><span class="kv">单条迁移日志</span></div>
+      <div class="api-item"><span class="method get">GET</span><code>/api/snapshots</code><span class="kv">快照元数据</span></div>
+      <div class="api-item"><span class="method post">POST</span><code>/api/migrate</code><span class="kv">body: {session_id, trigger}</span></div>
+      <div class="api-item"><span class="method post">POST</span><code>/api/rollback</code><span class="kv">body: {migration_id, reason}</span></div>
+    </div>
+  </section>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+async function callAPI(url, body) {
+  const res = await fetch(url, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body || {}) });
+  let data = null; try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
+  return data;
+}
+function toast(msg, bad) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.background = bad ? "#c0392b" : "#1f2733";
+  t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3200);
+}
+document.addEventListener("click", async (ev) => {
+  const btn = ev.target.closest("button[data-action]");
+  if (!btn) return;
+  btn.disabled = true;
+  try {
+    if (btn.dataset.action === "migrate") {
+      const rec = await callAPI("/api/migrate", { session_id: btn.dataset.session, trigger: "recovery-page" });
+      toast("迁移完成：" + rec.status + "（" + rec.migration_id + "）", rec.status === "rolled_back");
+      setTimeout(() => location.reload(), 900);
+    } else if (btn.dataset.action === "rollback") {
+      const rec = await callAPI("/api/rollback", { migration_id: btn.dataset.migration, reason: "恢复页手动回退" });
+      toast("回退完成：" + rec.status + "（" + rec.migration_id + "）");
+      setTimeout(() => location.reload(), 900);
+    }
+  } catch (err) { toast("操作失败：" + err.message, true); btn.disabled = false; }
+});
+</script>
+</body>
+</html>

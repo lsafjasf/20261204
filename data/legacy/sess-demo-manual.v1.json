@@ -1,0 +1,101 @@
+{
+  "schema_version": "session-state/1.0",
+  "session_id": "sess-demo-manual",
+  "title": "人工回退演练会话",
+  "created_at": "2026-12-02T09:00:00+08:00",
+  "updated_at": "2026-12-02T10:30:00+08:00",
+  "branches": [
+    {
+      "id": "mn-main",
+      "title": "主线",
+      "created_at": "2026-12-02T09:00:00+08:00"
+    },
+    {
+      "id": "mn-fork",
+      "title": "登录页改版分支",
+      "parent_id": "mn-main",
+      "fork_message_id": "mn-m-2",
+      "created_at": "2026-12-02T09:20:00+08:00"
+    }
+  ],
+  "messages": [
+    {
+      "id": "mn-m-1",
+      "role": "user",
+      "content": "把登录页的主按钮改成品牌蓝，并保留旧版布局作为对照。",
+      "created_at": "2026-12-02T09:05:00+08:00",
+      "branch_id": "mn-main",
+      "seq": 1
+    },
+    {
+      "id": "mn-m-2",
+      "role": "assistant",
+      "content": "已在主线整理登录页结构与设计变量，建议从该消息分叉出改版分支。",
+      "created_at": "2026-12-02T09:18:00+08:00",
+      "branch_id": "mn-main",
+      "seq": 2
+    },
+    {
+      "id": "mn-m-3",
+      "role": "user",
+      "content": "在分叉上先替换按钮组件，再补无障碍标签。",
+      "created_at": "2026-12-02T09:25:00+08:00",
+      "branch_id": "mn-fork",
+      "seq": 1
+    },
+    {
+      "id": "mn-m-4",
+      "role": "assistant",
+      "content": "按钮组件已替换，待执行计划包含样式校验与无障碍扫描两步。",
+      "created_at": "2026-12-02T10:28:00+08:00",
+      "branch_id": "mn-fork",
+      "seq": 2
+    }
+  ],
+  "summaries": [
+    {
+      "id": "sum-manual-1",
+      "text": "主线确定登录页设计变量；改版分支完成按钮替换，剩余样式校验与无障碍扫描。",
+      "created_at": "2026-12-02T10:30:00+08:00",
+      "branch_id": "mn-fork",
+      "upto_message": "mn-m-4"
+    }
+  ],
+  "tool_plans": [
+    {
+      "id": "tp-manual-ui",
+      "title": "登录页改版收尾计划",
+      "created_at": "2026-12-02T10:29:00+08:00",
+      "branch_id": "mn-fork",
+      "state": "pending",
+      "arguments": {
+        "page": "login",
+        "tokens": [
+          "brand-blue",
+          "focus-ring"
+        ],
+        "checks": [
+          "style-lint",
+          "a11y-scan"
+        ]
+      },
+      "steps": [
+        {
+          "id": "mn-step-1",
+          "title": "应用品牌蓝变量",
+          "state": "done"
+        },
+        {
+          "id": "mn-step-2",
+          "title": "运行样式校验",
+          "state": "pending"
+        },
+        {
+          "id": "mn-step-3",
+          "title": "运行无障碍扫描",
+          "state": "pending"
+        }
+      ]
+    }
+  ]
+}

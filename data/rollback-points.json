@@ -1,0 +1,38 @@
+[
+  {
+    "rollback_point_id": "rb-20261203T212213-58571eda",
+    "migration_id": "mig-20261203T212213-e8f9e785",
+    "session_id": "sess-demo-branch",
+    "created_at": "2026-12-04T05:22:13.291614683+08:00",
+    "session_file": "sessions/sess-demo-branch.json",
+    "snapshot_file": "snapshots/sess-demo-branch/mig-20261203T212213-e8f9e785.snapshot.json",
+    "snapshot_sha256": "7d81f1fcd3e828af220f60ed94cff39f2aa3a2a273789fba26eab5f408cb8a0c",
+    "original_schema": "session-state/1.0",
+    "status": "retained",
+    "reason": "migration succeeded; rollback point retained for manual recovery"
+  },
+  {
+    "rollback_point_id": "rb-20261203T212213-3309f985",
+    "migration_id": "mig-20261203T212213-309abb97",
+    "session_id": "sess-demo-manual",
+    "created_at": "2026-12-04T05:22:13.292641774+08:00",
+    "session_file": "sessions/sess-demo-manual.json",
+    "snapshot_file": "snapshots/sess-demo-manual/mig-20261203T212213-309abb97.snapshot.json",
+    "snapshot_sha256": "d79353f04bf1b7117934fc6d994718995847def9e69d2126000119c61132044e",
+    "original_schema": "session-state/1.0",
+    "status": "restored",
+    "reason": "demo: 人工回退演练（与恢复页/API 同一回退路径）"
+  },
+  {
+    "rollback_point_id": "rb-20261203T212213-54946673",
+    "migration_id": "mig-20261203T212213-a4818a43",
+    "session_id": "sess-demo-rollback",
+    "created_at": "2026-12-04T05:22:13.29319935+08:00",
+    "session_file": "sessions/sess-demo-rollback.json",
+    "snapshot_file": "snapshots/sess-demo-rollback/mig-20261203T212213-a4818a43.snapshot.json",
+    "snapshot_sha256": "b4c5f315039f8b3186fa36fd719db3715d64ae5ee77e1b3506a3d48e7d3425d7",
+    "original_schema": "session-state/1.0",
+    "status": "rolled_back",
+    "reason": "migration failure at compatibility: mock compatibility judge blocked messages[2].role (C03): 未知消息角色无法映射到 v1 role 枚举，旧客户端渲染会失败，必须中止迁移并回退。"
+  }
+]

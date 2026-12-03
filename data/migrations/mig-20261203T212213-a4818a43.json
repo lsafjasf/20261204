@@ -1,0 +1,276 @@
+{
+  "migration_id": "mig-20261203T212213-a4818a43",
+  "session_id": "sess-demo-rollback",
+  "trigger": "demo-rollback",
+  "started_at": "2026-12-04T05:22:13.29319935+08:00",
+  "finished_at": "2026-12-04T05:22:13.293365047+08:00",
+  "from_version": "session-state/1.0",
+  "to_version": "session-state/2.0",
+  "status": "rolled_back",
+  "fail_stage": "compatibility",
+  "fail_reason": "mock compatibility judge blocked messages[2].role (C03): 未知消息角色无法映射到 v1 role 枚举，旧客户端渲染会失败，必须中止迁移并回退。",
+  "stages": [
+    {
+      "name": "snapshot",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.293286614+08:00",
+      "detail": "old structure snapshot saved (2714 bytes, sha256 b4c5f315039f)"
+    },
+    {
+      "name": "branches",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.293289026+08:00",
+      "detail": "branches=2 roots=1 parent_edges=1 merge_edges=0 fingerprint=29f88a58f8b8"
+    },
+    {
+      "name": "messages",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.293289421+08:00",
+      "detail": "messages=4 migrated with per-branch position"
+    },
+    {
+      "name": "summaries",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.293289791+08:00",
+      "detail": "summaries=1 re-scoped to branches"
+    },
+    {
+      "name": "tool_plans",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.2932906+08:00",
+      "detail": "tool_plans=1 normalized to resumable v2 plans"
+    },
+    {
+      "name": "compatibility",
+      "status": "error",
+      "at": "2026-12-04T05:22:13.293325695+08:00",
+      "detail": "mock compatibility judge blocked messages[2].role (C03): 未知消息角色无法映射到 v1 role 枚举，旧客户端渲染会失败，必须中止迁移并回退。"
+    }
+  ],
+  "input_findings": [
+    {
+      "source": "input",
+      "path": "legacy_blob",
+      "field": "legacy_blob",
+      "kind": "unknown_field",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    },
+    {
+      "source": "input",
+      "path": "messages[2].role",
+      "field": "role",
+      "kind": "unknown_enum",
+      "actual": "agent",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    }
+  ],
+  "findings": [
+    {
+      "source": "input",
+      "path": "legacy_blob",
+      "field": "legacy_blob",
+      "kind": "unknown_field",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    },
+    {
+      "source": "input",
+      "path": "messages[2].role",
+      "field": "role",
+      "kind": "unknown_enum",
+      "actual": "agent",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    },
+    {
+      "source": "upgrade",
+      "path": "session",
+      "field": "session",
+      "kind": "new_structure"
+    },
+    {
+      "source": "upgrade",
+      "path": "messages[*].position",
+      "field": "position",
+      "kind": "renamed_field"
+    },
+    {
+      "source": "upgrade",
+      "path": "summaries[*].scope",
+      "field": "scope",
+      "kind": "new_structure"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].scope",
+      "field": "scope",
+      "kind": "new_structure"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].status",
+      "field": "status",
+      "kind": "renamed_field"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].input",
+      "field": "input",
+      "kind": "renamed_field"
+    },
+    {
+      "source": "upgrade",
+      "path": "branches[*].parent",
+      "field": "parent",
+      "kind": "new_relation"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].resume",
+      "field": "resume",
+      "kind": "new_structure"
+    }
+  ],
+  "verdicts": [
+    {
+      "finding_path": "legacy_blob",
+      "source": "input",
+      "kind": "unknown_field",
+      "decision": "drop",
+      "legacy_readable": true,
+      "reason": "来源不明的遗留大对象，无法确认语义，按 mock 策略剥离。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "C05"
+    },
+    {
+      "finding_path": "messages[2].role",
+      "source": "input",
+      "kind": "unknown_enum",
+      "actual": "agent",
+      "decision": "block",
+      "legacy_readable": false,
+      "reason": "未知消息角色无法映射到 v1 role 枚举，旧客户端渲染会失败，必须中止迁移并回退。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "C03"
+    },
+    {
+      "finding_path": "session",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "map",
+      "legacy_readable": true,
+      "reason": "v2 session 元数据对象可展开回 v1 顶层 session_id/title/时间字段。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "U01"
+    },
+    {
+      "finding_path": "messages[*].position",
+      "source": "upgrade",
+      "kind": "renamed_field",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "summaries[*].scope",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].scope",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].status",
+      "source": "upgrade",
+      "kind": "renamed_field",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].input",
+      "source": "upgrade",
+      "kind": "renamed_field",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "branches[*].parent",
+      "source": "upgrade",
+      "kind": "new_relation",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].resume",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    }
+  ],
+  "compat": {
+    "total": 10,
+    "by_source": {
+      "input": 2,
+      "upgrade": 8
+    },
+    "by_decision": {
+      "block": 1,
+      "drop": 1,
+      "drop_legacy": 7,
+      "map": 1
+    },
+    "blocked": true,
+    "legacy_compatible": false,
+    "judge": "local-mock-compat-judge"
+  },
+  "graph": null,
+  "counts": {
+    "messages_before": 4,
+    "messages_after": 4,
+    "branches": 2,
+    "summaries": 1,
+    "tool_plans": 1,
+    "unknown_findings": 2,
+    "blocked_verdicts": 1
+  },
+  "snapshot_file": "snapshots/sess-demo-rollback/mig-20261203T212213-a4818a43.snapshot.json",
+  "snapshot_sha256": "b4c5f315039f8b3186fa36fd719db3715d64ae5ee77e1b3506a3d48e7d3425d7",
+  "rollback_point_id": "rb-20261203T212213-54946673",
+  "rollback": {
+    "performed": true,
+    "manual": false,
+    "at": "2026-12-04T05:22:13.29336518+08:00",
+    "reason": "migration failure at compatibility: mock compatibility judge blocked messages[2].role (C03): 未知消息角色无法映射到 v1 role 枚举，旧客户端渲染会失败，必须中止迁移并回退。",
+    "restored_sha256": "b4c5f315039f8b3186fa36fd719db3715d64ae5ee77e1b3506a3d48e7d3425d7",
+    "rollback_point_status": "rolled_back"
+  }
+}

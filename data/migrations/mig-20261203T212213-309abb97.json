@@ -1,0 +1,250 @@
+{
+  "migration_id": "mig-20261203T212213-309abb97",
+  "session_id": "sess-demo-manual",
+  "trigger": "demo-manual",
+  "started_at": "2026-12-04T05:22:13.292641774+08:00",
+  "finished_at": "2026-12-04T05:22:13.29305384+08:00",
+  "from_version": "session-state/1.0",
+  "to_version": "session-state/2.0",
+  "status": "rolled_back",
+  "fail_stage": "manual_rollback",
+  "fail_reason": "demo: 人工回退演练（与恢复页/API 同一回退路径）",
+  "stages": [
+    {
+      "name": "snapshot",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.292724679+08:00",
+      "detail": "old structure snapshot saved (2494 bytes, sha256 d79353f04bf1)"
+    },
+    {
+      "name": "branches",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.292726918+08:00",
+      "detail": "branches=2 roots=1 parent_edges=1 merge_edges=0 fingerprint=df224c640275"
+    },
+    {
+      "name": "messages",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.292728364+08:00",
+      "detail": "messages=4 migrated with per-branch position"
+    },
+    {
+      "name": "summaries",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.29272882+08:00",
+      "detail": "summaries=1 re-scoped to branches"
+    },
+    {
+      "name": "tool_plans",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.292729896+08:00",
+      "detail": "tool_plans=1 normalized to resumable v2 plans"
+    },
+    {
+      "name": "compatibility",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.292765423+08:00",
+      "detail": "findings=8 verdicts=8 decisions=map[drop_legacy:7 map:1] legacy_compatible=true judge=local-mock-compat-judge"
+    },
+    {
+      "name": "persist",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.292864393+08:00",
+      "detail": "v2 session and strict v1 legacy projection written atomically"
+    },
+    {
+      "name": "rollback",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.29305384+08:00",
+      "detail": "demo: 人工回退演练（与恢复页/API 同一回退路径）"
+    }
+  ],
+  "findings": [
+    {
+      "source": "upgrade",
+      "path": "session",
+      "field": "session",
+      "kind": "new_structure"
+    },
+    {
+      "source": "upgrade",
+      "path": "messages[*].position",
+      "field": "position",
+      "kind": "renamed_field"
+    },
+    {
+      "source": "upgrade",
+      "path": "summaries[*].scope",
+      "field": "scope",
+      "kind": "new_structure"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].scope",
+      "field": "scope",
+      "kind": "new_structure"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].status",
+      "field": "status",
+      "kind": "renamed_field"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].input",
+      "field": "input",
+      "kind": "renamed_field"
+    },
+    {
+      "source": "upgrade",
+      "path": "branches[*].parent",
+      "field": "parent",
+      "kind": "new_relation"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].resume",
+      "field": "resume",
+      "kind": "new_structure"
+    }
+  ],
+  "verdicts": [
+    {
+      "finding_path": "session",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "map",
+      "legacy_readable": true,
+      "reason": "v2 session 元数据对象可展开回 v1 顶层 session_id/title/时间字段。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "U01"
+    },
+    {
+      "finding_path": "messages[*].position",
+      "source": "upgrade",
+      "kind": "renamed_field",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "summaries[*].scope",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].scope",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].status",
+      "source": "upgrade",
+      "kind": "renamed_field",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].input",
+      "source": "upgrade",
+      "kind": "renamed_field",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "branches[*].parent",
+      "source": "upgrade",
+      "kind": "new_relation",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].resume",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    }
+  ],
+  "compat": {
+    "total": 8,
+    "by_source": {
+      "upgrade": 8
+    },
+    "by_decision": {
+      "drop_legacy": 7,
+      "map": 1
+    },
+    "blocked": false,
+    "legacy_compatible": true,
+    "judge": "local-mock-compat-judge"
+  },
+  "graph": {
+    "nodes": 2,
+    "parent_edges": 1,
+    "merge_edges": 0,
+    "roots": [
+      "mn-main"
+    ],
+    "edge_lines": [
+      "parent|mn-fork|mn-main|fork@mn-m-2",
+      "parent|mn-main|<root>|fork@-"
+    ],
+    "fingerprint_before": "df224c640275f13ad45e5fb99a7b3075d4dd4fd7d976e358e43b3f5346d15b88",
+    "fingerprint_after": "df224c640275f13ad45e5fb99a7b3075d4dd4fd7d976e358e43b3f5346d15b88",
+    "preserved": true,
+    "tree": "mn-main\n  mn-fork  (fork@mn-m-2)"
+  },
+  "counts": {
+    "messages_before": 4,
+    "messages_after": 4,
+    "branches": 2,
+    "summaries": 1,
+    "tool_plans": 1,
+    "unknown_findings": 0,
+    "blocked_verdicts": 0
+  },
+  "snapshot_file": "snapshots/sess-demo-manual/mig-20261203T212213-309abb97.snapshot.json",
+  "snapshot_sha256": "d79353f04bf1b7117934fc6d994718995847def9e69d2126000119c61132044e",
+  "rollback_point_id": "rb-20261203T212213-3309f985",
+  "rollback": {
+    "performed": true,
+    "manual": true,
+    "at": "2026-12-04T05:22:13.29305384+08:00",
+    "reason": "demo: 人工回退演练（与恢复页/API 同一回退路径）",
+    "restored_sha256": "d79353f04bf1b7117934fc6d994718995847def9e69d2126000119c61132044e",
+    "rollback_point_status": "restored"
+  },
+  "legacy": {
+    "file": "legacy/sess-demo-manual.v1.json",
+    "strict_v1_decode_ok": true,
+    "bytes": 2668,
+    "dropped_for_legacy": 7
+  },
+  "current_schema_after": "session-state/2.0"
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "session-state/1.0",
+  "session_id": "sess-demo-branch",
+  "title": "分支图保留验证会话",
+  "created_at": "2026-12-01T08:00:00+08:00",
+  "updated_at": "2026-12-03T18:00:00+08:00",
+  "client_experiments": {
+    "new_branch_tree": true,
+    "recovery_console": true,
+    "rollback_ui": "v2"
+  },
+  "branches": [
+    {
+      "id": "br-main",
+      "title": "主干",
+      "created_at": "2026-12-01T08:00:00+08:00"
+    },
+    {
+      "id": "br-auth",
+      "title": "登录鉴权分支",
+      "parent_id": "br-main",
+      "fork_message_id": "main-4",
+      "created_at": "2026-12-01T10:00:00+08:00",
+      "graph_hint": { "layout": "tree", "collapsed": ["br-auth-oauth"], "label": "鉴权主线" }
+    },
+    {
+      "id": "br-auth-oauth",
+      "title": "OAuth 子分支",
+      "parent_id": "br-auth",
+      "fork_message_id": "auth-2",
+      "created_at": "2026-12-01T14:00:00+08:00"
+    },
+    {
+      "id": "br-fix-login",
+      "title": "登录修复分支",
+      "parent_id": "br-main",
+      "fork_message_id": "main-6",
+      "created_at": "2026-12-02T09:00:00+08:00"
+    },
+    {
+      "id": "br-release",
+      "title": "发布分支",
+      "parent_id": "br-main",
+      "fork_message_id": "main-5",
+      "merged_into": "br-main",
+      "merge_message_id": "rel-2",
+      "created_at": "2026-12-02T16:00:00+08:00"
+    }
+  ],
+  "messages": [
+    { "id": "main-1", "role": "user", "content": "梳理登录、鉴权与发布三条工作线，所有分支都要在升级后保留拓扑。", "created_at": "2026-12-01T08:05:00+08:00", "branch_id": "br-main", "seq": 1 },
+    { "id": "main-2", "role": "assistant", "content": "已建立主干时间线，并记录链路追踪标识用于排障。", "created_at": "2026-12-01T08:20:00+08:00", "branch_id": "br-main", "seq": 2, "x_trace_id": "trace-branch-7f3a9c21" },
+    { "id": "main-3", "role": "user", "content": "先做登录鉴权改造，需要独立分支和后续 OAuth 子分支。", "created_at": "2026-12-01T09:40:00+08:00", "branch_id": "br-main", "seq": 3 },
+    { "id": "main-4", "role": "assistant", "content": "鉴权分支 br-auth 已从本条消息分叉，包含会话与令牌刷新改造。", "created_at": "2026-12-01T09:58:00+08:00", "branch_id": "br-main", "seq": 4 },
+    { "id": "main-5", "role": "assistant", "content": "发布分支 br-release 从这里切出，准备冻结功能并合回主干。", "created_at": "2026-12-02T15:50:00+08:00", "branch_id": "br-main", "seq": 5 },
+    { "id": "main-6", "role": "assistant", "content": "登录页缺陷修复分支 br-fix-login 从这里切出，只修阻断问题。", "created_at": "2026-12-02T08:55:00+08:00", "branch_id": "br-main", "seq": 6 },
+    { "id": "main-7", "role": "user", "content": "发布分支已合并，确认主干包含鉴权与修复的全部节点。", "created_at": "2026-12-03T17:30:00+08:00", "branch_id": "br-main", "seq": 7 },
+    { "id": "main-8", "role": "assistant", "content": "主干图校验通过：父边四条、合并边一条，指纹迁移前后一致。", "created_at": "2026-12-03T17:55:00+08:00", "branch_id": "br-main", "seq": 8 },
+    { "id": "auth-1", "role": "user", "content": "鉴权分支先重构会话存储，再接入刷新令牌。", "created_at": "2026-12-01T10:10:00+08:00", "branch_id": "br-auth", "seq": 1 },
+    { "id": "auth-2", "role": "assistant", "content": "会话存储改造完成；OAuth 子分支从本条消息分叉，接入第三方登录。", "created_at": "2026-12-01T13:50:00+08:00", "branch_id": "br-auth", "seq": 2 },
+    { "id": "auth-3", "role": "user", "content": "给令牌刷新加并发去重，避免多个请求同时刷新。", "created_at": "2026-12-01T16:20:00+08:00", "branch_id": "br-auth", "seq": 3 },
+    { "id": "auth-4", "role": "assistant", "content": "刷新去重与过期重试已完成，等待与 OAuth 子分支一起回归。", "created_at": "2026-12-01T18:00:00+08:00", "branch_id": "br-auth", "seq": 4 },
+    { "id": "oauth-1", "role": "user", "content": "接入 OAuth 授权码流程，需要处理 state 校验。", "created_at": "2026-12-01T14:10:00+08:00", "branch_id": "br-auth-oauth", "seq": 1 },
+    { "id": "oauth-2", "role": "assistant", "content": "授权码交换与 state 校验完成，回调地址已加入配置。", "created_at": "2026-12-01T17:30:00+08:00", "branch_id": "br-auth-oauth", "seq": 2 },
+    { "id": "fix-1", "role": "user", "content": "修复登录按钮在弱网下重复提交的问题。", "created_at": "2026-12-02T09:10:00+08:00", "branch_id": "br-fix-login", "seq": 1 },
+    { "id": "fix-2", "role": "assistant", "content": "已加提交中禁用与请求幂等键，补充了弱网回归用例。", "created_at": "2026-12-02T11:00:00+08:00", "branch_id": "br-fix-login", "seq": 2 },
+    { "id": "rel-1", "role": "user", "content": "发布分支冻结功能，执行版本号与变更日志更新。", "created_at": "2026-12-02T16:20:00+08:00", "branch_id": "br-release", "seq": 1 },
+    { "id": "rel-2", "role": "assistant", "content": "发布候选已验证并合并回 br-main，合并点记录在案。", "created_at": "2026-12-03T17:00:00+08:00", "branch_id": "br-release", "seq": 2 }
+  ],
+  "summaries": [
+    { "id": "sum-branch-main", "text": "主干串联登录梳理、鉴权分叉、修复分叉与发布合并；图拓扑为一条根加四条父边和一条合并边。", "created_at": "2026-12-03T17:56:00+08:00", "branch_id": "br-main", "upto_message": "main-8" },
+    { "id": "sum-branch-auth", "text": "鉴权分支完成会话存储与令牌刷新去重，并分叉出 OAuth 子分支完成授权码流程。", "created_at": "2026-12-01T18:05:00+08:00", "branch_id": "br-auth", "upto_message": "auth-4" },
+    { "id": "sum-branch-release", "text": "发布分支完成冻结与回归，已通过合并边合回主干。", "created_at": "2026-12-03T17:05:00+08:00", "branch_id": "br-release", "upto_message": "rel-2" }
+  ],
+  "tool_plans": [
+    {
+      "id": "tp-main-release",
+      "title": "主干发布校验计划",
+      "created_at": "2026-12-03T17:05:00+08:00",
+      "branch_id": "br-main",
+      "state": "pending",
+      "arguments": { "version": "2.4.0", "target": "production", "gates": ["build", "test", "graph-check"] },
+      "steps": [
+        { "id": "main-step-1", "title": "构建发布产物", "state": "done" },
+        { "id": "main-step-2", "title": "运行全量测试", "state": "pending" },
+        { "id": "main-step-3", "title": "校验分支图指纹", "state": "pending" }
+      ]
+    },
+    {
+      "id": "tp-auth-oauth",
+      "title": "OAuth 联调计划",
+      "created_at": "2026-12-01T17:35:00+08:00",
+      "branch_id": "br-auth-oauth",
+      "state": "active",
+      "arguments": { "provider": "example-idp", "flows": ["authorization-code"], "redirect": "/auth/callback" },
+      "steps": [
+        { "id": "oauth-step-1", "title": "配置客户端凭据", "state": "done" },
+        { "id": "oauth-step-2", "title": "验证 state 校验", "state": "done" },
+        { "id": "oauth-step-3", "title": "端到端回调联调", "state": "running" }
+      ]
+    },
+    {
+      "id": "tp-fix-login",
+      "title": "登录弱网修复验证",
+      "created_at": "2026-12-02T11:05:00+08:00",
+      "branch_id": "br-fix-login",
+      "state": "waiting",
+      "arguments": { "scenario": "weak-network", "retries": 3, "idempotency-key": true },
+      "steps": [
+        { "id": "fix-step-1", "title": "复现重复提交", "state": "done" },
+        { "id": "fix-step-2", "title": "验证禁用与幂等键", "state": "done" },
+        { "id": "fix-step-3", "title": "等待 QA 弱网回归", "state": "pending" }
+      ]
+    }
+  ]
+}

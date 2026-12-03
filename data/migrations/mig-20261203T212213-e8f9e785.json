@@ -1,0 +1,337 @@
+{
+  "migration_id": "mig-20261203T212213-e8f9e785",
+  "session_id": "sess-demo-branch",
+  "trigger": "demo-branch",
+  "started_at": "2026-12-04T05:22:13.291614683+08:00",
+  "finished_at": "2026-12-04T05:22:13.292396567+08:00",
+  "from_version": "session-state/1.0",
+  "to_version": "session-state/2.0",
+  "status": "succeeded",
+  "stages": [
+    {
+      "name": "snapshot",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.291781974+08:00",
+      "detail": "old structure snapshot saved (7688 bytes, sha256 7d81f1fcd3e8)"
+    },
+    {
+      "name": "branches",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.291801296+08:00",
+      "detail": "branches=5 roots=1 parent_edges=4 merge_edges=1 fingerprint=6dacb215c7e2"
+    },
+    {
+      "name": "messages",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.291802401+08:00",
+      "detail": "messages=18 migrated with per-branch position"
+    },
+    {
+      "name": "summaries",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.291803239+08:00",
+      "detail": "summaries=3 re-scoped to branches"
+    },
+    {
+      "name": "tool_plans",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.29180832+08:00",
+      "detail": "tool_plans=3 normalized to resumable v2 plans"
+    },
+    {
+      "name": "compatibility",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.291905099+08:00",
+      "detail": "findings=12 verdicts=12 decisions=map[drop:2 drop_legacy:8 map:1 preserve:1] legacy_compatible=true judge=local-mock-compat-judge"
+    },
+    {
+      "name": "persist",
+      "status": "ok",
+      "at": "2026-12-04T05:22:13.292391946+08:00",
+      "detail": "v2 session and strict v1 legacy projection written atomically"
+    }
+  ],
+  "input_findings": [
+    {
+      "source": "input",
+      "path": "branches[1].graph_hint",
+      "field": "graph_hint",
+      "kind": "unknown_field",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    },
+    {
+      "source": "input",
+      "path": "client_experiments",
+      "field": "client_experiments",
+      "kind": "unknown_field",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    },
+    {
+      "source": "input",
+      "path": "messages[1].x_trace_id",
+      "field": "x_trace_id",
+      "kind": "unknown_field",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    }
+  ],
+  "findings": [
+    {
+      "source": "input",
+      "path": "branches[1].graph_hint",
+      "field": "graph_hint",
+      "kind": "unknown_field",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    },
+    {
+      "source": "input",
+      "path": "client_experiments",
+      "field": "client_experiments",
+      "kind": "unknown_field",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    },
+    {
+      "source": "input",
+      "path": "messages[1].x_trace_id",
+      "field": "x_trace_id",
+      "kind": "unknown_field",
+      "client": "legacy-client",
+      "client_version": "session-state/1.0"
+    },
+    {
+      "source": "upgrade",
+      "path": "session",
+      "field": "session",
+      "kind": "new_structure"
+    },
+    {
+      "source": "upgrade",
+      "path": "messages[*].position",
+      "field": "position",
+      "kind": "renamed_field"
+    },
+    {
+      "source": "upgrade",
+      "path": "summaries[*].scope",
+      "field": "scope",
+      "kind": "new_structure"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].scope",
+      "field": "scope",
+      "kind": "new_structure"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].status",
+      "field": "status",
+      "kind": "renamed_field"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].input",
+      "field": "input",
+      "kind": "renamed_field"
+    },
+    {
+      "source": "upgrade",
+      "path": "branches[*].parent",
+      "field": "parent",
+      "kind": "new_relation"
+    },
+    {
+      "source": "upgrade",
+      "path": "branches[*].merge",
+      "field": "merge",
+      "kind": "new_relation"
+    },
+    {
+      "source": "upgrade",
+      "path": "tool_plans[*].resume",
+      "field": "resume",
+      "kind": "new_structure"
+    }
+  ],
+  "verdicts": [
+    {
+      "finding_path": "branches[1].graph_hint",
+      "source": "input",
+      "kind": "unknown_field",
+      "decision": "preserve",
+      "legacy_readable": true,
+      "reason": "分支图提示为附加元数据，保留到 v2 legacy_extensions，图拓扑本身不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "C04"
+    },
+    {
+      "finding_path": "client_experiments",
+      "source": "input",
+      "kind": "unknown_field",
+      "decision": "drop",
+      "legacy_readable": true,
+      "reason": "顶层实验开关字段不属于会话状态，迁移时丢弃并留痕。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "C01"
+    },
+    {
+      "finding_path": "messages[1].x_trace_id",
+      "source": "input",
+      "kind": "unknown_field",
+      "decision": "drop",
+      "legacy_readable": true,
+      "reason": "消息上的链路追踪扩展键，旧客户端不消费，丢弃不影响消息内容与分支归属。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "C02"
+    },
+    {
+      "finding_path": "session",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "map",
+      "legacy_readable": true,
+      "reason": "v2 session 元数据对象可展开回 v1 顶层 session_id/title/时间字段。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "U01"
+    },
+    {
+      "finding_path": "messages[*].position",
+      "source": "upgrade",
+      "kind": "renamed_field",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "summaries[*].scope",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].scope",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].status",
+      "source": "upgrade",
+      "kind": "renamed_field",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].input",
+      "source": "upgrade",
+      "kind": "renamed_field",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "branches[*].parent",
+      "source": "upgrade",
+      "kind": "new_relation",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "branches[*].merge",
+      "source": "upgrade",
+      "kind": "new_relation",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    },
+    {
+      "finding_path": "tool_plans[*].resume",
+      "source": "upgrade",
+      "kind": "new_structure",
+      "decision": "drop_legacy",
+      "legacy_readable": true,
+      "reason": "mock 默认策略：未登记的附加结构不投影到旧客户端视图，会话核心四要素不受影响。",
+      "judge": "local-mock-compat-judge",
+      "case_id": "DEFAULT"
+    }
+  ],
+  "compat": {
+    "total": 12,
+    "by_source": {
+      "input": 3,
+      "upgrade": 9
+    },
+    "by_decision": {
+      "drop": 2,
+      "drop_legacy": 8,
+      "map": 1,
+      "preserve": 1
+    },
+    "blocked": false,
+    "legacy_compatible": true,
+    "judge": "local-mock-compat-judge"
+  },
+  "graph": {
+    "nodes": 5,
+    "parent_edges": 4,
+    "merge_edges": 1,
+    "roots": [
+      "br-main"
+    ],
+    "edge_lines": [
+      "merge|br-release|into|br-main",
+      "parent|br-auth-oauth|br-auth|fork@auth-2",
+      "parent|br-auth|br-main|fork@main-4",
+      "parent|br-fix-login|br-main|fork@main-6",
+      "parent|br-main|<root>|fork@-",
+      "parent|br-release|br-main|fork@main-5"
+    ],
+    "fingerprint_before": "6dacb215c7e23b15bf027aa4174128cd2d2b335274bb53e9a481840c3434219d",
+    "fingerprint_after": "6dacb215c7e23b15bf027aa4174128cd2d2b335274bb53e9a481840c3434219d",
+    "preserved": true,
+    "tree": "br-main\n  br-auth  (fork@main-4)\n    br-auth-oauth  (fork@auth-2)\n  br-fix-login  (fork@main-6)\n  br-release  (fork@main-5)  --merge--> br-main"
+  },
+  "counts": {
+    "messages_before": 18,
+    "messages_after": 18,
+    "branches": 5,
+    "summaries": 3,
+    "tool_plans": 3,
+    "unknown_findings": 3,
+    "blocked_verdicts": 0
+  },
+  "snapshot_file": "snapshots/sess-demo-branch/mig-20261203T212213-e8f9e785.snapshot.json",
+  "snapshot_sha256": "7d81f1fcd3e828af220f60ed94cff39f2aa3a2a273789fba26eab5f408cb8a0c",
+  "rollback_point_id": "rb-20261203T212213-58571eda",
+  "legacy": {
+    "file": "legacy/sess-demo-branch.v1.json",
+    "strict_v1_decode_ok": true,
+    "bytes": 8749,
+    "dropped_for_legacy": 8
+  },
+  "current_schema_after": "session-state/2.0"
+}

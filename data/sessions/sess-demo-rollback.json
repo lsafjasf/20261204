@@ -1,0 +1,88 @@
+{
+  "schema_version": "session-state/1.0",
+  "session_id": "sess-demo-rollback",
+  "title": "兼容性阻断回退演练会话",
+  "created_at": "2026-12-03T08:00:00+08:00",
+  "updated_at": "2026-12-03T09:10:00+08:00",
+  "legacy_blob": {
+    "kind": "unknown-legacy-export",
+    "source": "external-archive",
+    "payload": "eyJub3RlIjoibGVnYWN5IGJsicG9rIGRhdGEifQ==",
+    "captured_at": "2026-11-30T12:00:00Z"
+  },
+  "branches": [
+    {
+      "id": "rb-main",
+      "title": "主线",
+      "created_at": "2026-12-03T08:00:00+08:00"
+    },
+    {
+      "id": "rb-fork",
+      "title": "未知角色实验分支",
+      "parent_id": "rb-main",
+      "fork_message_id": "rb-m-2",
+      "created_at": "2026-12-03T08:40:00+08:00"
+    }
+  ],
+  "messages": [
+    {
+      "id": "rb-m-1",
+      "role": "user",
+      "content": "导入外部归档里的会话记录，并升级到新的会话状态格式。",
+      "created_at": "2026-12-03T08:05:00+08:00",
+      "branch_id": "rb-main",
+      "seq": 1
+    },
+    {
+      "id": "rb-m-2",
+      "role": "assistant",
+      "content": "归档已解包，其中包含一个实验性的智能体消息角色，建议在分叉上核对。",
+      "created_at": "2026-12-03T08:38:00+08:00",
+      "branch_id": "rb-main",
+      "seq": 2
+    },
+    {
+      "id": "rb-m-3",
+      "role": "agent",
+      "content": "我是归档中的自治代理记录，使用旧客户端不认识的 agent 角色。",
+      "created_at": "2026-12-03T08:50:00+08:00",
+      "branch_id": "rb-fork",
+      "seq": 1
+    },
+    {
+      "id": "rb-m-4",
+      "role": "user",
+      "content": "如果旧客户端无法渲染这个角色，就中止升级并回退到快照。",
+      "created_at": "2026-12-03T09:05:00+08:00",
+      "branch_id": "rb-fork",
+      "seq": 2
+    }
+  ],
+  "summaries": [
+    {
+      "id": "sum-rollback-1",
+      "text": "外部归档含未知 agent 角色与来源不明的 legacy_blob；兼容性判定应阻断迁移。",
+      "created_at": "2026-12-03T09:10:00+08:00",
+      "branch_id": "rb-fork",
+      "upto_message": "rb-m-4"
+    }
+  ],
+  "tool_plans": [
+    {
+      "id": "tp-rollback-import",
+      "title": "归档导入与校验计划",
+      "created_at": "2026-12-03T09:06:00+08:00",
+      "branch_id": "rb-fork",
+      "state": "pending",
+      "arguments": {
+        "archive": "legacy-export-2026-11",
+        "checks": ["role-enum", "schema-strict", "snapshot-restore"]
+      },
+      "steps": [
+        { "id": "rb-step-1", "title": "解包归档", "state": "done" },
+        { "id": "rb-step-2", "title": "校验角色枚举", "state": "pending" },
+        { "id": "rb-step-3", "title": "执行升级或回退", "state": "pending" }
+      ]
+    }
+  ]
+}
