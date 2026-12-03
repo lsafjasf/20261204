@@ -1,0 +1,22 @@
+[
+  {
+    "id": "plan-001",
+    "tool": "calendar.create",
+    "toolVersion": "2.4.0",
+    "params": {
+      "at": "2026-12-05T10:00:00+08:00",
+      "title": "例会"
+    },
+    "createdAt": "2026-12-04T03:53:59.170608132+08:00"
+  },
+  {
+    "id": "plan-001",
+    "tool": "calendar.create",
+    "toolVersion": "2.4.0",
+    "params": {
+      "at": "2026-12-05T10:00:00+08:00",
+      "title": "例会"
+    },
+    "createdAt": "2026-12-04T03:54:09.141693189+08:00"
+  }
+]

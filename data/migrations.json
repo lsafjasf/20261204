@@ -1,0 +1,10 @@
+[
+  {
+    "planId": "plan-001",
+    "tool": "calendar.create",
+    "fromVersion": "2.4.0",
+    "toVersion": "3.0.0",
+    "note": "计划使用的 calendar.create 2.4.0 已不兼容，建议迁移到 3.0.0（兼容版本: [3.0]）",
+    "createdAt": "2026-12-04T03:53:59.170783706+08:00"
+  }
+]
