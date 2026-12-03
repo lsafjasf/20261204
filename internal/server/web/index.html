@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Capability Router · 能力路由台</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <header class="topbar shell">
+    <a class="brand" href="/" aria-label="Capability Router home">
+      <span class="brand-mark" aria-hidden="true">CR</span>
+      <span>
+        <strong>Capability Router</strong>
+        <small>模型能力路由台</small>
+      </span>
+    </a>
+    <div class="live-strip">
+      <span class="live-dot"></span>
+      <span>LOCAL MOCK</span>
+      <span class="live-divider">/</span>
+      <span id="vendor-value">local-mock</span>
+      <span class="live-divider">/</span>
+      <span>rev <b id="revision-value">—</b></span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">CAPABILITY-AWARE ROUTING</p>
+        <h1>先协商能力，<br><em>再发送请求。</em></h1>
+        <p class="hero-lede">
+          注册表记录工具调用、流式输出、结构化 JSON、多模态与上下文窗口。
+          路由前求公共能力；能力缺失时沿降级链移除不兼容参数，并把决策写入 JSON。
+        </p>
+      </div>
+      <div class="hero-stats">
+        <article>
+          <span class="stat-label">MODELS</span>
+          <strong id="model-count">—</strong>
+          <small>本地 mock 模型</small>
+        </article>
+        <article>
+          <span class="stat-label">LAST PROBE</span>
+          <strong id="probe-time" class="stat-time">—</strong>
+          <small>供应商能力探测</small>
+        </article>
+        <article>
+          <span class="stat-label">DRIFT</span>
+          <strong id="drift-state">stable</strong>
+          <small>能力漂移状态</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="card panel-card">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">01 / REGISTRY</p>
+          <h2>模型能力面板</h2>
+          <p class="section-note">能力由 <span class="mark supported">✓</span> 与 <span class="mark missing">✗</span> 直接标出。</p>
+        </div>
+        <div class="section-actions">
+          <button class="button ghost" id="drift-btn" type="button">模拟能力漂移</button>
+          <button class="button solid" id="probe-btn" type="button">重新探测</button>
+        </div>
+      </div>
+      <div class="matrix-wrap">
+        <div id="cap-matrix" class="cap-matrix" aria-live="polite">
+          <div class="matrix-loading">正在读取本地 mock 能力…</div>
+        </div>
+      </div>
+      <div id="legend" class="legend"></div>
+    </section>
+
+    <section class="workspace">
+      <article class="card composer-card">
+        <div class="section-head compact">
+          <div>
+            <p class="section-kicker">02 / REQUEST</p>
+            <h2>构造请求</h2>
+          </div>
+          <button class="text-button" id="demo-btn" type="button">填入降级演示 →</button>
+        </div>
+
+        <form id="request-form">
+          <label class="field">
+            <span class="field-label">提示词</span>
+            <textarea id="prompt" rows="5" spellcheck="false">计算 18 * (7 + 3)，并说明本次请求经过哪些能力协商。</textarea>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">路由模型</span>
+              <select id="model-select">
+                <option value="">自动选择公共能力最优模型</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">请求上下文长度</span>
+              <input id="context-length" type="number" min="0" step="1024" value="16384" inputmode="numeric">
+            </label>
+          </div>
+
+          <fieldset class="cap-toggles">
+            <legend class="field-label">请求能力</legend>
+            <label class="toggle">
+              <input id="tool-toggle" type="checkbox" checked>
+              <span class="toggle-track"></span>
+              <span><b>工具调用</b><small>calculator / word_count / echo</small></span>
+            </label>
+            <label class="toggle">
+              <input id="stream-toggle" type="checkbox" checked>
+              <span class="toggle-track"></span>
+              <span><b>流式输出</b><small>SSE + http.Flusher</small></span>
+            </label>
+            <label class="toggle">
+              <input id="json-toggle" type="checkbox" checked>
+              <span class="toggle-track"></span>
+              <span><b>结构化 JSON</b><small>encoding/json 校验</small></span>
+            </label>
+            <label class="toggle">
+              <input id="vision-toggle" type="checkbox">
+              <span class="toggle-track"></span>
+              <span><b>多模态</b><small>标准库解码图片配置</small></span>
+            </label>
+          </fieldset>
+
+          <div class="image-drop" id="image-drop">
+            <input id="image-input" type="file" accept="image/png,image/jpeg,image/gif" multiple>
+            <span class="image-icon" aria-hidden="true">＋</span>
+            <span><b>附加图片</b><small>PNG / JPEG / GIF，单张最多 8 MiB</small></span>
+            <div id="image-list" class="image-list"></div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button solid wide" id="run-btn" type="submit">协商并执行</button>
+            <button class="button ghost" id="negotiate-btn" type="button">仅协商</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="card result-card">
+        <div class="section-head compact">
+          <div>
+            <p class="section-kicker">03 / NEGOTIATION</p>
+            <h2>公共能力与降级决策</h2>
+          </div>
+          <span class="status-pill" id="plan-status">WAITING</span>
+        </div>
+
+        <div id="plan-empty" class="empty-state">
+          <span class="empty-glyph">◇</span>
+          <p>尚未协商。点击「仅协商」查看公共能力与降级链，或直接执行。</p>
+        </div>
+        <div id="plan-content" class="plan-content hidden">
+          <div class="plan-model-row">
+            <div>
+              <span class="field-label">SELECTED MODEL</span>
+              <strong id="plan-model">—</strong>
+            </div>
+            <div class="plan-revision">
+              <span class="field-label">REGISTRY</span>
+              <b id="plan-revision">—</b>
+            </div>
+          </div>
+          <p id="plan-selection" class="selection-note"></p>
+          <div id="plan-caps" class="cap-chips"></div>
+
+          <div class="chain-block">
+            <div class="chain-head">
+              <span class="field-label">DEGRADATION CHAIN</span>
+              <span id="missing-count" class="tiny-badge"></span>
+            </div>
+            <div id="plan-chain" class="chain-list"></div>
+          </div>
+          <div id="plan-alts" class="alternatives"></div>
+          <p id="plan-warnings" class="warning-note hidden"></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="card response-card">
+      <div class="section-head compact">
+        <div>
+          <p class="section-kicker">04 / EXECUTION</p>
+          <h2>标准库执行输出</h2>
+        </div>
+        <div class="response-meta" id="response-meta">mock · idle</div>
+      </div>
+      <div id="response-empty" class="empty-state inline">
+        <span class="empty-glyph">↳</span>
+        <p>执行后，这里显示 mock 文本、结构化 JSON、工具调用轨迹与流式传输状态。</p>
+      </div>
+      <div id="response-content" class="hidden">
+        <pre id="response-text" class="response-text"></pre>
+        <div id="response-tools" class="tool-traces"></div>
+      </div>
+    </section>
+
+    <section class="card records-card">
+      <div class="section-head compact">
+        <div>
+          <p class="section-kicker">05 / AUDIT</p>
+          <h2>已保存的能力缺失与降级链</h2>
+          <p class="section-note mono" id="records-path">data/capability-degradations.json</p>
+        </div>
+        <button class="button ghost" id="refresh-records" type="button">刷新 JSON</button>
+      </div>
+      <div id="records-list" class="records-list">
+        <div class="empty-state inline"><p>尚无降级记录。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>Go 1.24 stdlib · no external dependencies</span>
+    <span id="degradation-file">JSON persistence ready</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
