@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>排序页 · 历史排名</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  label { display: inline-block; margin: .3rem .8rem .3rem 0; }
+  input { padding: .3rem .5rem; width: 10rem; }
+  button { padding: .45rem 1.2rem; cursor: pointer; }
+  .entry { border: 1px solid #ddd; border-radius: 8px; padding: .8rem 1rem; margin: .6rem 0; }
+  .entry.superseded { opacity: .65; border-style: dashed; }
+  .meta { color: #666; font-size: .85rem; }
+  table { border-collapse: collapse; margin-top: .5rem; width: 100%; }
+  td, th { border: 1px solid #eee; padding: .25rem .6rem; font-size: .85rem; text-align: left; }
+  .tag { font-size: .75rem; border-radius: 4px; padding: .1rem .4rem; margin-left: .5rem; }
+  .tag.old { background: #fde2e2; color: #a33; }
+  .tag.cur { background: #dff3e6; color: #175; }
+  nav { margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="/">→ 返回混合检索页</a></nav>
+<h1>排序页 · 历史排名回读</h1>
+<p class="meta">融合参数改变后旧排名保留（虚线框），可与当前排名比较。</p>
+
+<div>
+  <label>租户 <input id="tenant" value="tenant-a"></label>
+  <label>索引版本 <input id="indexVersion" value="v1"></label>
+  <button id="loadBtn">回读排名</button>
+</div>
+
+<div id="list"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function load() {
+  const params = new URLSearchParams({
+    tenant: $("tenant").value.trim(),
+    indexVersion: $("indexVersion").value.trim(),
+  });
+  const resp = await fetch("/api/rankings?" + params);
+  const data = await resp.json();
+  render(data.rankings || []);
+}
+
+function render(rankings) {
+  if (!rankings.length) {
+    $("list").innerHTML = "<p class='meta'>暂无排名记录。</p>";
+    return;
+  }
+  $("list").innerHTML = rankings.map(rk => {
+    const rows = rk.results.slice(0, 10).map((r, i) =>
+      `<tr><td>${i + 1}</td><td>${esc(r.snippet.title)}</td><td>${r.fusedScore.toFixed(4)}</td></tr>`
+    ).join("");
+    const badge = rk.superseded
+      ? '<span class="tag old">旧排名（已取代）</span>'
+      : '<span class="tag cur">当前排名</span>';
+    return `<div class="entry ${rk.superseded ? "superseded" : ""}">
+      <div><b>${esc(rk.id)}</b> ${badge}</div>
+      <div class="meta">
+        租户 ${esc(rk.tenant)} ｜ 索引版本 ${esc(rk.indexVersion)} ｜ 查询「${esc(rk.query)}」<br>
+        权重 k=${rk.weights.keyword} v=${rk.weights.vector} m=${rk.weights.metadata}
+        （来源：${esc(rk.weightSource)}）｜ ${esc(rk.createdAt)}
+      </div>
+      <table><tr><th>#</th><th>片段</th><th>融合得分</th></tr>${rows}</table>
+    </div>`;
+  }).join("");
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+$("loadBtn").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>

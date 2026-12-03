@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>混合检索</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  fieldset { border: 1px solid #ccc; border-radius: 8px; margin-bottom: 1rem; }
+  label { display: inline-block; margin: .3rem .8rem .3rem 0; }
+  input, select { padding: .3rem .5rem; }
+  input[type=text] { width: 14rem; }
+  input[type=number] { width: 5rem; }
+  button { padding: .45rem 1.2rem; cursor: pointer; }
+  .result { border: 1px solid #ddd; border-radius: 8px; padding: .8rem 1rem; margin: .6rem 0; }
+  .result h3 { margin: 0 0 .3rem; font-size: 1rem; }
+  .meta { color: #666; font-size: .85rem; }
+  .explain { background: #f6f8fa; border-radius: 6px; padding: .5rem .7rem; font-size: .85rem; margin-top: .4rem; white-space: pre-wrap; }
+  .score { font-weight: 600; color: #0a6; }
+  nav { margin-bottom: 1rem; }
+  #error { color: #c00; }
+</style>
+</head>
+<body>
+<nav><a href="/rankings.html">→ 排序页（历史排名回读与比较）</a></nav>
+<h1>混合检索</h1>
+<p class="meta">同时执行关键词、向量、元数据三路召回，按可配置权重融合排序；重复片段先合并。</p>
+
+<fieldset>
+  <legend>检索条件</legend>
+  <label>租户 <input type="text" id="tenant" value="tenant-a"></label>
+  <label>索引版本 <input type="text" id="indexVersion" value="v1"></label>
+  <label>查询 <input type="text" id="query" value="混合检索 融合 排序"></label>
+</fieldset>
+
+<fieldset>
+  <legend>融合权重（可配置）</legend>
+  <label>关键词 <input type="number" id="wKeyword" step="0.1" min="0" value="0.4"></label>
+  <label>向量 <input type="number" id="wVector" step="0.1" min="0" value="0.4"></label>
+  <label>元数据 <input type="number" id="wMetadata" step="0.1" min="0" value="0.2"></label>
+  <label>权重来源
+    <select id="weightSource">
+      <option value="manual">manual（手动输入）</option>
+      <option value="preset">preset（预设方案）</option>
+      <option value="query-param">query-param（参数覆盖）</option>
+    </select>
+  </label>
+  <button id="searchBtn">检索</button>
+  <span id="error"></span>
+</fieldset>
+
+<div id="summary" class="meta"></div>
+<div id="results"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function search() {
+  $("error").textContent = "";
+  const body = {
+    tenant: $("tenant").value.trim(),
+    indexVersion: $("indexVersion").value.trim(),
+    query: $("query").value.trim(),
+    weights: {
+      keyword: parseFloat($("wKeyword").value),
+      vector: parseFloat($("wVector").value),
+      metadata: parseFloat($("wMetadata").value),
+    },
+    weightSource: $("weightSource").value,
+  };
+  const resp = await fetch("/api/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await resp.json();
+  if (!resp.ok) { $("error").textContent = data.error || "请求失败"; return; }
+  render(data);
+}
+
+function render(data) {
+  $("summary").textContent =
+    `排名已保存（${data.rankingId}），权重来源：${data.weightSource}，` +
+    `权重 k=${data.weights.keyword} v=${data.weights.vector} m=${data.weights.metadata}，` +
+    `共 ${data.results.length} 条结果`;
+  $("results").innerHTML = data.results.map((r, i) => {
+    const ch = [];
+    if (r.keyword) ch.push(`关键词 ${r.keyword.score.toFixed(4)}（${r.keyword.explanation}）`);
+    if (r.vector) ch.push(`向量 ${r.vector.score.toFixed(4)}（${r.vector.explanation}）`);
+    if (r.metadata) ch.push(`元数据 ${r.metadata.score.toFixed(4)}（${r.metadata.explanation}）`);
+    return `<div class="result">
+      <h3>#${i + 1} ${esc(r.snippet.title)} <span class="score">${r.fusedScore.toFixed(4)}</span></h3>
+      <div class="meta">${esc(r.snippet.id)} ｜ 分类 ${esc(r.snippet.category)} ｜ 标签 ${r.snippet.tags.map(esc).join("、")}</div>
+      <div>${esc(r.snippet.content)}</div>
+      <div class="explain">${esc(r.explanation)}\n${ch.map(esc).join("\n")}</div>
+    </div>`;
+  }).join("");
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+$("searchBtn").addEventListener("click", search);
+</script>
+</body>
+</html>
