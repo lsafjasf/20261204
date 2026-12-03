@@ -1,0 +1,102 @@
+{{define "discover.html"}}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>工具发现页</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2933; background: #f7f8fa; }
+    h1 { font-size: 1.4rem; }
+    form { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    input, button { padding: .5rem .7rem; border: 1px solid #cbd2d9; border-radius: .4rem; }
+    button { cursor: pointer; background: #2563eb; color: #fff; border-color: #2563eb; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+    .card { background: #fff; border: 1px solid #e4e7eb; border-radius: .6rem; padding: 1rem; }
+    .card.conflict { border-color: #d97706; }
+    .blocked { border-color: #b91c1c; }
+    .badge { display: inline-block; font-size: .72rem; padding: .1rem .45rem; border-radius: 999px; background: #e0e7ff; margin-right: .3rem; }
+    .scope { background: #fef3c7; }
+    dl { display: grid; grid-template-columns: 6rem 1fr; gap: .2rem .5rem; font-size: .85rem; }
+    dt { color: #616e7c; }
+    .muted { color: #7b8794; font-size: .82rem; }
+    pre { background: #0f172a; color: #e2e8f0; padding: .7rem; border-radius: .5rem; overflow:auto; font-size: .78rem; max-height: 240px; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .actions { margin-top: .7rem; display: flex; gap: .5rem; }
+    .secondary { background: #475569; border-color: #475569; }
+  </style>
+</head>
+<body>
+  <h1>工具发现页 <span class="muted">注册中心工具数：{{.RegistryCount}} · 仅发现，不执行真实调用</span></h1>
+  <form method="get" action="/">
+    <input name="q" value="{{.Report.Intent.Text}}" placeholder="任务意图，例如：查询明天天气并发送邮件" size="34">
+    <input name="capabilities" value="{{join .Report.Intent.Capabilities ","}}" placeholder="能力（可选，逗号分隔）">
+    <input name="scopes" value="{{join .Report.Intent.GrantedScopes ","}}" placeholder="已授权 scope（可选）">
+    <button type="submit">查找候选工具</button>
+  </form>
+
+  {{if not .Report.Candidates}}
+    <p class="muted">未匹配到候选工具，请调整任务意图或能力关键词。</p>
+  {{end}}
+
+  {{range .Report.ConflictGroups}}
+  <h2>能力冲突并列比较：<code>{{.Capability}}</code></h2>
+  <div class="compare">
+    {{range .Candidates}}
+    <div class="card conflict">
+      <strong>{{.Tool.Name}}</strong> <span class="badge">{{.Tool.ID}}@{{.Tool.Version}}</span>
+      {{template "tool-body" .}}
+      <div class="actions">
+        <button class="secondary" onclick="replay('{{.Tool.ID}}','{{.Capability}}')">本地 mock 回放</button>
+        <button onclick="createPlan('{{.Tool.ID}}','{{.Capability}}')">选择并生成待确认计划</button>
+      </div>
+      <pre id="replay-{{.Tool.ID}}" hidden></pre>
+    </div>
+    {{end}}
+  </div>
+  {{end}}
+
+  <h2>全部候选（含被约束拦截项）</h2>
+  <div class="grid">
+    {{range .Report.Candidates}}
+    <div class="card{{if .BlockedReasons}} blocked{{end}}">
+      <strong>{{.Tool.Name}}</strong>
+      <span class="badge">{{.Tool.ID}}@{{.Tool.Version}}</span>
+      {{if .BlockedReasons}}<p class="muted">拦截原因：{{join .BlockedReasons "；"}}</p>{{end}}
+      {{template "tool-body" .}}
+    </div>
+    {{end}}
+  </div>
+
+  <script>
+  async function replay(toolId, capability) {
+    const box = document.getElementById('replay-' + toolId);
+    const res = await fetch('/api/replay?toolId=' + encodeURIComponent(toolId) + '&capability=' + encodeURIComponent(capability));
+    box.hidden = false;
+    box.textContent = JSON.stringify(await res.json(), null, 2);
+  }
+  async function createPlan(toolId, capability) {
+    const res = await fetch('/api/plans', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({taskId: 'web-session', intentText: {{printf "%q" .Report.Intent.Text}}, picks: [{toolId, capability}]})
+    });
+    const data = await res.json();
+    if (data.plan) { window.location.href = '/plans/' + data.plan.planId; }
+    else { alert(data.error || '计划生成失败'); }
+  }
+  </script>
+</body>
+</html>{{end}}
+
+{{define "tool-body"}}
+<p>
+  {{range .Tool.Capabilities}}<span class="badge">{{.}}</span>{{end}}
+  {{range .Tool.RequiredScopes}}<span class="badge scope">scope: {{.}}</span>{{end}}
+</p>
+<dl>
+  <dt>成本</dt><dd>{{.Tool.Cost.PerCall}} {{.Tool.Cost.Currency}} / 次（{{.Tool.Cost.Tier}}）</dd>
+  <dt>延迟</dt><dd>p50 {{.Tool.Latency.P50Millis}}ms · p95 {{.Tool.Latency.P95Millis}}ms · 超时 {{.Tool.Latency.TimeoutMs}}ms</dd>
+  <dt>输出契约</dt><dd>{{.Tool.OutputContract.Format}} · {{.Tool.OutputContract.Schema}} v{{.Tool.OutputContract.Version}}</dd>
+  <dt>命中</dt><dd>能力 {{join .MatchedOn ","}}；关键词 {{join .KeywordHits ","}}</dd>
+  <dt>指纹</dt><dd class="muted">{{.Fingerprint}}</dd>
+</dl>
+{{end}}

@@ -1,0 +1,10 @@
+{
+  "source": "mock-recording",
+  "toolId": "image-dreambrush",
+  "contract": "image-result/v1.0",
+  "imageId": "db-8841",
+  "mimeType": "image/png",
+  "width": 1024,
+  "height": 1024,
+  "storageUri": "mock://local/image/db-8841.png"
+}

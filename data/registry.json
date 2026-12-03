@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "registry/v1",
+  "updatedAt": "2026-12-04T02:00:00+08:00",
+  "tools": [
+    {
+      "id": "weather-skyline",
+      "name": "Skyline Weather",
+      "vendor": "skyline",
+      "version": "3.1.0",
+      "capabilities": ["weather.forecast", "weather.alerts"],
+      "keywords": ["weather", "forecast", "rain", "storm", "alerts", "天气", "预报"],
+      "requiredScopes": ["geo:read", "weather:read"],
+      "cost": { "currency": "CNY", "perCall": 2, "tier": "standard" },
+      "latency": { "p50Millis": 120, "p95Millis": 380, "timeoutMs": 2000 },
+      "outputContract": {
+        "schema": "https://example.local/schemas/weather-forecast-v2.json",
+        "format": "application/json",
+        "version": "2.0",
+        "samplePath": "data/mocks/weather-skyline.forecast.json"
+      },
+      "deprecated": false
+    },
+    {
+      "id": "weather-helium",
+      "name": "Helium Weather Pro",
+      "vendor": "helium",
+      "version": "5.4.2",
+      "capabilities": ["weather.forecast", "weather.history"],
+      "keywords": ["weather", "forecast", "history", "climate", "天气", "历史"],
+      "requiredScopes": ["geo:read", "weather:read", "weather.history:read"],
+      "cost": { "currency": "CNY", "perCall": 5, "tier": "premium" },
+      "latency": { "p50Millis": 260, "p95Millis": 900, "timeoutMs": 4000 },
+      "outputContract": {
+        "schema": "https://example.local/schemas/weather-forecast-v3.json",
+        "format": "application/json",
+        "version": "3.1",
+        "samplePath": "data/mocks/weather-helium.forecast.json"
+      },
+      "deprecated": false
+    },
+    {
+      "id": "mail-relay",
+      "name": "Relay Mailer",
+      "vendor": "relay",
+      "version": "1.8.3",
+      "capabilities": ["message.send_email"],
+      "keywords": ["email", "mail", "send", "邮件", "发送"],
+      "requiredScopes": ["mail:send"],
+      "cost": { "currency": "CNY", "perCall": 1, "tier": "standard" },
+      "latency": { "p50Millis": 180, "p95Millis": 650, "timeoutMs": 3000 },
+      "outputContract": {
+        "schema": "https://example.local/schemas/email-receipt-v1.json",
+        "format": "application/json",
+        "version": "1.4",
+        "samplePath": "data/mocks/mail-relay.send_email.json"
+      },
+      "deprecated": false
+    },
+    {
+      "id": "mail-courier",
+      "name": "Courier Secure Mail",
+      "vendor": "courier",
+      "version": "2.0.0",
+      "capabilities": ["message.send_email", "message.send_secure"],
+      "keywords": ["email", "mail", "secure", "encrypted", "邮件", "加密"],
+      "requiredScopes": ["mail:send", "mail:send_secure", "audit:write"],
+      "cost": { "currency": "CNY", "perCall": 4, "tier": "premium" },
+      "latency": { "p50Millis": 340, "p95Millis": 1100, "timeoutMs": 5000 },
+      "outputContract": {
+        "schema": "https://example.local/schemas/email-receipt-v2.json",
+        "format": "application/json",
+        "version": "2.0",
+        "samplePath": "data/mocks/mail-courier.send_email.json"
+      },
+      "deprecated": false
+    },
+    {
+      "id": "image-dreambrush",
+      "name": "DreamBrush Image",
+      "vendor": "dreambrush",
+      "version": "7.0.1",
+      "capabilities": ["image.generate"],
+      "keywords": ["image", "picture", "generate", "draw", "图片", "生成"],
+      "requiredScopes": ["image:generate", "storage:write"],
+      "cost": { "currency": "CNY", "perCall": 12, "tier": "premium" },
+      "latency": { "p50Millis": 1500, "p95Millis": 4200, "timeoutMs": 15000 },
+      "outputContract": {
+        "schema": "https://example.local/schemas/image-result-v1.json",
+        "format": "application/json",
+        "version": "1.0",
+        "samplePath": "data/mocks/image-dreambrush.generate.json"
+      },
+      "deprecated": false
+    },
+    {
+      "id": "image-pixelmint",
+      "name": "PixelMint Studio",
+      "vendor": "pixelmint",
+      "version": "2.3.0",
+      "capabilities": ["image.generate", "image.edit"],
+      "keywords": ["image", "picture", "edit", "generate", "图片", "编辑"],
+      "requiredScopes": ["image:generate"],
+      "cost": { "currency": "CNY", "perCall": 8, "tier": "standard" },
+      "latency": { "p50Millis": 900, "p95Millis": 2600, "timeoutMs": 10000 },
+      "outputContract": {
+        "schema": "https://example.local/schemas/image-result-v2.json",
+        "format": "application/json",
+        "version": "2.1",
+        "samplePath": "data/mocks/image-pixelmint.generate.json"
+      },
+      "deprecated": false
+    }
+  ]
+}

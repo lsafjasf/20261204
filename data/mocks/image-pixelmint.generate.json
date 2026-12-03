@@ -1,0 +1,12 @@
+{
+  "source": "mock-recording",
+  "toolId": "image-pixelmint",
+  "contract": "image-result/v2.1",
+  "asset": {
+    "id": "pm-2207",
+    "mime": "image/webp",
+    "size": { "width": 1024, "height": 1024 }
+  },
+  "editable": true,
+  "storageUri": "mock://local/image/pm-2207.webp"
+}

@@ -1,0 +1,11 @@
+{
+  "source": "mock-recording",
+  "toolId": "weather-skyline",
+  "contract": "weather-forecast/v2.0",
+  "location": "Shanghai",
+  "forecast": [
+    { "day": "2026-12-04", "condition": "cloudy", "highC": 12, "lowC": 6 },
+    { "day": "2026-12-05", "condition": "rain", "highC": 10, "lowC": 5 }
+  ],
+  "alerts": []
+}

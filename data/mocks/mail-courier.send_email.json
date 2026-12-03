@@ -1,0 +1,10 @@
+{
+  "source": "mock-recording",
+  "toolId": "mail-courier",
+  "contract": "email-receipt/v2.0",
+  "messageId": "courier-0a91bd",
+  "status": "accepted",
+  "encryption": "tls1.3",
+  "auditEntryId": "audit-5521",
+  "recipients": [{ "address": "ops@example.local", "state": "accepted" }]
+}

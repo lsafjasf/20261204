@@ -1,0 +1,43 @@
+{{define "plan.html"}}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>待确认计划 {{.PlanID}}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2933; background: #f7f8fa; }
+    .card { background: #fff; border: 1px solid #e4e7eb; border-radius: .6rem; padding: 1.2rem; max-width: 760px; }
+    .valid { border-left: 6px solid #16a34a; }
+    .invalid { border-left: 6px solid #b91c1c; }
+    code { background: #eef2f6; padding: .1rem .35rem; border-radius: .3rem; }
+    li { margin: .3rem 0; }
+    .muted { color: #7b8794; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>待确认计划 <code>{{.PlanID}}</code></h1>
+  <div class="card {{if .Readback.Valid}}valid{{else}}invalid{{end}}">
+    <p><strong>回读状态：</strong>
+      {{if .Readback.Valid}}推荐仍然有效，可进入确认环节{{else}}推荐已失效，需要重新发现{{end}}
+    </p>
+    <p><strong>状态：</strong>{{.Readback.Plan.Status}} ·
+       <strong>仅 mock 回放：</strong>{{.Readback.Plan.ReplayOnly}} ·
+       <strong>未执行真实调用：</strong>{{if not .Readback.Plan.Executed}}是{{else}}否{{end}}</p>
+    <p><strong>任务意图：</strong>{{.Readback.Plan.IntentText}}</p>
+    <p><strong>创建时间：</strong>{{.Readback.Plan.CreatedAt}}</p>
+    <h3>所选工具快照</h3>
+    <ul>
+      {{range .Readback.Plan.Selections}}
+      <li><code>{{.ToolID}}</code> · 能力 <code>{{.Capability}}</code> · 版本 <code>{{.Version}}</code><br>
+        <span class="muted">权限：{{join .Scopes ","}}<br>指纹：{{.Fingerprint}}</span></li>
+      {{end}}
+    </ul>
+    {{if .Readback.Reasons}}
+    <h3>失效原因</h3>
+    <ul>
+      {{range .Readback.Reasons}}<li>{{.}}</li>{{end}}
+    </ul>
+    {{end}}
+  </div>
+  <p><a href="/">返回发现页</a> · <span class="muted">回读接口：<code>/api/plans?id={{.PlanID}}</code></span></p>
+</body>
+</html>{{end}}

@@ -1,0 +1,8 @@
+{
+  "source": "mock-recording",
+  "toolId": "mail-relay",
+  "contract": "email-receipt/v1.4",
+  "messageId": "relay-7f31c2",
+  "status": "queued",
+  "acceptedRecipients": ["ops@example.local"]
+}

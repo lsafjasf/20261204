@@ -1,0 +1,11 @@
+{
+  "source": "mock-recording",
+  "toolId": "weather-helium",
+  "contract": "weather-forecast/v3.1",
+  "location": "Shanghai",
+  "daily": [
+    { "date": "2026-12-04", "summary": "overcast", "tempMax": 12, "tempMin": 6, "humidityPct": 71 },
+    { "date": "2026-12-05", "summary": "showers", "tempMax": 10, "tempMin": 5, "humidityPct": 84 }
+  ],
+  "historyWindowDays": 30
+}
