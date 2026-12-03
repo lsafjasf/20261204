@@ -1,0 +1,7 @@
+# 演示运行时生成的 JSON 证据/审计数据与 mock 附件块
+/data/
+
+# 临时文件与测试产物
+*.tmp
+*.test
+/revokedemo

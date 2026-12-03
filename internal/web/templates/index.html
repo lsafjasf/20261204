@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 附件引用撤销 · 引用页</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#ffffff; --ink:#1f2733; --muted:#667085; --line:#e3e8f0;
+    --brand:#2b4de0; --brand-ink:#1d34a8; --ok:#0a7d4c; --ok-bg:#e7f6ee;
+    --bad:#b42318; --bad-bg:#fdeceb; --warn:#b54708; --warn-bg:#fef3e2; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  a { color:var(--brand); text-decoration:none; } a:hover { text-decoration:underline; }
+  header.top { background:linear-gradient(120deg,#1d34a8,#2b4de0 60%,#4a63e8); color:#fff; padding:22px 28px; }
+  header.top h1 { margin:0 0 4px; font-size:22px; }
+  header.top p { margin:0; opacity:.88; font-size:13px; }
+  .top-links { margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; }
+  .top-links a { color:#fff; border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:3px 12px; font-size:12px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:20px 20px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:16px 0; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  .card h2 { margin:0 0 12px; font-size:17px; display:flex; align-items:center; gap:8px; }
+  .card h3 { margin:16px 0 8px; font-size:14px; color:var(--brand-ink); }
+  .muted { color:var(--muted); } .mono { font-family:var(--mono); font-size:12.5px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  .kv { display:grid; grid-template-columns:96px 1fr; gap:4px 12px; font-size:13.5px; }
+  .kv dt { color:var(--muted); } .kv dd { margin:0; word-break:break-all; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .badge-active { background:#e8eefc; color:var(--brand-ink); }
+  .badge-ok { background:var(--ok-bg); color:var(--ok); }
+  .badge-bad { background:var(--bad-bg); color:var(--bad); }
+  .badge-warn { background:var(--warn-bg); color:var(--warn); }
+  .layer { background:#eef2ff; color:#3540c9; }
+  .flash { border-radius:12px; padding:12px 16px; margin:16px 0 0; font-size:14px; border:1px solid; }
+  .flash-ok { background:var(--ok-bg); border-color:#b7e4cd; color:var(--ok); }
+  .flash-error { background:var(--bad-bg); border-color:#f3c2bd; color:var(--bad); }
+  .flash-info { background:#eef2ff; border-color:#c9d4f7; color:var(--brand-ink); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; background:#fafbfe; }
+  .ref-item { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0; }
+  .ref-head { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .ref-context { margin:6px 0 8px; color:#344054; }
+  form.inline { display:inline-flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  input[type=text],textarea,select { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  textarea { width:100%; min-height:52px; resize:vertical; }
+  button,.btn { cursor:pointer; border:0; border-radius:8px; padding:7px 14px; font-size:13px; font-weight:600; background:var(--brand); color:#fff; }
+  button:hover { background:var(--brand-ink); }
+  button.danger { background:var(--bad); } button.danger:hover { background:#912018; }
+  button.ghost { background:#eef2ff; color:var(--brand-ink); }
+  .reason-box { background:#f8fafc; border-left:3px solid var(--brand); padding:8px 12px; border-radius:0 8px 8px 0; margin:6px 0; white-space:pre-wrap; font-size:12.5px; color:#344054; }
+  details { margin-top:6px; } summary { cursor:pointer; color:var(--brand); font-size:12.5px; }
+  code { font-family:var(--mono); font-size:12px; background:#f2f4f8; padding:1px 5px; border-radius:5px; word-break:break-all; }
+  .chain-ok { color:var(--ok); font-weight:700; } .chain-bad { color:var(--bad); font-weight:700; }
+  footer { color:var(--muted); font-size:12px; text-align:center; padding:24px 0 0; }
+  .poll-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ok); margin-right:6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>AI 附件引用撤销 · 引用页</h1>
+  <p>沿回答、会话、任务查找全部引用 ｜ Go 1.24 标准库服务（net/http · html/template · encoding/json）｜ 本地 mock 恢复授权理由 ｜ 完整哈希证据链</p>
+  <nav class="top-links">
+    <a href="/healthz">健康检查</a>
+    <a href="/api/attachments">附件 JSON</a>
+    <a href="/api/audit">audit.json</a>
+    <a href="/api/pending-cleanups">延迟清理队列</a>
+    <a href="/api/evidence">证据链</a>
+    <a href="/api/evidence/verify">校验证据链</a>
+  </nav>
+</header>
+<main class="wrap">
+  {{if .Flash}}<div class="flash flash-{{.FlashKind}}">{{.Flash}}</div>{{end}}
+
+  <section class="card">
+    <h2>引用对象</h2>
+    <form method="get" action="/" class="row">
+      <label class="muted">选择附件：</label>
+      <select name="attachment" onchange="this.form.submit()">
+        {{range .Attachments}}<option value="{{.ID}}" {{if eq .ID $.SelectedID}}selected{{end}}>{{.Name}}（{{.ID}}）</option>{{end}}
+      </select>
+      <noscript><button class="ghost" type="submit">切换</button></noscript>
+    </form>
+  </section>
+
+  {{if .Attachment}}
+  <section class="card">
+    <h2>附件与撤销状态
+      {{if eq .Attachment.State "available"}}<span class="badge badge-active">可访问</span>{{end}}
+      {{if eq .Attachment.State "revoked"}}<span class="badge badge-bad">已撤销 · 阻止新访问</span>{{end}}
+      {{if eq .Attachment.State "cleaned"}}<span class="badge badge-warn">已延迟清理</span>{{end}}
+    </h2>
+    <dl class="kv">
+      <dt>附件名称</dt><dd>{{.Attachment.Name}}</dd>
+      <dt>附件 ID</dt><dd class="mono">{{.Attachment.ID}}</dd>
+      <dt>类型 / 大小</dt><dd>{{.Attachment.Kind}} · {{.Attachment.Size}} 字节 · {{.Attachment.BlobURI}}</dd>
+      {{if .Marker}}<dt>最小审计标识</dt><dd><code>{{.Marker.AuditID}}</code> ｜ 撤权记录 <code>{{.Marker.RevocationID}}</code> ｜ {{timeFmt .Marker.At}}</dd>{{end}}
+    </dl>
+    {{if eq .Attachment.State "available"}}
+    <h3>撤销该附件的全部引用</h3>
+    <form method="post" action="/attachments/{{.Attachment.ID}}/revoke">
+      <div class="row" style="margin-bottom:8px">
+        <input type="text" name="operator" value="合规运营·周岚" placeholder="操作人" style="width:200px">
+      </div>
+      <textarea name="reason" placeholder="撤销原因（必填，写入撤权记录与证据链）">用户发起附件引用撤销：需求规格含未发布商业信息，按隐私合规要求撤回该附件在回答、会话与任务中的全部引用</textarea>
+      <div style="margin-top:8px"><button class="danger" type="submit">执行撤销并查找全部引用</button></div>
+    </form>
+    {{else}}
+    <p class="muted" style="margin-bottom:0">附件已进入撤销/清理状态：新访问被阻止，但最小审计标识、引用元数据与证据链保留；可在下方对单条引用重新授权。</p>
+    {{end}}
+  </section>
+  <section class="card">
+    <h2>引用图谱（沿回答 · 会话 · 任务查找，共 {{len .Views}} 条）</h2>
+    {{range .Views}}
+    <div class="ref-item">
+      <div class="ref-head">
+        <span class="badge layer">{{layerLabel .Layer}}</span>
+        <span class="mono">{{.ID}}</span>
+        {{if eq .State "active"}}<span class="badge badge-active">有效</span>{{end}}
+        {{if eq .State "revoked"}}<span class="badge badge-bad">已撤销</span>{{end}}
+        {{if eq .State "restored"}}<span class="badge badge-ok">已重新授权</span>{{end}}
+        <span class="muted" style="margin-left:auto">附件 <span class="mono">{{.AttachmentID}}</span></span>
+      </div>
+      <div class="ref-context">
+        {{if eq .Layer "answer"}}
+          来源回答 <code>{{.SourceID}}</code>（所属会话《{{.SessionTitle}}》<code>{{.SessionID}}</code>）
+        {{else if eq .Layer "session"}}
+          来源会话 <code>{{.SourceID}}</code>《{{.SourceTitle}}》
+        {{else}}
+          来源任务 <code>{{.SourceID}}</code>《{{.TaskTitle}}》，任务状态
+          <span class="badge {{if eq .SourceStatus "running"}}badge-warn{{else}}badge-active{{end}}">{{.SourceStatus}}</span>
+        {{end}}
+        <div class="muted">{{.Context}}</div>
+      </div>
+      <div class="row">
+        {{if eq .State "revoked"}}
+        <form class="inline" method="post" action="/references/{{.ID}}/reauthorize">
+          <input type="hidden" name="attachment_id" value="{{$.Attachment.ID}}">
+          <input type="text" name="requested_by" value="报告负责人·陈默" placeholder="恢复申请人" style="width:150px">
+          <input type="text" name="hint" value="竞品报告仍需引用第 3 章撤销口径作为验收对照，仅恢复该条回答引用，只读、30 分钟有效" style="min-width:280px;flex:1">
+          <button type="submit">重新授权（本地 mock 生成理由）</button>
+        </form>
+        {{else if eq .State "restored"}}
+        <span class="badge badge-ok">恢复授权已记录，可凭该引用只读访问附件内容</span>
+        {{else}}
+        <span class="muted">引用有效；附件撤销后此引用将一并阻断。</span>
+        {{end}}
+        {{if and (eq .Layer "task") (eq .SourceStatus "running")}}
+        <form class="inline" method="post" action="/tasks/{{.SourceID}}/finish">
+          <input type="hidden" name="attachment_id" value="{{$.Attachment.ID}}">
+          <button class="ghost" type="submit">结束任务并推进延迟清理</button>
+        </form>
+        {{end}}
+      </div>
+    </div>
+    {{else}}
+    <p class="muted">该附件没有任何引用记录。</p>
+    {{end}}
+  </section>
+  <section class="card">
+    <h2>JSON 同步：最小审计标识与延迟清理</h2>
+    <h3>延迟清理队列 <span class="muted">data/audit.json → pending_cleanups</span></h3>
+    <table>
+      <thead><tr><th>清理条目</th><th>附件 / 审计标识</th><th>等待中的运行任务</th><th>状态</th><th>创建 / 清理时间</th></tr></thead>
+      <tbody>
+      {{range .Audit.PendingCleanups}}
+        <tr>
+          <td class="mono">{{.ID}}</td>
+          <td><code>{{.AttachmentID}}</code><br><span class="mono muted">{{.AuditID}}</span></td>
+          <td>{{if .WaitingTasks}}{{range .WaitingTasks}}<code>{{.}}</code> {{end}}{{else}}<span class="muted">无</span>{{end}}</td>
+          <td>{{if eq .Status "cleaned"}}<span class="badge badge-ok">cleaned</span>{{else}}<span class="badge badge-warn">pending</span>{{end}}{{if .BlobDeleted}}<br><span class="muted">块已删除</span>{{end}}</td>
+          <td class="mono">{{timeFmt .CreatedAt}}<br>{{timePtrFmt .CleanedAt}}</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="5" class="muted">暂无延迟清理条目（撤销仍被运行任务引用的附件后出现）。</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+
+    <h3>撤权记录与最小审计标识 <span class="muted">data/audit.json → audit_markers / revocations</span></h3>
+    <table>
+      <thead><tr><th>撤权记录</th><th>审计标识</th><th>附件</th><th>操作人 / 原因</th><th>引用数</th><th>时间</th></tr></thead>
+      <tbody>
+      {{range .Audit.Revocations}}
+        <tr>
+          <td class="mono">{{.ID}}</td>
+          <td><code>{{.AuditID}}</code></td>
+          <td><code>{{.AttachmentID}}</code></td>
+          <td>{{.Operator}}<div class="muted">{{.Reason}}</div></td>
+          <td>{{len .ReferenceIDs}}</td>
+          <td class="mono">{{timeFmt .At}}</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="6" class="muted">尚未发生撤销。</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+
+    <h3>恢复授权记录（理由由本地 mock 生成）<span class="muted">data/audit.json → reauthorizations</span></h3>
+    {{range .Audit.Reauthorizations}}
+    <div class="ref-item">
+      <div class="ref-head">
+        <span class="badge badge-ok">已重新授权</span>
+        <span class="mono">{{.ID}}</span>
+        <span class="mono">引用 {{.ReferenceID}}（{{layerLabel .Layer}} · {{.SourceID}}）</span>
+        <span class="muted" style="margin-left:auto">{{timeFmt .At}} · {{.RequestedBy}}</span>
+      </div>
+      <div class="reason-box">{{.Reason}}</div>
+      <div class="muted">mock 授权号 <code>{{.MockAuthzID}}</code> ｜ 签发方 {{.MockIssuer}} ｜ 模板 {{.ReasonTemplate}} ｜ 有效期 {{.ValidFor}}</div>
+    </div>
+    {{else}}
+    <p class="muted">尚无恢复授权；对“已撤销”引用点击“重新授权”后，mock 生成的理由与授权号将记录于此并写入 JSON。</p>
+    {{end}}
+  </section>
+  <section class="card">
+    <h2>完整撤权证据链 <span class="muted">data/evidence-chain.json · sha256 哈希链</span></h2>
+    <p>
+      {{if .ChainOK}}<span class="chain-ok">● 校验通过：{{len .Chain}} 个事件的序号、前驱哈希与内容哈希全部一致</span>
+      {{else}}<span class="chain-bad">● 校验失败：{{.ChainErr}}</span>{{end}}
+      ｜ 链头 <code class="mono">{{with .Audit.Evidence.HeadHash}}{{truncate . 18}}…{{end}}</code>
+    </p>
+    <table>
+      <thead><tr><th>#</th><th>时间</th><th>事件类型</th><th>行为方</th><th>证据明细</th><th>哈希</th></tr></thead>
+      <tbody>
+      {{range .Chain}}
+        <tr>
+          <td class="mono">{{.Seq}}</td>
+          <td class="mono">{{timeFmt .At}}</td>
+          <td><code>{{.Type}}</code></td>
+          <td>{{.Actor}}</td>
+          <td><code>{{jsonCompact .Details}}</code></td>
+          <td class="mono muted" title="{{.Hash}}">{{truncate .Hash 12}}…</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="6" class="muted">证据链为空；执行撤销后会逐节点追加。</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+  </section>
+  {{else}}
+  <section class="card"><p class="muted">当前没有可展示的附件。运行 <code>go run ./cmd/revokedemo</code> 会播种演示世界并启动本页。</p></section>
+  {{end}}
+
+  <footer>
+    数据文件：<code>data/audit.json</code>（最小审计标识 · 撤权/恢复记录 · 延迟清理队列）与 <code>data/evidence-chain.json</code>（哈希证据链）<br>
+    页面为服务端渲染，禁用 JavaScript 也可完成撤销、重新授权与任务结束操作。<span class="poll-dot"></span><span id="live-status">引用页可读 · 生成于 {{timeFmt .Generated}}</span>
+  </footer>
+</main>
+<script>
+  (function () {
+    var att = {{if .Attachment}}"{{.Attachment.ID}}"{{else}}""{{end}};
+    if (!att) return;
+    function poll() {
+      fetch('/api/evidence/verify').then(function (r) { return r.json(); }).then(function (d) {
+        var el = document.getElementById('live-status');
+        if (!el) return;
+        el.textContent = d.ok ? ('证据链校验通过 · ' + d.events + ' 个事件') : ('证据链异常：' + (d.error || ''));
+      }).catch(function () {});
+    }
+    setInterval(poll, 5000);
+  })();
+</script>
+</body>
+</html>
