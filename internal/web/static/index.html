@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作流定义升级控制台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>工作流定义升级控制台</h1>
+    <p class="sub">运行中实例绑定旧版本直至结束 · 节点变更由本地 mock 模拟 · JSON 文件持久化</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <h2>① 定义版本与快照</h2>
+        <button id="refresh-all">刷新全部</button>
+      </div>
+      <div id="workflows" class="grid"></div>
+      <div class="actions">
+        <button id="start-instance" class="primary">启动新实例（使用最新版本）</button>
+        <button id="mock-upgrade" class="primary">模拟升级到下一版本（mock）</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>② 升级预览：节点新增 / 删除 / 语义变化</h2>
+      <div class="actions wrap">
+        <label>从版本 <input id="diff-from" type="number" min="1" value="1" class="tiny"></label>
+        <label>到版本 <input id="diff-to" type="number" min="1" value="2" class="tiny"></label>
+        <button id="show-diff">查看差异</button>
+      </div>
+      <div id="diff-view"></div>
+    </section>
+
+    <section class="card">
+      <h2>③ 迁移前状态差异模拟</h2>
+      <div id="simulations"></div>
+    </section>
+
+    <section class="card">
+      <h2>④ 运行中实例（固定绑定版本）</h2>
+      <div id="instances"></div>
+    </section>
+
+    <section class="card">
+      <h2>⑤ 人工队列（无法自动映射的步骤）</h2>
+      <div id="manual-tasks"></div>
+    </section>
+
+    <section class="card">
+      <h2>⑥ 历史运行记录（只追加，不可重写）</h2>
+      <div id="history"></div>
+    </section>
+
+    <section class="card">
+      <h2>⑦ 自定义升级（粘贴新版节点 JSON）</h2>
+      <textarea id="custom-json" rows="8" placeholder='[{"id":"n1","type":"notify","name":"...","config":{}}]'></textarea>
+      <div class="actions">
+        <button id="custom-upgrade">发布并模拟自定义版本</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
