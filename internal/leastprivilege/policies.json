@@ -1,0 +1,34 @@
+{
+  "email.send": {
+    "provider": "mail",
+    "scopes": ["mail.send"]
+  },
+  "email.draft": {
+    "provider": "mail",
+    "scopes": ["mail.draft"]
+  },
+  "calendar.read": {
+    "provider": "calendar",
+    "scopes": ["calendar.read.events"]
+  },
+  "calendar.write": {
+    "provider": "calendar",
+    "scopes": ["calendar.write.events"]
+  },
+  "files.read": {
+    "provider": "files",
+    "scopes": ["files.read.own"]
+  },
+  "files.write": {
+    "provider": "files",
+    "scopes": ["files.write.own"]
+  },
+  "crm.read": {
+    "provider": "crm",
+    "scopes": ["crm.contacts.read"]
+  },
+  "payments.refund": {
+    "provider": "payments",
+    "scopes": ["payments.refund"]
+  }
+}
