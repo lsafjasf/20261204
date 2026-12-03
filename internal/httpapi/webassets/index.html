@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切分检查页</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>文档切分检查页</h1>
+    <p class="hint">本页所有数据均通过接口读取（<code>/api/*</code>）。</p>
+  </header>
+
+  <section id="source-panel">
+    <h2>加载源文档</h2>
+    <textarea id="source-text" rows="6" placeholder="粘贴 Markdown 源文档"></textarea>
+    <div class="row">
+      <input id="source-name" type="text" value="source.md" aria-label="文档名">
+      <button id="load-btn">切分并加载</button>
+      <button id="refresh-btn">刷新接口数据</button>
+    </div>
+  </section>
+
+  <section id="report-panel">
+    <h2>校验报告</h2>
+    <div id="report"></div>
+  </section>
+
+  <section id="blocks-panel">
+    <h2>块列表（含原文坐标）</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>类型</th><th>文本</th><th>坐标</th><th>证据</th><th>操作</th></tr>
+      </thead>
+      <tbody id="blocks-body"></tbody>
+    </table>
+  </section>
+
+  <section id="evidence-panel">
+    <h2>跨块证据候选（本地 mock）</h2>
+    <div id="evidence"></div>
+  </section>
+
+  <section id="actions-panel">
+    <h2>重新切分 / 块重放</h2>
+    <div class="row">
+      <label>from <input id="resegment-from" type="number" min="0"></label>
+      <label>to <input id="resegment-to" type="number" min="0"></label>
+      <button id="resegment-btn">仅重切受影响区域</button>
+    </div>
+    <div class="row">
+      <label>块 ID <input id="replay-block" type="text" placeholder="留空 = 全部重放"></label>
+      <button id="replay-btn">按块重放修正</button>
+    </div>
+    <pre id="action-result"></pre>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
