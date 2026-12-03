@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模型调用故障恢复</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f6f9; color: #1f2933; padding: 24px; }
+  h1 { font-size: 20px; margin-bottom: 16px; }
+  h2 { font-size: 15px; margin-bottom: 10px; color: #334e68; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; color: #52606d; margin: 8px 0 4px; }
+  input, select, textarea { width: 100%; padding: 8px; border: 1px solid #cbd2d9; border-radius: 6px; font-size: 14px; }
+  button { padding: 8px 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-size: 14px; cursor: pointer; margin-top: 12px; }
+  button:disabled { background: #9aa5b1; cursor: not-allowed; }
+  button.ghost { background: #e4e7eb; color: #1f2933; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e4e7eb; }
+  .step { border: 1px solid #d9e2ec; border-radius: 8px; padding: 12px; margin: 8px 0; }
+  .step.recommended { border-color: #2563eb; background: #eff6ff; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-right: 6px; }
+  .tag.verified { background: #def7ec; color: #03543f; }
+  .tag.rec { background: #2563eb; color: #fff; }
+  .tag.risk-low { background: #e4e7eb; color: #3e4c59; }
+  .tag.risk-medium { background: #fef3c7; color: #92400e; }
+  .tag.risk-high { background: #fde8e8; color: #9b1c1c; }
+  .tag.reg-pass { background: #def7ec; color: #03543f; }
+  .tag.reg-warn { background: #fef3c7; color: #92400e; }
+  .tag.reg-unknown { background: #e4e7eb; color: #3e4c59; }
+  .muted { color: #7b8794; font-size: 12px; }
+  .banner { padding: 10px 14px; border-radius: 6px; font-size: 13px; margin-bottom: 12px; }
+  .banner.info { background: #eff6ff; color: #1e40af; }
+  .banner.ok { background: #def7ec; color: #03543f; }
+  .banner.err { background: #fde8e8; color: #9b1c1c; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 220px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; font-size: 12px; overflow: auto; max-height: 260px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>模型调用故障恢复台</h1>
+
+<div class="card">
+  <h2>1. 提交故障（只读诊断，不执行任何动作）</h2>
+  <div class="row">
+    <div>
+      <label>错误码</label>
+      <select id="errCode">
+        <option value="RATE_LIMIT">RATE_LIMIT（限流）</option>
+        <option value="TIMEOUT">TIMEOUT（超时）</option>
+        <option value="BAD_OUTPUT">BAD_OUTPUT（输出异常）</option>
+        <option value="SERVER_ERROR">SERVER_ERROR（服务端错误）</option>
+        <option value="UNKNOWN">UNKNOWN（未知）</option>
+      </select>
+    </div>
+    <div>
+      <label>模型</label>
+      <input id="errModel" value="gpt-main" placeholder="模型名称">
+    </div>
+  </div>
+  <label>错误信息</label>
+  <input id="errMsg" placeholder="如：429 too many requests">
+  <button id="btnDiagnose">生成只读诊断</button>
+</div>
+
+<div id="diagPanel" class="hidden">
+  <div class="card">
+    <h2>2. 诊断结果与受影响请求</h2>
+    <div id="diagMeta" class="muted"></div>
+    <table id="affectedTable" style="margin-top:10px">
+      <thead><tr><th>请求 ID</th><th>接口</th><th>状态</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. 候选恢复步骤（需人工确认后才会执行）</h2>
+    <div class="banner info">以下为只读建议。选择一步并填写操作人确认后，后端才执行重试 / 降级 / 回滚。</div>
+    <div id="steps"></div>
+    <label>操作人（人工确认）</label>
+    <input id="operator" placeholder="如：zhangsan">
+  </div>
+
+  <div class="card hidden" id="execPanel">
+    <h2>4. 执行结果与效果记录</h2>
+    <div id="execResult"></div>
+    <div id="effectForm" class="hidden">
+      <label>实际效果</label>
+      <select id="effect">
+        <option value="resolved">resolved（已恢复）</option>
+        <option value="partial">partial（部分恢复）</option>
+        <option value="failed">failed（未恢复）</option>
+      </select>
+      <label>备注</label>
+      <textarea id="effectNote" rows="2" placeholder="实际观察到的效果"></textarea>
+      <button id="btnEffect">记录效果</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>留档记录（确认 / 执行 / 效果，存于 JSON 文件）</h2>
+  <button class="ghost" id="btnRecords">刷新留档</button>
+  <pre id="records" style="margin-top:10px">（点击刷新查看）</pre>
+</div>
+
+<div id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
