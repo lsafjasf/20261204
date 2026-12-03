@@ -1,0 +1,26 @@
+[
+  {
+    "id": "S1",
+    "source": "Go 1.24 release notes（crypto）",
+    "text": "Go 1.24 新增 crypto/sha3 包，提供 SHA3-256、SHA3-512 以及 SHAKE 系列哈希的实现，属于标准库的一部分。",
+    "version": 1
+  },
+  {
+    "id": "S2",
+    "source": "Go 1.24 release notes（os）",
+    "text": "os 包没有移除；Go 1.24 新增 os.Root 类型，允许程序把文件访问限制在某个目录内，任何逃逸根目录的路径都会返回错误。",
+    "version": 1
+  },
+  {
+    "id": "S3",
+    "source": "Go runtime 团队博客",
+    "text": "Go 1.24 的 GC 包含一个基于弱指针的分代实验：分代支持仍是实验性的，并未默认启用完整的分代 GC。",
+    "version": 1
+  },
+  {
+    "id": "S4",
+    "source": "Go 1.24 release notes（os.Root）",
+    "text": "新的 os.Root 提供 Open、OpenFile、Create、Mkdir 等方法，所有操作都被约束在 Root 打开的目录树下，用于安全处理不可信路径。",
+    "version": 1
+  }
+]

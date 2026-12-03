@@ -1,0 +1,26 @@
+[
+  {
+    "id": "S1",
+    "source": "Go 1.24 release notes（crypto）",
+    "text": "Go 1.24 新增 crypto/sha3 包，提供 FIPS 202 定义的 SHA3-256、SHA3-384、SHA3-512 与 SHAKE128/SHAKE256 实现。",
+    "version": 2
+  },
+  {
+    "id": "S2",
+    "source": "Go 1.24 release notes（os，修订版）",
+    "text": "os 包没有移除，仍然保留全部历史 API；Go 1.24 只是新增 os.Root 类型，用于把文件访问限制在指定目录树内。",
+    "version": 2
+  },
+  {
+    "id": "S3",
+    "source": "Go runtime 团队博客（更新）",
+    "text": "Go 1.24 的垃圾回收器提供实验性的分代 GC 能力，但该能力默认关闭，需要 GOEXPERIMENT=generationalgc 才会开启。",
+    "version": 2
+  },
+  {
+    "id": "S4",
+    "source": "Go 1.24 release notes（os.Root）",
+    "text": "新的 os.Root 提供 Open、OpenFile、Create、Mkdir 等方法，所有操作都被约束在 Root 打开的目录树下，用于安全处理不可信路径。",
+    "version": 1
+  }
+]

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<style>
+:root { --bg:#f7f8fa; --card:#fff; --line:#e3e6ea; --ink:#1f2430; --muted:#6b7280; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+header { padding:28px 32px; background:#10243e; color:#fff; }
+header h1 { margin:0 0 6px; font-size:22px; }
+header .meta { color:#b9c6d8; font-size:13px; }
+main { max-width:1080px; margin:0 auto; padding:24px 20px 64px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-bottom:20px; }
+h2 { font-size:17px; margin:0 0 14px; }
+.answer { white-space:pre-wrap; }
+.claim-anchor { display:inline-block; background:#2563eb; color:#fff !important; border-radius:6px; padding:0 7px; font-size:12px; text-decoration:none; margin-right:4px; }
+.claim { border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+.claim-head { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+.claim-id { font-weight:700; font-family:monospace; }
+.badge { border-radius:999px; padding:2px 10px; font-size:12px; color:#fff; }
+.v-supported { background:#15803d; } .v-partial { background:#b45309; }
+.v-refuted { background:#b91c1c; } .v-uncovered { background:#6b7280; } .v-pending { background:#475569; }
+.tag { border-radius:6px; padding:1px 8px; font-size:12px; border:1px solid var(--line); color:var(--muted); background:#f3f4f6; }
+.tag-human { border-color:#15803d; color:#15803d; background:#ecfdf5; }
+.tag-stale { border-color:#b45309; color:#b45309; background:#fffbeb; }
+.claim-text { font-weight:600; margin:4px 0 8px; }
+.reason { color:#374151; font-size:14px; }
+.muted { color:var(--muted); font-size:12px; }
+.snippet { border-left:3px solid #2563eb; background:#f8fafc; padding:10px 14px; border-radius:0 8px 8px 0; margin-top:8px; }
+.snippet-id { font-family:monospace; font-size:12px; color:#2563eb; }
+mark { background:#fde68a; padding:0 2px; border-radius:3px; }
+.snippet-hit { margin-bottom:8px; }
+.replay-controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+button { border:1px solid #2563eb; background:#2563eb; color:#fff; border-radius:8px; padding:6px 14px; cursor:pointer; font-size:13px; }
+button.secondary { background:#fff; color:#2563eb; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.timeline { max-height:320px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+.timeline table { width:100%; border-collapse:collapse; font-size:13px; }
+.timeline th,.timeline td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+.timeline tr.past { background:#eff6ff; }
+.ok { color:#15803d; font-weight:600; } .bad { color:#b91c1c; font-weight:600; }
+.replay-stage { min-height:60px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{.Title}}</h1>
+  <div class="meta">生成时间 {{.GeneratedAt}} ｜ 回放校验：
+    {{if .ReplayOK}}<span class="ok">通过</span>{{else}}<span class="bad">不一致</span>{{end}}
+    ｜ {{.ReplayDetail}}</div>
+</header>
+<main>
+  <section class="card">
+    <h2>答案原文（主张锚点）</h2>
+    <div class="answer">{{.AnswerHTML}}</div>
+  </section>
+
+  <section class="card">
+    <h2>事实主张核查（{{len .Claims}} 条）</h2>
+    {{range .Claims}}
+    <div class="claim" id="claim-{{.ID}}">
+      <div class="claim-head">
+        <span class="claim-id">{{.ID}}</span>
+        <span class="badge v-{{.Verdict}}">{{.VerdictLabel}}</span>
+        <span class="tag">{{.SourceLabel}}</span>
+        {{if .HumanConfirmed}}<span class="tag tag-human">人工确认 {{.ConfirmedAt}}</span>{{end}}
+        {{if .Stale}}<span class="tag tag-stale">引用已更新，待复核（人工判断保留）</span>{{end}}
+      </div>
+      <div class="claim-text">{{.Text}}</div>
+      <div class="reason">判定理由：{{.Reason}}</div>
+      <div class="muted">对齐片段：{{range .AlignmentIDs}}<code>{{.}}</code> {{else}}无 {{end}}｜ 指纹 <code>{{.Fingerprint}}</code></div>
+      <div class="snippet">{{.Highlight}}</div>
+    </div>
+    {{end}}
+  </section>
+
+  <section class="card">
+    <h2>引用片段库（{{len .Snippets}} 条）</h2>
+    {{range .Snippets}}
+    <div class="snippet">
+      <span class="snippet-id">{{.ID}}</span>
+      <div><strong>{{.Source}}</strong> <span class="muted">v{{.Version}}</span></div>
+      <p>{{.Text}}</p>
+    </div>
+    {{end}}
+  </section>
+
+  <section class="card">
+    <h2>可回放事件时间线</h2>
+    <div class="replay-controls">
+      <button id="playBtn">播放回放</button>
+      <button id="stepBtn" class="secondary">单步</button>
+      <button id="resetBtn" class="secondary">重置</button>
+      <span class="muted" id="replayPos">0 / {{len .Events}} 个事件</span>
+    </div>
+    <div class="replay-stage" id="replayStage"><span class="muted">回放会按事件顺序用快照重建每条主张的等级变化。</span></div>
+    <div class="timeline" style="margin-top:14px">
+      <table>
+        <thead><tr><th>#</th><th>时间</th><th>类型</th><th>主张</th><th>说明</th></tr></thead>
+        <tbody id="timelineBody">
+        {{range .Events}}
+        <tr data-seq="{{.Seq}}">
+          <td>{{.Seq}}</td><td>{{.At}}</td><td>{{.Type}}</td><td>{{.ClaimID}}</td><td>{{.Detail}}</td>
+        </tr>
+        {{end}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+const events = JSON.parse({{.ReplayJSON}});
+let pos = 0;
+const labels = {supported:"支持", partial:"部分支持", refuted:"反驳", uncovered:"未覆盖", pending:"待判定"};
+const stage = document.getElementById("replayStage");
+const posEl = document.getElementById("replayPos");
+function renderReplay() {
+  const claims = new Map();
+  for (let i = 0; i < pos; i++) {
+    const ev = events[i];
+    if (ev.claimSnapshot) claims.set(ev.claimId, ev.claimSnapshot);
+  }
+  posEl.textContent = pos + " / " + events.length + " 个事件";
+  if (claims.size === 0) {
+    stage.innerHTML = '<span class="muted">回放会按事件顺序用快照重建每条主张的等级变化。</span>';
+  } else {
+    stage.innerHTML = [...claims.values()].map(c =>
+      '<div class="claim"><div class="claim-head"><span class="claim-id">' + c.id +
+      '</span><span class="badge v-' + c.verdict + '">' + (labels[c.verdict] || c.verdict) +
+      '</span>' + (c.humanConfirmed ? '<span class="tag tag-human">人工确认 ' + c.confirmedAt + '</span>' : '') +
+      (c.stale ? '<span class="tag tag-stale">待复核</span>' : '') +
+      '</div><div class="claim-text">' + c.text + '</div><div class="reason">' + c.reason + '</div></div>'
+    ).join("");
+  }
+  document.querySelectorAll("#timelineBody tr").forEach(tr => {
+    tr.classList.toggle("past", Number(tr.dataset.seq) <= pos);
+  });
+}
+document.getElementById("stepBtn").onclick = () => { if (pos < events.length) { pos++; renderReplay(); } };
+document.getElementById("resetBtn").onclick = () => { pos = 0; renderReplay(); };
+document.getElementById("playBtn").onclick = () => {
+  const timer = setInterval(() => {
+    if (pos >= events.length) { clearInterval(timer); return; }
+    pos++; renderReplay();
+  }, 700);
+};
+renderReplay();
+</script>
+</body>
+</html>

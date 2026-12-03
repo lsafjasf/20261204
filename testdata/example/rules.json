@@ -1,0 +1,20 @@
+[
+  {
+    "keywords": ["没有移除"],
+    "claimKeywords": ["移除"],
+    "verdict": "refuted",
+    "reason": "片段明确说明对象没有移除，与“被移除”的主张直接矛盾"
+  },
+  {
+    "keywords": ["分代", "实验"],
+    "claimKeywords": ["分代"],
+    "verdict": "partial",
+    "reason": "片段显示分代能力仅为实验性支持，并非完整默认能力"
+  },
+  {
+    "keywords": ["默认关闭"],
+    "claimKeywords": ["默认启用"],
+    "verdict": "partial",
+    "reason": "片段显示能力默认关闭，主张声称默认启用，只覆盖部分事实"
+  }
+]
