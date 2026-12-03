@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>跨语言检索演示</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --border: #d9dee7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --ok: #065f46;
+      --ok-bg: #d1fae5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 20px 28px;
+      background: #111827;
+      color: #fff;
+    }
+    header h1 { margin: 0 0 4px; font-size: 20px; }
+    header .meta { color: #9ca3af; font-size: 13px; }
+    main {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px 48px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 15px; }
+    label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+    textarea, input, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .row > div { flex: 1; min-width: 160px; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font: inherit;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    button.secondary { background: #4b5563; }
+    button.small { padding: 4px 10px; font-size: 12px; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #e5e7eb;
+    }
+    .badge.locked { background: var(--ok-bg); color: var(--ok); }
+    .badge.glossary { background: #dbeafe; color: #1d4ed8; }
+    .badge.lowconf { background: var(--warn-bg); color: var(--warn); }
+    .badge.conflict { background: var(--danger-bg); color: var(--danger); }
+    .panel-warn { background: var(--warn-bg); border: 1px solid #fcd34d; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+    .panel-danger { background: var(--danger-bg); border: 1px solid #fca5a5; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+    .result { border-top: 1px solid var(--border); padding: 12px 0; }
+    .result:first-of-type { border-top: 0; }
+    .result h3 { margin: 0 0 4px; font-size: 14px; }
+    .result .src { font-size: 12px; color: var(--muted); word-break: break-all; }
+    .result p { margin: 6px 0; font-size: 13px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .chip { font-size: 12px; background: #f3f4f6; border-radius: 6px; padding: 2px 7px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .history-item {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--border);
+    }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>跨语言检索</h1>
+    <div class="meta">
+      问题语言 / 文档语言 / 术语表分离 · 翻译改写仅用于召回 · 引用始终指向原文 ·
+      术语表版本 <span id="glossary-version">加载中…</span>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="card">
+        <h2>1. 提问与检索</h2>
+        <label for="query">问题（任意支持的语言，留空语言则自动检测）</label>
+        <textarea id="query" placeholder="例如：container 的延迟如何优化？"></textarea>
+        <div class="row" style="margin-top:10px">
+          <div>
+            <label for="language">问题语言（可选）</label>
+            <select id="language">
+              <option value="">自动检测</option>
+            </select>
+          </div>
+          <div>
+            <label for="targets">召回目标文档语言（可多选，留空为全部）</label>
+            <input id="targets" placeholder="例如：en,zh,ja">
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <button id="btn-search">检索</button>
+          <button id="btn-rerun" class="secondary" disabled>重跑当前查询（应用最新锁定）</button>
+        </div>
+        <p class="muted" id="detect-hint" style="margin-top:8px"></p>
+      </div>
+
+      <div class="card" id="alerts-card" hidden>
+        <h2>2. 需要关注的翻译信号（分开展示）</h2>
+        <div id="alerts"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. 翻译改写（仅用于召回，不作为引用内容）</h2>
+        <div id="rewrite" class="muted">尚未检索。</div>
+      </div>
+
+      <div class="card">
+        <h2>4. 检索结果（原文引用）</h2>
+        <div id="results" class="muted">尚未检索。</div>
+      </div>
+
+      <div class="card">
+        <h2>查询历史</h2>
+        <div id="history" class="muted">暂无。</div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>术语冲突（术语表内多候选）</h2>
+        <div id="conflicts" class="muted">加载中…</div>
+      </div>
+
+      <div class="card">
+        <h2>锁定译法（含术语版本）</h2>
+        <div class="stack">
+          <div>
+            <label>术语</label>
+            <input id="lock-term" placeholder="container">
+          </div>
+          <div class="row">
+            <div>
+              <label>源语言</label>
+              <input id="lock-source" placeholder="en">
+            </div>
+            <div>
+              <label>目标语言</label>
+              <input id="lock-target" placeholder="zh">
+            </div>
+          </div>
+          <div>
+            <label>锁定译法</label>
+            <input id="lock-text" placeholder="容器">
+          </div>
+          <button id="btn-lock">锁定并保存到 JSON</button>
+        </div>
+        <div id="locks" style="margin-top:14px"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
