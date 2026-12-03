@@ -1,0 +1,20 @@
+{
+  "fallback": "已收到你的请求，处理完成。",
+  "responses": [
+    {
+      "model": "chat-model",
+      "purpose": "general",
+      "content": "已为你登记。回拨电话 13812345678，或发送邮件至 alice@example.com。身份证号 11010119900307123X 已存档。"
+    },
+    {
+      "model": "medical-model",
+      "purpose": "medical",
+      "content": "复诊提醒：请联系手机号 13998765432。病历号 MRN-88421，备用邮箱 patient@clinic.org，银行卡 6222021234567890123 请勿在消息中提供。"
+    },
+    {
+      "model": "*",
+      "purpose": "*",
+      "content": "通用应答：如需帮助请致电 13700001111。"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "medical-chat",
+    "version": 2,
+    "models": ["medical-model", "*"],
+    "purposes": ["medical"],
+    "priority": 100,
+    "updatedAt": "2026-12-01T09:00:00Z",
+    "fields": [
+      { "fieldPath": "user.phone", "mode": "partial", "required": true },
+      { "fieldPath": "user.idCard", "mode": "block", "required": false },
+      { "fieldPath": "user.email", "mode": "hash", "required": false },
+      { "fieldPath": "patient.mrn", "mode": "redact", "required": true, "allowEmpty": true }
+    ],
+    "patterns": [
+      { "name": "idCard", "regex": "\\b[1-9]\\d{5}(?:19|20)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{3}[0-9Xx]\\b", "mode": "block" },
+      { "name": "phone", "regex": "\\b1[3-9]\\d{9}\\b", "mode": "partial" },
+      { "name": "email", "regex": "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}", "mode": "redact" },
+      { "name": "bankCard", "regex": "\\b62\\d{14,17}\\b", "mode": "block" }
+    ]
+  },
+  {
+    "id": "general-chat",
+    "version": 3,
+    "models": ["chat-model", "*"],
+    "purposes": ["general", "*"],
+    "priority": 10,
+    "updatedAt": "2026-12-03T15:30:00Z",
+    "fields": [
+      { "fieldPath": "user.phone", "mode": "partial", "required": true },
+      { "fieldPath": "user.idCard", "mode": "hash", "required": false },
+      { "fieldPath": "user.email", "mode": "partial", "required": false },
+      { "fieldPath": "user.bankCard", "mode": "redact", "required": false }
+    ],
+    "patterns": [
+      { "name": "idCard", "regex": "\\b[1-9]\\d{5}(?:19|20)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{3}[0-9Xx]\\b", "mode": "hash" },
+      { "name": "phone", "regex": "\\b1[3-9]\\d{9}\\b", "mode": "partial" },
+      { "name": "email", "regex": "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}", "mode": "redact" },
+      { "name": "bankCard", "regex": "\\b62\\d{14,17}\\b", "mode": "redact" }
+    ]
+  }
+]

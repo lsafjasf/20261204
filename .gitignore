@@ -1,0 +1,5 @@
+# runtime data (cache JSON files and audit log)
+/data/
+# compiled binaries
+/privacygate
+*.out
