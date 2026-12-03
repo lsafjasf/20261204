@@ -1,0 +1,93 @@
+{
+  "kind": "callers",
+  "description": "本地 mock：调用结构化输出契约 API 的业务方版本及其线上抓包样例（旧契约形态）。",
+  "generated_by": "internal/mockdata",
+  "items": [
+    {
+      "id": "caller-support-portal",
+      "name": "Support Portal BFF",
+      "version": "3.2.0",
+      "language": "go",
+      "team": "support-platform",
+      "updated_at": "2026-10-05",
+      "target_contract": "support-triage@1.0.0",
+      "request_headers": {"X-Contract-Version": "1.0.0", "User-Agent": "support-portal-bff/3.2.0"},
+      "sample": {
+        "ticket_id": "TKT-20261122-0003",
+        "category": "account",
+        "priority": "medium",
+        "summary": "用户无法重置密码，重置邮件未送达",
+        "sentiment": "neutral",
+        "confidence": 0.77,
+        "tags": ["password-reset"],
+        "assignee": "Bob Singh",
+        "estimated_hours": 0.5,
+        "metadata": {"language": "en", "channel": "email"},
+        "created_at": "2026-11-22T02:05:00Z"
+      }
+    },
+    {
+      "id": "caller-mobile-ios",
+      "name": "Mobile iOS Client",
+      "version": "5.1.0",
+      "language": "swift",
+      "team": "mobile",
+      "updated_at": "2026-11-11",
+      "target_contract": "support-triage@1.0.0",
+      "request_headers": {"X-Contract-Version": "1.0.0", "User-Agent": "TriageiOS/5.1.0"},
+      "sample": {
+        "ticket_id": "TKT-20261123-2210",
+        "category": "technical",
+        "priority": "low",
+        "summary": "附件上传偶发失败，重试后成功"
+      }
+    },
+    {
+      "id": "caller-zendesk-bridge",
+      "name": "Zendesk Bridge",
+      "version": "1.9.4",
+      "language": "python",
+      "team": "integrations",
+      "updated_at": "2026-07-21",
+      "target_contract": "support-triage@1.0.0",
+      "request_headers": {"X-Contract-Version": "1.0.0", "User-Agent": "zendesk-bridge/1.9.4"},
+      "sample": {
+        "ticket_id": "ZEN-88412",
+        "category": "billing",
+        "priority": "high",
+        "summary": "Enterprise 套餐发票抬头错误，要求重开",
+        "sentiment": "negative",
+        "confidence": 0.91,
+        "tags": ["invoice", "enterprise"],
+        "assignee": "Claire Dubois",
+        "estimated_hours": 4,
+        "metadata": {"language": "fr", "channel": "phone"},
+        "created_at": "2026-11-23T19:40:00Z"
+      }
+    },
+    {
+      "id": "caller-analytics-v2",
+      "name": "Analytics Warehouse Sync",
+      "version": "2.0.0",
+      "language": "go",
+      "team": "data-platform",
+      "updated_at": "2026-11-28",
+      "target_contract": "support-triage@2.0.0",
+      "request_headers": {"X-Contract-Version": "2.0.0", "User-Agent": "analytics-sync/2.0.0"},
+      "sample": {
+        "case_id": "CASE-20261130-0001",
+        "issue_category": "security",
+        "severity": "P0",
+        "summary": "检测到异常登录尝试与凭据爆破",
+        "locale": "en",
+        "owner": {"id": "sec-oncall-7", "display_name": "Security On-Call"},
+        "channel": "web",
+        "sentiment": "frustrated",
+        "confidence_score": 0.98,
+        "labels": ["brute-force", "auth"],
+        "estimate": {"value": 2, "unit": "hours"},
+        "created_at": "2026-11-30T10:00:00Z"
+      }
+    }
+  ]
+}

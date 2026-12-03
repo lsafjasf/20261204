@@ -1,0 +1,24 @@
+{
+  "id": "support-triage",
+  "version": "1.0.0",
+  "name": "客服工单结构化分诊结果契约 v1",
+  "released_at": "2025-03-12",
+  "description": "旧版结构化输出契约：模型输出客服工单分诊 JSON，供提示词 v1、调用方 v1 与解析器 v1 使用。",
+  "required": ["ticket_id", "category", "priority", "summary"],
+  "fields": [
+    {"name": "ticket_id", "type": "string", "required": true, "description": "工单编号"},
+    {"name": "category", "type": "string", "required": true, "enum": ["billing", "technical", "account", "other"], "description": "问题类别"},
+    {"name": "priority", "type": "string", "required": true, "enum": ["low", "medium", "high", "urgent"], "description": "优先级（自然语言档位）"},
+    {"name": "summary", "type": "string", "required": true, "description": "工单摘要"},
+    {"name": "sentiment", "type": "string", "enum": ["positive", "neutral", "negative"], "description": "客户情绪"},
+    {"name": "confidence", "type": "number", "minimum": 0, "maximum": 1, "description": "模型置信度"},
+    {"name": "tags", "type": "array", "items": {"type": "string"}, "description": "标签列表"},
+    {"name": "assignee", "type": "string", "description": "处理人姓名（纯字符串）"},
+    {"name": "estimated_hours", "type": "number", "minimum": 0, "description": "预计处理时长（小时）"},
+    {"name": "metadata", "type": "object", "required_fields": [], "properties": [
+      {"name": "language", "type": "string", "description": "语言代码，如 en/zh"},
+      {"name": "channel", "type": "string", "enum": ["web", "mobile", "email", "phone"], "description": "接入渠道"}
+    ]},
+    {"name": "created_at", "type": "string", "format": "date-time", "description": "ISO8601 创建时间"}
+  ]
+}

@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>契约迁移页 · support-triage@1.0.0 → support-triage@2.0.0</title>
+<style>
+  :root { --bg:#0f172a; --panel:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --brand:#2563eb; --ok:#15803d; --okbg:#dcfce7; --warn:#b45309; --warnbg:#fef3c7;
+    --bad:#b91c1c; --badbg:#fee2e2; --info:#1d4ed8; --infobg:#dbeafe; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:#f1f5f9; color:var(--ink); }
+  header.hero { background:linear-gradient(120deg,#0f172a,#1e3a8a); color:#fff; padding:28px 32px; }
+  header.hero h1 { margin:0 0 6px; font-size:22px; }
+  header.hero .meta { color:#cbd5e1; font-size:13px; display:flex; flex-wrap:wrap; gap:14px; }
+  .coord { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:rgba(255,255,255,.12);
+    padding:2px 8px; border-radius:6px; }
+  main { max-width:1240px; margin:0 auto; padding:24px 24px 64px; }
+  h2 { font-size:17px; margin:34px 0 12px; padding-left:10px; border-left:4px solid var(--brand); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card .num { font-size:26px; font-weight:700; }
+  .card .lbl { color:var(--muted); font-size:12px; margin-top:2px; }
+  .num.bad { color:var(--bad); } .num.ok { color:var(--ok); } .num.warn { color:var(--warn); } .num.info { color:var(--info); }
+  .banner { border-radius:12px; padding:14px 18px; margin:14px 0; border:1px solid; }
+  .banner.ok { background:var(--okbg); border-color:#86efac; color:var(--ok); }
+  .banner.bad { background:var(--badbg); border-color:#fca5a5; color:var(--bad); }
+  .banner.info { background:var(--infobg); border-color:#93c5fd; color:var(--info); }
+  .banner b { font-size:15px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f8fafc; color:#334155; font-weight:600; white-space:nowrap; position:sticky; top:0; }
+  tr:last-child td { border-bottom:none; }
+  td code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px;
+    background:#f1f5f9; padding:1px 6px; border-radius:5px; word-break:break-all; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:600; white-space:nowrap; }
+  .badge.blocking { background:var(--badbg); color:var(--bad); }
+  .badge.warning { background:var(--warnbg); color:var(--warn); }
+  .badge.ok { background:var(--okbg); color:var(--ok); }
+  .badge.info { background:var(--infobg); color:var(--info); }
+  .badge.gray { background:#e2e8f0; color:#334155; }
+  .table-wrap { max-height:560px; overflow:auto; }
+  .timeline { list-style:none; margin:0; padding:0; }
+  .timeline li { position:relative; padding:0 0 14px 26px; border-left:2px solid var(--line); margin-left:8px; }
+  .timeline li::before { content:""; position:absolute; left:-7px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--brand); border:2px solid #fff; box-shadow:0 0 0 1px var(--line); }
+  .timeline li.fail::before { background:var(--bad); } .timeline li.ok::before { background:var(--ok); }
+  .timeline .t { color:var(--muted); font-size:11px; font-family:ui-monospace,monospace; }
+  .timeline .m { font-weight:600; }
+  .timeline .d { color:var(--muted); font-size:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+  footer { color:var(--muted); font-size:12px; text-align:center; padding:28px 0 0; }
+  .pill-row { display:flex; flex-wrap:wrap; gap:6px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>结构化输出契约迁移页 · 兼容性检测与发布结果</h1>
+  <div class="meta">
+    <span>旧契约 <span class="coord">support-triage@1.0.0</span></span>
+    <span>新契约 <span class="coord">support-triage@2.0.0</span></span>
+    <span>生成时间(UTC) <span class="coord">2026-12-03 17:56:41</span></span>
+    <span>工具链 <span class="coord">go1.24.4</span></span>
+    <span>当前 active <span class="coord">v2.0.0（成功发布实例）；回滚演练实例已恢复 v1.0.0</span></span>
+  </div>
+</header>
+<main>
+  <section class="cards">
+    <div class="card"><div class="num">10</div><div class="lbl">检测对象（提示词/调用方/解析器 3/4/3）</div></div>
+    <div class="card"><div class="num ok">1</div><div class="lbl">原生兼容 v2</div></div>
+    <div class="card"><div class="num info">7</div><div class="lbl">映射适配器后兼容</div></div>
+    <div class="card"><div class="num bad">2</div><div class="lbl">必须升级</div></div>
+    <div class="card"><div class="num bad">112</div><div class="lbl">阻断性失败字段记录</div></div>
+    <div class="card"><div class="num warn">14</div><div class="lbl">不同失败字段路径</div></div>
+  </section>
+
+  
+  <div class="banner ok"><b>发布演练成功：</b>active 指针已切换至 2.0.0；3 个运行中请求绑定原契约 v1 完成；2 个切流后新请求绑定 v2</div>
+  
+  
+  <div class="banner bad"><b>回滚演练（注入迁移后校验失败）：</b>注入的迁移后校验失败：canary 探针 2/2 未通过（模拟 v2 发布后健康检查异常） → 已回滚至 1.0.0，状态 rolled_back。</div>
+  
+
+  <h2>兼容性失败字段（本地 mock 产出 · Go 1.24 encoding/json 校验）</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>阶段</th><th>角色</th><th>对象 / 版本</th><th>失败字段</th><th>错误码</th><th>级别</th><th>实际值</th><th>期望</th><th>映射可解</th><th>说明</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>assignee</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>Alice Chen</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>category</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>billing</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>confidence</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>0.93</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>estimated_hours</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>1.5</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>metadata</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>map[channel:web language:en]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>priority</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>urgent</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>sentiment</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>negative</code></td>
+          <td>satisfied | neutral | frustrated</td>
+          <td><span class="badge ok">是</span></td>
+          <td>value &#34;negative&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>tags</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>[double-charge billing]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>ticket_id</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>TKT-20261120-0091</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>case_id</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>issue_category</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(billing|technical|account|other|security|outage)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>severity</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(P0|P1|P2|P3|blocker)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code><br><span class="mono">v2.1.0</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>assignee</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>王磊</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>category</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>technical</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>confidence</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>0.88</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>estimated_hours</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>3</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>metadata</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>map[channel:mobile language:zh]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>priority</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>high</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>sentiment</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>negative</code></td>
+          <td>satisfied | neutral | frustrated</td>
+          <td><span class="badge ok">是</span></td>
+          <td>value &#34;negative&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>tags</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>[login white-screen]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>ticket_id</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>TKT-20261121-1042</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>case_id</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>issue_category</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(billing|technical|account|other|security|outage)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>severity</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(P0|P1|P2|P3|blocker)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code><br><span class="mono">v1.0.3</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>category</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>outage</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>priority</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>critical</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>sentiment</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>angry</code></td>
+          <td>satisfied | neutral | frustrated</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>value &#34;angry&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>ticket_id</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>TKT-20241201-0007</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>case_id</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>issue_category</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(billing|technical|account|other|security|outage)</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>severity</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(P0|P1|P2|P3|blocker)</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">adapter_residual</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>sentiment</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>angry</code></td>
+          <td>satisfied | neutral | frustrated</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>value &#34;angry&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">adapter_residual</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>severity</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>critical</code></td>
+          <td>P0 | P1 | P2 | P3 | blocker</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>value &#34;critical&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">adapter_residual</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">adapter_residual</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">self_v1_drift</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>category</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>outage</code></td>
+          <td>billing | technical | account | other</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>value &#34;outage&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">self_v1_drift</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>priority</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>critical</code></td>
+          <td>low | medium | high | urgent</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>value &#34;critical&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">self_v1_drift</span></td>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code><br><span class="mono">v0.4.1</span></td>
+          <td><code>sentiment</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>angry</code></td>
+          <td>positive | neutral | negative</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>value &#34;angry&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>assignee</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>Bob Singh</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>category</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>account</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>confidence</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>0.77</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>estimated_hours</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>0.5</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>metadata</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>map[channel:email language:en]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>priority</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>medium</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>tags</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>[password-reset]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>ticket_id</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>TKT-20261122-0003</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>case_id</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>issue_category</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(billing|technical|account|other|security|outage)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>severity</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(P0|P1|P2|P3|blocker)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code><br><span class="mono">v3.2.0</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>category</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>technical</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>priority</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>low</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>ticket_id</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>TKT-20261123-2210</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>case_id</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>issue_category</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(billing|technical|account|other|security|outage)</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>severity</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(P0|P1|P2|P3|blocker)</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">adapter_residual</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">adapter_residual</span></td>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code><br><span class="mono">v5.1.0</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge blocking">否</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>assignee</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>Claire Dubois</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>category</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>billing</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>confidence</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>0.91</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>estimated_hours</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>4</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>metadata</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>map[channel:phone language:fr]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>priority</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>high</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>sentiment</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>negative</code></td>
+          <td>satisfied | neutral | frustrated</td>
+          <td><span class="badge ok">是</span></td>
+          <td>value &#34;negative&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>tags</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>[invoice enterprise]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>ticket_id</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>ZEN-88412</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>case_id</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>issue_category</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(billing|technical|account|other|security|outage)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>severity</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(P0|P1|P2|P3|blocker)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code><br><span class="mono">v1.9.4</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>assignee</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>Dana Park</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>category</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>technical</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>confidence</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>0.95</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>estimated_hours</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>2</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>metadata</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>map[channel:phone language:en]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>priority</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>urgent</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>sentiment</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>negative</code></td>
+          <td>satisfied | neutral | frustrated</td>
+          <td><span class="badge ok">是</span></td>
+          <td>value &#34;negative&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>tags</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>[mq latency prod]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>ticket_id</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>TKT-20261201-0101</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>case_id</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>issue_category</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(billing|technical|account|other|security|outage)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>severity</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(P0|P1|P2|P3|blocker)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code><br><span class="mono">v1.8.2</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>assignee</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>Lin Wei</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>category</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>other</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>confidence</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>0.64</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>metadata</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>map[channel:web language:zh]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>priority</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>medium</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>tags</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>[feature-question export]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>ticket_id</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>TKT-20261201-0102</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>case_id</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>issue_category</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(billing|technical|account|other|security|outage)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>severity</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(P0|P1|P2|P3|blocker)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code><br><span class="mono">v2.3.1</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>assignee</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>Marco Rossi</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>category</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>account</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>confidence</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>0.81</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>estimated_hours</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>6</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>metadata</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>map[channel:web language:it]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>priority</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>high</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>sentiment</code></td>
+          <td><code>enum_value_invalid</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>negative</code></td>
+          <td>satisfied | neutral | frustrated</td>
+          <td><span class="badge ok">是</span></td>
+          <td>value &#34;negative&#34; is not in the contract enum</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>tags</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>[sso login]</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>ticket_id</code></td>
+          <td><code>unknown_field</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>TKT-20261201-0103</code></td>
+          <td>case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary</td>
+          <td><span class="badge ok">是</span></td>
+          <td>field is not declared in target contract (renamed or removed?)</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>case_id</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>issue_category</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(billing|technical|account|other|security|outage)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>severity</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string enum(P0|P1|P2|P3|blocker)</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>locale</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null string</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+        <tr>
+          <td><span class="badge gray">legacy_vs_v2</span></td>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code><br><span class="mono">v0.6.0</span></td>
+          <td><code>owner</code></td>
+          <td><code>missing_required</code></td>
+          <td><span class="badge blocking">blocking</span></td>
+          <td><code>—</code></td>
+          <td>non-null object</td>
+          <td><span class="badge ok">是</span></td>
+          <td>required field is absent or null</td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+  <h2>旧提示词 / 调用方 / 解析器兼容性结论</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>类型</th><th>ID</th><th>名称</th><th>版本</th><th>语言</th><th>目标契约</th><th>结论</th><th>原始失败字段</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td>提示词</td>
+          <td><code>prm-triage-en</code></td>
+          <td>English Support Triage Prompt</td>
+          <td><span class="mono">2.1.0</span></td>
+          <td>—</td>
+          <td><code>support-triage@1.0.0</code></td>
+          <td><span class="badge info">映射后兼容</span></td>
+          <td>14</td>
+        </tr>
+      
+        <tr>
+          <td>提示词</td>
+          <td><code>prm-triage-zh</code></td>
+          <td>中文客服分诊提示词</td>
+          <td><span class="mono">1.0.3</span></td>
+          <td>—</td>
+          <td><code>support-triage@1.0.0</code></td>
+          <td><span class="badge info">映射后兼容</span></td>
+          <td>14</td>
+        </tr>
+      
+        <tr>
+          <td>提示词</td>
+          <td><code>prm-triage-legacy</code></td>
+          <td>Legacy Triage Prompt (2024 few-shot)</td>
+          <td><span class="mono">0.4.1</span></td>
+          <td>—</td>
+          <td><code>support-triage@1.0.0</code></td>
+          <td><span class="badge blocking">必须升级</span></td>
+          <td>9</td>
+        </tr>
+      
+        <tr>
+          <td>调用方</td>
+          <td><code>caller-support-portal</code></td>
+          <td>Support Portal BFF</td>
+          <td><span class="mono">3.2.0</span></td>
+          <td>go</td>
+          <td><code>support-triage@1.0.0</code></td>
+          <td><span class="badge info">映射后兼容</span></td>
+          <td>13</td>
+        </tr>
+      
+        <tr>
+          <td>调用方</td>
+          <td><code>caller-mobile-ios</code></td>
+          <td>Mobile iOS Client</td>
+          <td><span class="mono">5.1.0</span></td>
+          <td>swift</td>
+          <td><code>support-triage@1.0.0</code></td>
+          <td><span class="badge blocking">必须升级</span></td>
+          <td>8</td>
+        </tr>
+      
+        <tr>
+          <td>调用方</td>
+          <td><code>caller-zendesk-bridge</code></td>
+          <td>Zendesk Bridge</td>
+          <td><span class="mono">1.9.4</span></td>
+          <td>python</td>
+          <td><code>support-triage@1.0.0</code></td>
+          <td><span class="badge info">映射后兼容</span></td>
+          <td>14</td>
+        </tr>
+      
+        <tr>
+          <td>调用方</td>
+          <td><code>caller-analytics-v2</code></td>
+          <td>Analytics Warehouse Sync</td>
+          <td><span class="mono">2.0.0</span></td>
+          <td>go</td>
+          <td><code>support-triage@2.0.0</code></td>
+          <td><span class="badge ok">原生兼容</span></td>
+          <td>0</td>
+        </tr>
+      
+        <tr>
+          <td>解析器</td>
+          <td><code>parser-go-triage</code></td>
+          <td>Go Triage Parser</td>
+          <td><span class="mono">1.8.2</span></td>
+          <td>go</td>
+          <td><code>support-triage@1.0.0</code></td>
+          <td><span class="badge info">映射后兼容</span></td>
+          <td>14</td>
+        </tr>
+      
+        <tr>
+          <td>解析器</td>
+          <td><code>parser-ts-triage</code></td>
+          <td>TypeScript Triage Parser</td>
+          <td><span class="mono">2.3.1</span></td>
+          <td>typescript</td>
+          <td><code>support-triage@1.0.0</code></td>
+          <td><span class="badge info">映射后兼容</span></td>
+          <td>12</td>
+        </tr>
+      
+        <tr>
+          <td>解析器</td>
+          <td><code>parser-py-triage</code></td>
+          <td>Python Triage Parser</td>
+          <td><span class="mono">0.6.0</span></td>
+          <td>python</td>
+          <td><code>support-triage@1.0.0</code></td>
+          <td><span class="badge info">映射后兼容</span></td>
+          <td>14</td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+
+  <h2>字段映射报告（发布前生成）</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>v1 字段</th><th>v2 字段</th><th>转换方式</th><th>破坏性</th><th>状态</th><th>说明</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td>1</td>
+          <td><code>ticket_id</code></td>
+          <td><code>case_id</code></td>
+          <td><span class="badge info">rename</span></td>
+          <td><span class="badge blocking">是</span></td>
+          <td>mapped</td>
+          <td>字段更名，旧键在 v2 严格解码下为 unknown field</td>
+        </tr>
+      
+        <tr>
+          <td>2</td>
+          <td><code>category</code></td>
+          <td><code>issue_category</code></td>
+          <td><span class="badge info">rename</span></td>
+          <td><span class="badge blocking">是</span></td>
+          <td>mapped</td>
+          <td>字段更名；枚举仅新增 security/outage，旧值全部保留</td>
+        </tr>
+      
+        <tr>
+          <td>3</td>
+          <td><code>priority</code></td>
+          <td><code>severity</code></td>
+          <td><span class="badge info">rename_enum_map</span></td>
+          <td><span class="badge blocking">是</span></td>
+          <td>mapped</td>
+          <td>更名且枚举整体替换为 P0-P3 代码</td>
+        </tr>
+      
+        <tr>
+          <td>4</td>
+          <td><code>summary</code></td>
+          <td><code>summary</code></td>
+          <td><span class="badge info">identity</span></td>
+          <td><span class="badge ok">否</span></td>
+          <td>mapped</td>
+          <td></td>
+        </tr>
+      
+        <tr>
+          <td>5</td>
+          <td><code>sentiment</code></td>
+          <td><code>sentiment</code></td>
+          <td><span class="badge info">enum_map</span></td>
+          <td><span class="badge blocking">是</span></td>
+          <td>mapped</td>
+          <td>枚举值更名</td>
+        </tr>
+      
+        <tr>
+          <td>6</td>
+          <td><code>confidence</code></td>
+          <td><code>confidence_score</code></td>
+          <td><span class="badge info">rename</span></td>
+          <td><span class="badge ok">否</span></td>
+          <td>mapped</td>
+          <td></td>
+        </tr>
+      
+        <tr>
+          <td>7</td>
+          <td><code>tags</code></td>
+          <td><code>labels</code></td>
+          <td><span class="badge info">rename</span></td>
+          <td><span class="badge ok">否</span></td>
+          <td>mapped</td>
+          <td></td>
+        </tr>
+      
+        <tr>
+          <td>8</td>
+          <td><code>assignee</code></td>
+          <td><code>owner.display_name</code></td>
+          <td><span class="badge info">string_to_owner</span></td>
+          <td><span class="badge blocking">是</span></td>
+          <td>mapped_with_default</td>
+          <td>字符串对象化为 owner；adapter 派生 owner.id=legacy:&lt;name&gt;，调用方需升级提供稳定 ID</td>
+        </tr>
+      
+        <tr>
+          <td>9</td>
+          <td><code>estimated_hours</code></td>
+          <td><code>estimate.value</code></td>
+          <td><span class="badge info">number_to_estimate</span></td>
+          <td><span class="badge ok">否</span></td>
+          <td>mapped</td>
+          <td></td>
+        </tr>
+      
+        <tr>
+          <td>10</td>
+          <td><code>metadata.language</code></td>
+          <td><code>locale</code></td>
+          <td><span class="badge info">lift</span></td>
+          <td><span class="badge blocking">是</span></td>
+          <td>mapped</td>
+          <td>嵌套字段提升为顶层必填项</td>
+        </tr>
+      
+        <tr>
+          <td>11</td>
+          <td><code>metadata.channel</code></td>
+          <td><code>channel</code></td>
+          <td><span class="badge info">lift</span></td>
+          <td><span class="badge ok">否</span></td>
+          <td>mapped</td>
+          <td></td>
+        </tr>
+      
+        <tr>
+          <td>12</td>
+          <td><code>created_at</code></td>
+          <td><code>created_at</code></td>
+          <td><span class="badge info">identity</span></td>
+          <td><span class="badge ok">否</span></td>
+          <td>mapped</td>
+          <td></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+
+  <h2>必填项变更</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>字段坐标</th><th>v1 必填</th><th>v2 必填</th><th>变更</th><th>映射目标</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><code>case_id</code></td>
+          <td>否</td>
+          <td>是</td>
+          <td><span class="badge warning">added_required</span></td>
+          <td>—</td>
+        </tr>
+      
+        <tr>
+          <td><code>category</code></td>
+          <td>是</td>
+          <td>否</td>
+          <td><span class="badge blocking">removed_required</span></td>
+          <td><code>issue_category</code></td>
+        </tr>
+      
+        <tr>
+          <td><code>issue_category</code></td>
+          <td>否</td>
+          <td>是</td>
+          <td><span class="badge warning">added_required</span></td>
+          <td>—</td>
+        </tr>
+      
+        <tr>
+          <td><code>locale</code></td>
+          <td>否</td>
+          <td>是</td>
+          <td><span class="badge warning">added_required</span></td>
+          <td>—</td>
+        </tr>
+      
+        <tr>
+          <td><code>owner</code></td>
+          <td>否</td>
+          <td>是</td>
+          <td><span class="badge warning">added_required</span></td>
+          <td>—</td>
+        </tr>
+      
+        <tr>
+          <td><code>priority</code></td>
+          <td>是</td>
+          <td>否</td>
+          <td><span class="badge blocking">removed_required</span></td>
+          <td><code>severity</code></td>
+        </tr>
+      
+        <tr>
+          <td><code>severity</code></td>
+          <td>否</td>
+          <td>是</td>
+          <td><span class="badge warning">added_required</span></td>
+          <td>—</td>
+        </tr>
+      
+        <tr>
+          <td><code>summary</code></td>
+          <td>是</td>
+          <td>是</td>
+          <td><span class="badge gray">unchanged</span></td>
+          <td><code>summary</code></td>
+        </tr>
+      
+        <tr>
+          <td><code>ticket_id</code></td>
+          <td>是</td>
+          <td>否</td>
+          <td><span class="badge blocking">removed_required</span></td>
+          <td><code>case_id</code></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+
+  <h2>枚举变更</h2>
+  <div class="grid2">
+    
+    <div class="panel" style="padding:14px 16px;">
+      <div style="font-weight:700;margin-bottom:8px;"><code>severity</code></div>
+      <div style="margin-bottom:6px;">v1：<span class="pill-row"><span class="badge gray">low</span><span class="badge gray">medium</span><span class="badge gray">high</span><span class="badge gray">urgent</span></span></div>
+      <div style="margin-bottom:6px;">v2：<span class="pill-row"><span class="badge info">P0</span><span class="badge info">P1</span><span class="badge info">P2</span><span class="badge info">P3</span><span class="badge info">blocker</span></span></div>
+      <div style="margin-bottom:6px;">新增：<span class="pill-row"><span class="badge ok">+ P0</span><span class="badge ok">+ P1</span><span class="badge ok">+ P2</span><span class="badge ok">+ P3</span><span class="badge ok">+ blocker</span></span></div>
+      <div style="margin-bottom:6px;">移除：<span class="pill-row"><span class="badge blocking">- high</span><span class="badge blocking">- low</span><span class="badge blocking">- medium</span><span class="badge blocking">- urgent</span></span></div>
+      <div>更名映射：<code>high → P1</code> &nbsp;<code>low → P3</code> &nbsp;<code>medium → P2</code> &nbsp;<code>urgent → P0</code> &nbsp;</div>
+    </div>
+    
+    <div class="panel" style="padding:14px 16px;">
+      <div style="font-weight:700;margin-bottom:8px;"><code>issue_category</code></div>
+      <div style="margin-bottom:6px;">v1：<span class="pill-row"><span class="badge gray">billing</span><span class="badge gray">technical</span><span class="badge gray">account</span><span class="badge gray">other</span></span></div>
+      <div style="margin-bottom:6px;">v2：<span class="pill-row"><span class="badge info">billing</span><span class="badge info">technical</span><span class="badge info">account</span><span class="badge info">other</span><span class="badge info">security</span><span class="badge info">outage</span></span></div>
+      <div style="margin-bottom:6px;">新增：<span class="pill-row"><span class="badge ok">+ outage</span><span class="badge ok">+ security</span></span></div>
+      
+      
+    </div>
+    
+    <div class="panel" style="padding:14px 16px;">
+      <div style="font-weight:700;margin-bottom:8px;"><code>sentiment</code></div>
+      <div style="margin-bottom:6px;">v1：<span class="pill-row"><span class="badge gray">positive</span><span class="badge gray">neutral</span><span class="badge gray">negative</span></span></div>
+      <div style="margin-bottom:6px;">v2：<span class="pill-row"><span class="badge info">satisfied</span><span class="badge info">neutral</span><span class="badge info">frustrated</span></span></div>
+      <div style="margin-bottom:6px;">新增：<span class="pill-row"><span class="badge ok">+ frustrated</span><span class="badge ok">+ satisfied</span></span></div>
+      <div style="margin-bottom:6px;">移除：<span class="pill-row"><span class="badge blocking">- negative</span><span class="badge blocking">- positive</span></span></div>
+      <div>更名映射：<code>negative → frustrated</code> &nbsp;<code>positive → satisfied</code> &nbsp;</div>
+    </div>
+    
+  </div>
+  <h2>发布执行与运行中请求契约绑定</h2>
+  
+  <div class="grid2">
+    <div class="panel" style="padding:16px;">
+      <div style="font-weight:700;margin-bottom:10px;">✅ 成功迁移时间线（scenario=success，最终 active=2.0.0）</div>
+      <ul class="timeline">
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · detect</div>
+          <div class="m">发布前兼容性检测完成：10 个旧角色（提示词 3 / 调用方 4 / 解析器 3），112 条失败字段记录，2 个对象必须升级</div>
+          <div class="d">Schema 差异与失败字段由本地 mock &#43; Go 1.24 encoding/json 产出；报告已生成</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · report</div>
+          <div class="m">字段映射 / 必填项 / 枚举变更报告与兼容版本 JSON 已落盘</div>
+          <div class="d">report/compat-report.json, report/compat-report.md, artifacts/compat-versions.json</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · registry</div>
+          <div class="m">契约注册表初始化：v1 1.0.0 为 active；v2 2.0.0 已注册待发布</div>
+          <div class="d">注册表持有不可变契约快照，飞行请求在入口绑定版本</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · cutover</div>
+          <div class="m">切流完成：active=2.0.0；3 个在途 v1 请求绑定原契约并完成，2 个切流后新请求绑定 v2</div>
+          <div class="d">运行中的请求不随 active 指针切换而改变契约</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · verify</div>
+          <div class="m">迁移后冒烟校验通过：v2 原生样例与映射适配器样例全部满足 v2 契约，stdlib strict decode 成功</div>
+          <div class="d">2/2 v2 冒烟样例通过 schema 校验</div>
+        </li>
+      
+      </ul>
+    </div>
+    <div class="panel" style="padding:16px;">
+      <div style="font-weight:700;margin-bottom:10px;">🔒 运行中请求绑定原契约（切流前后追踪）</div>
+      <ul class="timeline">
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · baseline · active=1.0.0</div>
+          <div class="m">契约注册表初始 active=1.0.0；模拟 3 个已在运行的 v1 请求</div>
+          
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · flight_begin · FLT-V1-001 · bound=1.0.0 · active=1.0.0</div>
+          <div class="m">请求 FLT-V1-001（旧提示词 prm-triage-en 的产出）进入，绑定契约 1.0.0 快照</div>
+          <div class="d">flight pinned to contract snapshot at entry</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · flight_begin · FLT-V1-002 · bound=1.0.0 · active=1.0.0</div>
+          <div class="m">请求 FLT-V1-002（调用方 caller-support-portal 抓包）进入，绑定契约 1.0.0 快照</div>
+          <div class="d">flight pinned to contract snapshot at entry</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · flight_begin · FLT-V1-003 · bound=1.0.0 · active=1.0.0</div>
+          <div class="m">请求 FLT-V1-003（解析器 parser-go-triage 的输入）进入，绑定契约 1.0.0 快照</div>
+          <div class="d">flight pinned to contract snapshot at entry</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · cutover · active=2.0.0</div>
+          <div class="m">发布 v2：active 指针切换为 2.0.0；新请求走 v2，运行中请求不受影响</div>
+          <div class="d">registry pointer switched; flight bindings are immutable snapshots</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · flight_complete · FLT-V1-001 · bound=1.0.0 · active=2.0.0</div>
+          <div class="m">运行中请求 FLT-V1-001 在 active=v2 下完成，仍按原契约 v1 解析</div>
+          <div class="d">按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · flight_complete · FLT-V1-002 · bound=1.0.0 · active=2.0.0</div>
+          <div class="m">运行中请求 FLT-V1-002 在 active=v2 下完成，仍按原契约 v1 解析</div>
+          <div class="d">按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · flight_complete · FLT-V1-003 · bound=1.0.0 · active=2.0.0</div>
+          <div class="m">运行中请求 FLT-V1-003 在 active=v2 下完成，仍按原契约 v1 解析</div>
+          <div class="d">按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · flight_complete · FLT-V2-001 · bound=2.0.0 · active=2.0.0</div>
+          <div class="m">切流后新请求 FLT-V2-001（调用方 caller-analytics-v2 原生 v2）绑定 v2 并校验通过</div>
+          <div class="d">0 field failures; strict decode ok=true</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · flight_complete · FLT-V2-002 · bound=2.0.0 · active=2.0.0</div>
+          <div class="m">切流后新请求 FLT-V2-002（旧提示词 prm-triage-en 经映射适配器）绑定 v2 并校验通过</div>
+          <div class="d">0 field failures; strict decode ok=true</div>
+        </li>
+      
+        <li class="ok">
+          <div class="t">17:56:41.518 · summary · active=2.0.0</div>
+          <div class="m">演示结束：3 个运行中请求始终绑定 v1 并成功完成；2 个新请求绑定 v2</div>
+          
+        </li>
+      
+      </ul>
+    </div>
+  </div>
+  
+
+  
+  <h2>迁移失败回滚记录</h2>
+  <div class="panel" style="padding:16px;">
+    <div class="banner bad" style="margin-top:0;">
+      注入失败原因：注入的迁移后校验失败：canary 探针 2/2 未通过（模拟 v2 发布后健康检查异常）；回滚时间 2026-12-03 17:56:41；
+      active 指针已恢复为 <span class="coord">1.0.0</span>；状态 <b>rolled_back</b>。
+    </div>
+    <ul class="timeline">
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · detect</div>
+        <div class="m">发布前兼容性检测完成：10 个旧角色（提示词 3 / 调用方 4 / 解析器 3），112 条失败字段记录，2 个对象必须升级</div>
+        <div class="d">Schema 差异与失败字段由本地 mock &#43; Go 1.24 encoding/json 产出；报告已生成</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · report</div>
+        <div class="m">字段映射 / 必填项 / 枚举变更报告与兼容版本 JSON 已落盘</div>
+        <div class="d">report/compat-report.json, report/compat-report.md, artifacts/compat-versions.json</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · registry</div>
+        <div class="m">契约注册表初始化：v1 1.0.0 为 active；v2 2.0.0 已注册待发布</div>
+        <div class="d">注册表持有不可变契约快照，飞行请求在入口绑定版本</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · cutover</div>
+        <div class="m">切流完成：active=2.0.0；3 个在途 v1 请求绑定原契约并完成，2 个切流后新请求绑定 v2</div>
+        <div class="d">运行中的请求不随 active 指针切换而改变契约</div>
+      </li>
+    
+      <li class="fail">
+        <div class="t">17:56:41.518 · verify</div>
+        <div class="m">迁移后校验失败，触发回滚流程</div>
+        <div class="d">注入的迁移后校验失败：canary 探针 2/2 未通过（模拟 v2 发布后健康检查异常）；2/2 v2 冒烟样例通过 schema 校验</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · rollback</div>
+        <div class="m">迁移失败已回滚：active 指针恢复为 1.0.0；在途请求继续按入口绑定的原契约执行，无中断</div>
+        <div class="d">回滚策略=契约指针切换（contract-pointer-switch），无需重建连接</div>
+      </li>
+    
+    </ul>
+    
+    <div style="font-weight:700;margin:14px 0 8px;">回滚演练中的切流与运行中请求绑定追踪</div>
+    <ul class="timeline">
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · baseline · active=1.0.0</div>
+        <div class="m">契约注册表初始 active=1.0.0；模拟 3 个已在运行的 v1 请求</div>
+        
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · flight_begin · FLT-V1-001 · bound=1.0.0 · active=1.0.0</div>
+        <div class="m">请求 FLT-V1-001（旧提示词 prm-triage-en 的产出）进入，绑定契约 1.0.0 快照</div>
+        <div class="d">flight pinned to contract snapshot at entry</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · flight_begin · FLT-V1-002 · bound=1.0.0 · active=1.0.0</div>
+        <div class="m">请求 FLT-V1-002（调用方 caller-support-portal 抓包）进入，绑定契约 1.0.0 快照</div>
+        <div class="d">flight pinned to contract snapshot at entry</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · flight_begin · FLT-V1-003 · bound=1.0.0 · active=1.0.0</div>
+        <div class="m">请求 FLT-V1-003（解析器 parser-go-triage 的输入）进入，绑定契约 1.0.0 快照</div>
+        <div class="d">flight pinned to contract snapshot at entry</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · cutover · active=2.0.0</div>
+        <div class="m">发布 v2：active 指针切换为 2.0.0；新请求走 v2，运行中请求不受影响</div>
+        <div class="d">registry pointer switched; flight bindings are immutable snapshots</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · flight_complete · FLT-V1-001 · bound=1.0.0 · active=2.0.0</div>
+        <div class="m">运行中请求 FLT-V1-001 在 active=v2 下完成，仍按原契约 v1 解析</div>
+        <div class="d">按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · flight_complete · FLT-V1-002 · bound=1.0.0 · active=2.0.0</div>
+        <div class="m">运行中请求 FLT-V1-002 在 active=v2 下完成，仍按原契约 v1 解析</div>
+        <div class="d">按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · flight_complete · FLT-V1-003 · bound=1.0.0 · active=2.0.0</div>
+        <div class="m">运行中请求 FLT-V1-003 在 active=v2 下完成，仍按原契约 v1 解析</div>
+        <div class="d">按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · flight_complete · FLT-V2-001 · bound=2.0.0 · active=2.0.0</div>
+        <div class="m">切流后新请求 FLT-V2-001（调用方 caller-analytics-v2 原生 v2）绑定 v2 并校验通过</div>
+        <div class="d">0 field failures; strict decode ok=true</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · flight_complete · FLT-V2-002 · bound=2.0.0 · active=2.0.0</div>
+        <div class="m">切流后新请求 FLT-V2-002（旧提示词 prm-triage-en 经映射适配器）绑定 v2 并校验通过</div>
+        <div class="d">0 field failures; strict decode ok=true</div>
+      </li>
+    
+      <li class="ok">
+        <div class="t">17:56:41.518 · summary · active=2.0.0</div>
+        <div class="m">演示结束：3 个运行中请求始终绑定 v1 并成功完成；2 个新请求绑定 v2</div>
+        
+      </li>
+    
+    </ul>
+    
+  </div>
+  
+
+  <h2>旧提示词、调用方与解析器版本（已写入 JSON）</h2>
+  <div class="grid2">
+    <div class="panel" style="padding:14px 16px;">
+      <div style="font-weight:700;margin-bottom:8px;">提示词 prompts（3）</div>
+      <table><tbody><tr><td><code>prm-triage-en</code></td><td>English Support Triage Prompt</td><td><span class="badge gray">v2.1.0</span></td><td><code>support-triage@1.0.0</code></td></tr><tr><td><code>prm-triage-zh</code></td><td>中文客服分诊提示词</td><td><span class="badge gray">v1.0.3</span></td><td><code>support-triage@1.0.0</code></td></tr><tr><td><code>prm-triage-legacy</code></td><td>Legacy Triage Prompt (2024 few-shot)</td><td><span class="badge gray">v0.4.1</span></td><td><code>support-triage@1.0.0</code></td></tr></tbody></table>
+    </div>
+    <div class="panel" style="padding:14px 16px;">
+      <div style="font-weight:700;margin-bottom:8px;">调用方 callers（4）</div>
+      <table><tbody><tr><td><code>caller-support-portal</code></td><td>Support Portal BFF</td><td><span class="badge gray">v3.2.0</span></td><td><code>support-triage@1.0.0</code></td></tr><tr><td><code>caller-mobile-ios</code></td><td>Mobile iOS Client</td><td><span class="badge gray">v5.1.0</span></td><td><code>support-triage@1.0.0</code></td></tr><tr><td><code>caller-zendesk-bridge</code></td><td>Zendesk Bridge</td><td><span class="badge gray">v1.9.4</span></td><td><code>support-triage@1.0.0</code></td></tr><tr><td><code>caller-analytics-v2</code></td><td>Analytics Warehouse Sync</td><td><span class="badge gray">v2.0.0</span></td><td><code>support-triage@2.0.0</code></td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="panel" style="padding:14px 16px;margin-top:16px;">
+    <div style="font-weight:700;margin-bottom:8px;">解析器 parsers（3）</div>
+    <table><tbody><tr><td><code>parser-go-triage</code></td><td>Go Triage Parser</td><td>go</td><td><span class="badge gray">v1.8.2</span></td><td><code>support-triage@1.0.0</code></td></tr><tr><td><code>parser-ts-triage</code></td><td>TypeScript Triage Parser</td><td>typescript</td><td><span class="badge gray">v2.3.1</span></td><td><code>support-triage@1.0.0</code></td></tr><tr><td><code>parser-py-triage</code></td><td>Python Triage Parser</td><td>python</td><td><span class="badge gray">v0.6.0</span></td><td><code>support-triage@1.0.0</code></td></tr></tbody></table>
+  </div>
+  <footer>本页面由 <code>contractgate</code> 依据运行结果通过 Go 标准库 <code>html/template</code> 渲染输出；Schema 差异与失败字段均来自本地 mock 与 Go 1.24 标准库契约校验。</footer>
+</main>
+</body>
+</html>

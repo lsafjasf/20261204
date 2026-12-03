@@ -1,0 +1,28 @@
+{
+  "id": "support-triage",
+  "version": "2.0.0",
+  "name": "客服工单结构化分诊结果契约 v2",
+  "released_at": "2026-12-04",
+  "description": "新版结构化输出契约：字段更名、优先级改为 P0-P3 代码、处理人对象化、时长结构化、语言提升为 locale。",
+  "required": ["case_id", "issue_category", "severity", "summary", "locale", "owner"],
+  "fields": [
+    {"name": "case_id", "type": "string", "required": true, "description": "案件编号（原 ticket_id）"},
+    {"name": "issue_category", "type": "string", "required": true, "enum": ["billing", "technical", "account", "other", "security", "outage"], "description": "问题类别，新增 security/outage"},
+    {"name": "severity", "type": "string", "required": true, "enum": ["P0", "P1", "P2", "P3", "blocker"], "description": "严重度代码（原 priority 自然语言档位映射），新增 blocker"},
+    {"name": "summary", "type": "string", "required": true, "description": "案件摘要"},
+    {"name": "locale", "type": "string", "required": true, "description": "语言区域代码（原 metadata.language 提升）"},
+    {"name": "owner", "type": "object", "required_fields": ["id", "display_name"], "description": "负责处理人对象（原 assignee 字符串对象化）", "properties": [
+      {"name": "id", "type": "string", "required": true, "description": "处理人稳定 ID"},
+      {"name": "display_name", "type": "string", "required": true, "description": "处理人显示名"}
+    ]},
+    {"name": "channel", "type": "string", "enum": ["web", "mobile", "email", "phone"], "description": "接入渠道（原 metadata.channel 提升）"},
+    {"name": "sentiment", "type": "string", "enum": ["satisfied", "neutral", "frustrated"], "description": "客户情绪（枚举值更名）"},
+    {"name": "confidence_score", "type": "number", "minimum": 0, "maximum": 1, "description": "模型置信度（原 confidence）"},
+    {"name": "labels", "type": "array", "items": {"type": "string"}, "description": "标签列表（原 tags）"},
+    {"name": "estimate", "type": "object", "required_fields": ["value", "unit"], "description": "预计处理时长结构化（原 estimated_hours）", "properties": [
+      {"name": "value", "type": "number", "minimum": 0, "description": "时长数值"},
+      {"name": "unit", "type": "string", "enum": ["hours", "days"], "description": "时长单位"}
+    ]},
+    {"name": "created_at", "type": "string", "format": "date-time", "description": "ISO8601 创建时间"}
+  ]
+}

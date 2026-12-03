@@ -1,0 +1,69 @@
+{
+  "kind": "prompts",
+  "description": "本地 mock：仍在生产使用的旧版结构化输出提示词及其产出样例（由 mock 生产者按提示词声明的字段生成）。",
+  "generated_by": "internal/mockdata",
+  "items": [
+    {
+      "id": "prm-triage-en",
+      "name": "English Support Triage Prompt",
+      "version": "2.1.0",
+      "owner": "ml-platform",
+      "updated_at": "2026-09-18",
+      "target_contract": "support-triage@1.0.0",
+      "template": "You are a support triage classifier. Return ONLY a JSON object with keys ticket_id, category (billing|technical|account|other), priority (low|medium|high|urgent), summary, sentiment (positive|neutral|negative), confidence, tags, assignee, estimated_hours, metadata.language, metadata.channel, created_at.",
+      "declared_fields": ["ticket_id", "category", "priority", "summary", "sentiment", "confidence", "tags", "assignee", "estimated_hours", "metadata.language", "metadata.channel", "created_at"],
+      "sample": {
+        "ticket_id": "TKT-20261120-0091",
+        "category": "billing",
+        "priority": "urgent",
+        "summary": "Customer charged twice for November subscription",
+        "sentiment": "negative",
+        "confidence": 0.93,
+        "tags": ["double-charge", "billing"],
+        "assignee": "Alice Chen",
+        "estimated_hours": 1.5,
+        "metadata": {"language": "en", "channel": "web"},
+        "created_at": "2026-11-20T08:12:00Z"
+      }
+    },
+    {
+      "id": "prm-triage-zh",
+      "name": "中文客服分诊提示词",
+      "version": "1.0.3",
+      "owner": "cn-support-ml",
+      "updated_at": "2026-08-02",
+      "target_contract": "support-triage@1.0.0",
+      "template": "你是客服工单分诊助手。只输出 JSON，必填字段：ticket_id、category、priority（low|medium|high|urgent）、summary；可选 sentiment、confidence、tags、assignee、estimated_hours、metadata.language、metadata.channel。",
+      "declared_fields": ["ticket_id", "category", "priority", "summary", "sentiment", "confidence", "tags", "assignee", "estimated_hours", "metadata.language", "metadata.channel"],
+      "sample": {
+        "ticket_id": "TKT-20261121-1042",
+        "category": "technical",
+        "priority": "high",
+        "summary": "App 登录后白屏，无法进入工单列表",
+        "sentiment": "negative",
+        "confidence": 0.88,
+        "tags": ["login", "white-screen"],
+        "assignee": "王磊",
+        "estimated_hours": 3,
+        "metadata": {"language": "zh", "channel": "mobile"}
+      }
+    },
+    {
+      "id": "prm-triage-legacy",
+      "name": "Legacy Triage Prompt (2024 few-shot)",
+      "version": "0.4.1",
+      "owner": "deprecated-ml",
+      "updated_at": "2024-11-30",
+      "target_contract": "support-triage@1.0.0",
+      "template": "Classify the ticket and output JSON: ticket_id, category, priority (use critical for outages), summary, sentiment (angry|neutral|happy). Few-shot examples still use priority=critical and sentiment=angry.",
+      "declared_fields": ["ticket_id", "category", "priority", "summary", "sentiment"],
+      "sample": {
+        "ticket_id": "TKT-20241201-0007",
+        "category": "outage",
+        "priority": "critical",
+        "summary": "支付网关全站不可用，大量订单失败",
+        "sentiment": "angry"
+      }
+    }
+  ]
+}

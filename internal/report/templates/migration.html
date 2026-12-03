@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>契约迁移页 · {{.Report.OldContract}} → {{.Report.NewContract}}</title>
+<style>
+  :root { --bg:#0f172a; --panel:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --brand:#2563eb; --ok:#15803d; --okbg:#dcfce7; --warn:#b45309; --warnbg:#fef3c7;
+    --bad:#b91c1c; --badbg:#fee2e2; --info:#1d4ed8; --infobg:#dbeafe; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:#f1f5f9; color:var(--ink); }
+  header.hero { background:linear-gradient(120deg,#0f172a,#1e3a8a); color:#fff; padding:28px 32px; }
+  header.hero h1 { margin:0 0 6px; font-size:22px; }
+  header.hero .meta { color:#cbd5e1; font-size:13px; display:flex; flex-wrap:wrap; gap:14px; }
+  .coord { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:rgba(255,255,255,.12);
+    padding:2px 8px; border-radius:6px; }
+  main { max-width:1240px; margin:0 auto; padding:24px 24px 64px; }
+  h2 { font-size:17px; margin:34px 0 12px; padding-left:10px; border-left:4px solid var(--brand); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card .num { font-size:26px; font-weight:700; }
+  .card .lbl { color:var(--muted); font-size:12px; margin-top:2px; }
+  .num.bad { color:var(--bad); } .num.ok { color:var(--ok); } .num.warn { color:var(--warn); } .num.info { color:var(--info); }
+  .banner { border-radius:12px; padding:14px 18px; margin:14px 0; border:1px solid; }
+  .banner.ok { background:var(--okbg); border-color:#86efac; color:var(--ok); }
+  .banner.bad { background:var(--badbg); border-color:#fca5a5; color:var(--bad); }
+  .banner.info { background:var(--infobg); border-color:#93c5fd; color:var(--info); }
+  .banner b { font-size:15px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f8fafc; color:#334155; font-weight:600; white-space:nowrap; position:sticky; top:0; }
+  tr:last-child td { border-bottom:none; }
+  td code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px;
+    background:#f1f5f9; padding:1px 6px; border-radius:5px; word-break:break-all; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:600; white-space:nowrap; }
+  .badge.blocking { background:var(--badbg); color:var(--bad); }
+  .badge.warning { background:var(--warnbg); color:var(--warn); }
+  .badge.ok { background:var(--okbg); color:var(--ok); }
+  .badge.info { background:var(--infobg); color:var(--info); }
+  .badge.gray { background:#e2e8f0; color:#334155; }
+  .table-wrap { max-height:560px; overflow:auto; }
+  .timeline { list-style:none; margin:0; padding:0; }
+  .timeline li { position:relative; padding:0 0 14px 26px; border-left:2px solid var(--line); margin-left:8px; }
+  .timeline li::before { content:""; position:absolute; left:-7px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--brand); border:2px solid #fff; box-shadow:0 0 0 1px var(--line); }
+  .timeline li.fail::before { background:var(--bad); } .timeline li.ok::before { background:var(--ok); }
+  .timeline .t { color:var(--muted); font-size:11px; font-family:ui-monospace,monospace; }
+  .timeline .m { font-weight:600; }
+  .timeline .d { color:var(--muted); font-size:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+  footer { color:var(--muted); font-size:12px; text-align:center; padding:28px 0 0; }
+  .pill-row { display:flex; flex-wrap:wrap; gap:6px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>结构化输出契约迁移页 · 兼容性检测与发布结果</h1>
+  <div class="meta">
+    <span>旧契约 <span class="coord">{{.Report.OldContract}}</span></span>
+    <span>新契约 <span class="coord">{{.Report.NewContract}}</span></span>
+    <span>生成时间(UTC) <span class="coord">{{.GeneratedAt.Format "2006-01-02 15:04:05"}}</span></span>
+    <span>工具链 <span class="coord">{{.Toolchain}}</span></span>
+    <span>当前 active <span class="coord">{{.ActiveNow}}</span></span>
+  </div>
+</header>
+<main>
+  <section class="cards">
+    <div class="card"><div class="num">{{.Report.Summary.ActorsTotal}}</div><div class="lbl">检测对象（提示词/调用方/解析器 {{.Report.Summary.Prompts}}/{{.Report.Summary.Callers}}/{{.Report.Summary.Parsers}}）</div></div>
+    <div class="card"><div class="num ok">{{.Report.Summary.NativeCompatible}}</div><div class="lbl">原生兼容 v2</div></div>
+    <div class="card"><div class="num info">{{.Report.Summary.MapViaAdapter}}</div><div class="lbl">映射适配器后兼容</div></div>
+    <div class="card"><div class="num bad">{{.Report.Summary.MustUpgrade}}</div><div class="lbl">必须升级</div></div>
+    <div class="card"><div class="num bad">{{.Report.Summary.BlockingFields}}</div><div class="lbl">阻断性失败字段记录</div></div>
+    <div class="card"><div class="num warn">{{.Report.Summary.FailureFields}}</div><div class="lbl">不同失败字段路径</div></div>
+  </section>
+
+  {{if .Success}}
+  <div class="banner ok"><b>发布演练成功：</b>active 指针已切换至 {{.Success.ActiveContract}}；{{.Success.FlightSummary}}</div>
+  {{end}}
+  {{if .Rollback}}
+  <div class="banner bad"><b>回滚演练（注入迁移后校验失败）：</b>{{.Rollback.Rollback.Reason}} → 已回滚至 {{.Rollback.Rollback.RestoredActive}}，状态 {{.Rollback.Status}}。</div>
+  {{end}}
+
+  <h2>兼容性失败字段（本地 mock 产出 · Go 1.24 encoding/json 校验）</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>阶段</th><th>角色</th><th>对象 / 版本</th><th>失败字段</th><th>错误码</th><th>级别</th><th>实际值</th><th>期望</th><th>映射可解</th><th>说明</th></tr></thead>
+      <tbody>
+      {{range .AllFindings}}
+        <tr>
+          <td><span class="badge gray">{{.Stage}}</span></td>
+          <td>{{kindCN .ActorKind}}</td>
+          <td><code>{{.ActorID}}</code><br><span class="mono">v{{.ActorVersion}}</span></td>
+          <td><code>{{.FieldPath}}</code></td>
+          <td><code>{{.Code}}</code></td>
+          <td><span class="badge {{.Severity}}">{{.Severity}}</span></td>
+          <td><code>{{actualText .Actual}}</code></td>
+          <td>{{.Expected}}</td>
+          <td>{{if .ResolvedByMap}}<span class="badge ok">是</span>{{else}}<span class="badge blocking">否</span>{{end}}</td>
+          <td>{{.Message}}</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="10">未发现兼容性失败字段。</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+  <h2>旧提示词 / 调用方 / 解析器兼容性结论</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>类型</th><th>ID</th><th>名称</th><th>版本</th><th>语言</th><th>目标契约</th><th>结论</th><th>原始失败字段</th></tr></thead>
+      <tbody>
+      {{range .Report.Actors}}
+        <tr>
+          <td>{{kindCN .Kind}}</td>
+          <td><code>{{.ID}}</code></td>
+          <td>{{.Name}}</td>
+          <td><span class="mono">{{.Version}}</span></td>
+          <td>{{if .Language}}{{.Language}}{{else}}—{{end}}</td>
+          <td><code>{{.TargetContract}}</code></td>
+          <td><span class="badge {{if eq .Decision "native_compatible"}}ok{{else if eq .Decision "map_via_adapter"}}info{{else}}blocking{{end}}">{{decisionCN .Decision}}</span></td>
+          <td>{{.FailureCount}}</td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>字段映射报告（发布前生成）</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>v1 字段</th><th>v2 字段</th><th>转换方式</th><th>破坏性</th><th>状态</th><th>说明</th></tr></thead>
+      <tbody>
+      {{range $i, $e := .Report.Mapping.Entries}}
+        <tr>
+          <td>{{add $i 1}}</td>
+          <td><code>{{$e.From}}</code></td>
+          <td><code>{{$e.To}}</code></td>
+          <td><span class="badge info">{{$e.Transform}}</span></td>
+          <td>{{if $e.Breaking}}<span class="badge blocking">是</span>{{else}}<span class="badge ok">否</span>{{end}}</td>
+          <td>{{$e.Status}}</td>
+          <td>{{$e.Note}}</td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>必填项变更</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>字段坐标</th><th>v1 必填</th><th>v2 必填</th><th>变更</th><th>映射目标</th></tr></thead>
+      <tbody>
+      {{range .Report.Diff.RequiredChanges}}
+        <tr>
+          <td><code>{{.Field}}</code></td>
+          <td>{{yesNo .V1Required}}</td>
+          <td>{{yesNo .V2Required}}</td>
+          <td><span class="badge {{if eq .Change "added_required"}}warning{{else if eq .Change "removed_required"}}blocking{{else}}gray{{end}}">{{.Change}}</span></td>
+          <td>{{if .MappedTo}}<code>{{.MappedTo}}</code>{{else}}—{{end}}</td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>枚举变更</h2>
+  <div class="grid2">
+    {{range .Report.Diff.EnumChanges}}
+    <div class="panel" style="padding:14px 16px;">
+      <div style="font-weight:700;margin-bottom:8px;"><code>{{.FieldPath}}</code></div>
+      <div style="margin-bottom:6px;">v1：<span class="pill-row">{{range .From}}<span class="badge gray">{{.}}</span>{{end}}</span></div>
+      <div style="margin-bottom:6px;">v2：<span class="pill-row">{{range .To}}<span class="badge info">{{.}}</span>{{end}}</span></div>
+      {{if .Added}}<div style="margin-bottom:6px;">新增：<span class="pill-row">{{range .Added}}<span class="badge ok">+ {{.}}</span>{{end}}</span></div>{{end}}
+      {{if .Removed}}<div style="margin-bottom:6px;">移除：<span class="pill-row">{{range .Removed}}<span class="badge blocking">- {{.}}</span>{{end}}</span></div>{{end}}
+      {{if .Renamed}}<div>更名映射：{{range .Renamed}}<code>{{.From}} → {{.To}}</code> &nbsp;{{end}}</div>{{end}}
+    </div>
+    {{end}}
+  </div>
+  <h2>发布执行与运行中请求契约绑定</h2>
+  {{if .Success}}
+  <div class="grid2">
+    <div class="panel" style="padding:16px;">
+      <div style="font-weight:700;margin-bottom:10px;">✅ 成功迁移时间线（scenario={{.Success.Scenario}}，最终 active={{.Success.ActiveContract}}）</div>
+      <ul class="timeline">
+      {{range .Success.Steps}}
+        <li class="{{if not .OK}}fail{{else}}ok{{end}}">
+          <div class="t">{{.At}} · {{.Phase}}</div>
+          <div class="m">{{.Message}}</div>
+          {{if .Detail}}<div class="d">{{.Detail}}</div>{{end}}
+        </li>
+      {{end}}
+      </ul>
+    </div>
+    <div class="panel" style="padding:16px;">
+      <div style="font-weight:700;margin-bottom:10px;">🔒 运行中请求绑定原契约（切流前后追踪）</div>
+      <ul class="timeline">
+      {{range .Success.FlightEvents}}
+        <li class="{{if not .OK}}fail{{else}}ok{{end}}">
+          <div class="t">{{.At}} · {{.Phase}}{{if .FlightID}} · {{.FlightID}}{{end}}{{if .BoundVersion}} · bound={{.BoundVersion}}{{end}}{{if .ActiveVersion}} · active={{.ActiveVersion}}{{end}}</div>
+          <div class="m">{{.Message}}</div>
+          {{if .Detail}}<div class="d">{{.Detail}}</div>{{end}}
+        </li>
+      {{else}}
+        <li><div class="m">本次运行未包含飞行追踪。</div></li>
+      {{end}}
+      </ul>
+    </div>
+  </div>
+  {{else if not .Rollback}}
+  <div class="banner info">尚未执行迁移；运行 <code>contractgate demo</code> 生成发布与回滚演练结果。</div>
+  {{end}}
+
+  {{if .Rollback}}
+  <h2>迁移失败回滚记录</h2>
+  <div class="panel" style="padding:16px;">
+    <div class="banner bad" style="margin-top:0;">
+      注入失败原因：{{.Rollback.Rollback.Reason}}；回滚时间 {{.Rollback.Rollback.At.Format "2006-01-02 15:04:05"}}；
+      active 指针已恢复为 <span class="coord">{{.Rollback.Rollback.RestoredActive}}</span>；状态 <b>{{.Rollback.Status}}</b>。
+    </div>
+    <ul class="timeline">
+    {{range .Rollback.Steps}}
+      <li class="{{if not .OK}}fail{{else}}ok{{end}}">
+        <div class="t">{{.At}} · {{.Phase}}</div>
+        <div class="m">{{.Message}}</div>
+        {{if .Detail}}<div class="d">{{.Detail}}</div>{{end}}
+      </li>
+    {{end}}
+    </ul>
+    {{if .Rollback.FlightEvents}}
+    <div style="font-weight:700;margin:14px 0 8px;">回滚演练中的切流与运行中请求绑定追踪</div>
+    <ul class="timeline">
+    {{range .Rollback.FlightEvents}}
+      <li class="{{if not .OK}}fail{{else}}ok{{end}}">
+        <div class="t">{{.At}} · {{.Phase}}{{if .FlightID}} · {{.FlightID}}{{end}}{{if .BoundVersion}} · bound={{.BoundVersion}}{{end}}{{if .ActiveVersion}} · active={{.ActiveVersion}}{{end}}</div>
+        <div class="m">{{.Message}}</div>
+        {{if .Detail}}<div class="d">{{.Detail}}</div>{{end}}
+      </li>
+    {{end}}
+    </ul>
+    {{end}}
+  </div>
+  {{end}}
+
+  <h2>旧提示词、调用方与解析器版本（已写入 JSON）</h2>
+  <div class="grid2">
+    <div class="panel" style="padding:14px 16px;">
+      <div style="font-weight:700;margin-bottom:8px;">提示词 prompts（{{len .Report.Versions.Prompts}}）</div>
+      <table><tbody>{{range .Report.Versions.Prompts}}<tr><td><code>{{.ID}}</code></td><td>{{.Name}}</td><td><span class="badge gray">v{{.Version}}</span></td><td><code>{{.TargetContract}}</code></td></tr>{{end}}</tbody></table>
+    </div>
+    <div class="panel" style="padding:14px 16px;">
+      <div style="font-weight:700;margin-bottom:8px;">调用方 callers（{{len .Report.Versions.Callers}}）</div>
+      <table><tbody>{{range .Report.Versions.Callers}}<tr><td><code>{{.ID}}</code></td><td>{{.Name}}</td><td><span class="badge gray">v{{.Version}}</span></td><td><code>{{.TargetContract}}</code></td></tr>{{end}}</tbody></table>
+    </div>
+  </div>
+  <div class="panel" style="padding:14px 16px;margin-top:16px;">
+    <div style="font-weight:700;margin-bottom:8px;">解析器 parsers（{{len .Report.Versions.Parsers}}）</div>
+    <table><tbody>{{range .Report.Versions.Parsers}}<tr><td><code>{{.ID}}</code></td><td>{{.Name}}</td><td>{{.Language}}</td><td><span class="badge gray">v{{.Version}}</span></td><td><code>{{.TargetContract}}</code></td></tr>{{end}}</tbody></table>
+  </div>
+  <footer>本页面由 <code>contractgate</code> 依据运行结果通过 Go 标准库 <code>html/template</code> 渲染输出；Schema 差异与失败字段均来自本地 mock 与 Go 1.24 标准库契约校验。</footer>
+</main>
+</body>
+</html>

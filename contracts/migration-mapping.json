@@ -1,0 +1,28 @@
+{
+  "id": "support-triage-migration",
+  "from_contract": "support-triage@1.0.0",
+  "to_contract": "support-triage@2.0.0",
+  "adapter": "internal/mapping",
+  "entries": [
+    {"id": "map-ticket-id", "from": "ticket_id", "to": "case_id", "transform": "rename", "status": "mapped", "breaking": true, "note": "字段更名，旧键在 v2 严格解码下为 unknown field"},
+    {"id": "map-category", "from": "category", "to": "issue_category", "transform": "rename", "status": "mapped", "breaking": true, "note": "字段更名；枚举仅新增 security/outage，旧值全部保留"},
+    {"id": "map-priority", "from": "priority", "to": "severity", "transform": "rename_enum_map", "status": "mapped", "breaking": true, "enum_map": {"low": "P3", "medium": "P2", "high": "P1", "urgent": "P0"}, "note": "更名且枚举整体替换为 P0-P3 代码"},
+    {"id": "map-summary", "from": "summary", "to": "summary", "transform": "identity", "status": "mapped", "breaking": false},
+    {"id": "map-sentiment", "from": "sentiment", "to": "sentiment", "transform": "enum_map", "status": "mapped", "breaking": true, "enum_map": {"positive": "satisfied", "neutral": "neutral", "negative": "frustrated"}, "note": "枚举值更名"},
+    {"id": "map-confidence", "from": "confidence", "to": "confidence_score", "transform": "rename", "status": "mapped", "breaking": false},
+    {"id": "map-tags", "from": "tags", "to": "labels", "transform": "rename", "status": "mapped", "breaking": false},
+    {"id": "map-assignee", "from": "assignee", "to": "owner.display_name", "transform": "string_to_owner", "status": "mapped_with_default", "breaking": true, "defaults": {"owner.id": "legacy:<assignee>"}, "note": "字符串对象化为 owner；adapter 派生 owner.id=legacy:<name>，调用方需升级提供稳定 ID"},
+    {"id": "map-hours", "from": "estimated_hours", "to": "estimate.value", "transform": "number_to_estimate", "status": "mapped", "breaking": false, "fixed": {"estimate.unit": "hours"}},
+    {"id": "map-language", "from": "metadata.language", "to": "locale", "transform": "lift", "status": "mapped", "breaking": true, "note": "嵌套字段提升为顶层必填项"},
+    {"id": "map-channel", "from": "metadata.channel", "to": "channel", "transform": "lift", "status": "mapped", "breaking": false},
+    {"id": "map-created-at", "from": "created_at", "to": "created_at", "transform": "identity", "status": "mapped", "breaking": false}
+  ],
+  "unmappable_enum_values": {
+    "priority": ["critical"],
+    "sentiment": ["angry"]
+  },
+  "rollback": {
+    "strategy": "contract-pointer-switch",
+    "description": "契约注册表在 v1/v2 间切换 active 指针；运行中请求在进入时绑定具体契约版本快照，切流不影响已绑定请求。"
+  }
+}

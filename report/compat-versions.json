@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-03T17:56:41.516543668Z",
+  "toolchain": "go1.24 stdlib (build with /home/hj/go124/go/bin/go)",
+  "contract": {
+    "id": "support-triage",
+    "old_version": "1.0.0",
+    "new_version": "2.0.0",
+    "old_coordinate": "support-triage@1.0.0",
+    "new_coordinate": "support-triage@2.0.0"
+  },
+  "prompts": [
+    {
+      "id": "prm-triage-en",
+      "name": "English Support Triage Prompt",
+      "kind": "prompt",
+      "version": "2.1.0",
+      "owner": "ml-platform",
+      "target_contract": "support-triage@1.0.0",
+      "updated_at": "2026-09-18"
+    },
+    {
+      "id": "prm-triage-zh",
+      "name": "中文客服分诊提示词",
+      "kind": "prompt",
+      "version": "1.0.3",
+      "owner": "cn-support-ml",
+      "target_contract": "support-triage@1.0.0",
+      "updated_at": "2026-08-02"
+    },
+    {
+      "id": "prm-triage-legacy",
+      "name": "Legacy Triage Prompt (2024 few-shot)",
+      "kind": "prompt",
+      "version": "0.4.1",
+      "owner": "deprecated-ml",
+      "target_contract": "support-triage@1.0.0",
+      "updated_at": "2024-11-30"
+    }
+  ],
+  "callers": [
+    {
+      "id": "caller-support-portal",
+      "name": "Support Portal BFF",
+      "kind": "caller",
+      "version": "3.2.0",
+      "language": "go",
+      "team": "support-platform",
+      "target_contract": "support-triage@1.0.0",
+      "updated_at": "2026-10-05"
+    },
+    {
+      "id": "caller-mobile-ios",
+      "name": "Mobile iOS Client",
+      "kind": "caller",
+      "version": "5.1.0",
+      "language": "swift",
+      "team": "mobile",
+      "target_contract": "support-triage@1.0.0",
+      "updated_at": "2026-11-11"
+    },
+    {
+      "id": "caller-zendesk-bridge",
+      "name": "Zendesk Bridge",
+      "kind": "caller",
+      "version": "1.9.4",
+      "language": "python",
+      "team": "integrations",
+      "target_contract": "support-triage@1.0.0",
+      "updated_at": "2026-07-21"
+    },
+    {
+      "id": "caller-analytics-v2",
+      "name": "Analytics Warehouse Sync",
+      "kind": "caller",
+      "version": "2.0.0",
+      "language": "go",
+      "team": "data-platform",
+      "target_contract": "support-triage@2.0.0",
+      "updated_at": "2026-11-28"
+    }
+  ],
+  "parsers": [
+    {
+      "id": "parser-go-triage",
+      "name": "Go Triage Parser",
+      "kind": "parser",
+      "version": "1.8.2",
+      "language": "go",
+      "team": "support-platform",
+      "target_contract": "support-triage@1.0.0",
+      "updated_at": "2026-10-12"
+    },
+    {
+      "id": "parser-ts-triage",
+      "name": "TypeScript Triage Parser",
+      "kind": "parser",
+      "version": "2.3.1",
+      "language": "typescript",
+      "team": "web-frontend",
+      "target_contract": "support-triage@1.0.0",
+      "updated_at": "2026-11-02"
+    },
+    {
+      "id": "parser-py-triage",
+      "name": "Python Triage Parser",
+      "kind": "parser",
+      "version": "0.6.0",
+      "language": "python",
+      "team": "data-ml",
+      "target_contract": "support-triage@1.0.0",
+      "updated_at": "2026-05-19"
+    }
+  ],
+  "counts": {
+    "callers": 4,
+    "parsers": 3,
+    "prompts": 3,
+    "total": 10
+  }
+}

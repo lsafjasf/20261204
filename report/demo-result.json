@@ -1,0 +1,4242 @@
+{
+  "generated_at": "2026-12-03T17:56:41.52094703Z",
+  "paths": {
+    "report_json": "report/compat-report.json",
+    "report_markdown": "report/compat-report.md",
+    "versions_json": "report/compat-versions.json",
+    "artifacts_versions_json": "artifacts/compat-versions.json",
+    "page_html": "report/migration.html",
+    "state_json": "report/migration-state.json",
+    "rollback_state_json": "report/migration-state-rollback.json"
+  },
+  "report": {
+    "generated_at": "2026-12-03T17:56:41.516505928Z",
+    "toolchain": "go1.24.4",
+    "standard_library": "Go 1.24 standard library: encoding/json, html/template, net/http, sync, os",
+    "root": ".",
+    "old_contract": "support-triage@1.0.0",
+    "new_contract": "support-triage@2.0.0",
+    "schema_diff": {
+      "from_contract": "support-triage@1.0.0",
+      "to_contract": "support-triage@2.0.0",
+      "field_diffs": [
+        {
+          "path": "assignee",
+          "kind": "renamed",
+          "old_type": "string",
+          "new_type": "string",
+          "detail": "renamed to owner.display_name (string_to_owner)"
+        },
+        {
+          "path": "category",
+          "kind": "renamed",
+          "old_type": "string",
+          "new_type": "string",
+          "old_enum": [
+            "billing",
+            "technical",
+            "account",
+            "other"
+          ],
+          "new_enum": [
+            "billing",
+            "technical",
+            "account",
+            "other",
+            "security",
+            "outage"
+          ],
+          "detail": "renamed to issue_category (rename)"
+        },
+        {
+          "path": "confidence",
+          "kind": "renamed",
+          "old_type": "number",
+          "new_type": "number",
+          "detail": "renamed to confidence_score (rename)"
+        },
+        {
+          "path": "estimate",
+          "kind": "added",
+          "new_type": "object",
+          "detail": "new field in contract 2.0.0"
+        },
+        {
+          "path": "estimate.unit",
+          "kind": "added",
+          "new_type": "string",
+          "new_enum": [
+            "hours",
+            "days"
+          ],
+          "detail": "new field in contract 2.0.0"
+        },
+        {
+          "path": "estimated_hours",
+          "kind": "renamed",
+          "old_type": "number",
+          "new_type": "number",
+          "detail": "renamed to estimate.value (number_to_estimate)"
+        },
+        {
+          "path": "issue_category",
+          "kind": "enum_changed",
+          "old_enum": [
+            "billing",
+            "technical",
+            "account",
+            "other"
+          ],
+          "new_enum": [
+            "billing",
+            "technical",
+            "account",
+            "other",
+            "security",
+            "outage"
+          ],
+          "detail": "enum changed across rename with enum map"
+        },
+        {
+          "path": "metadata",
+          "kind": "removed",
+          "old_type": "object",
+          "detail": "field has no counterpart in new contract"
+        },
+        {
+          "path": "metadata.channel",
+          "kind": "renamed",
+          "old_type": "string",
+          "new_type": "string",
+          "old_enum": [
+            "web",
+            "mobile",
+            "email",
+            "phone"
+          ],
+          "new_enum": [
+            "web",
+            "mobile",
+            "email",
+            "phone"
+          ],
+          "detail": "renamed to channel (lift)"
+        },
+        {
+          "path": "metadata.language",
+          "kind": "renamed",
+          "old_type": "string",
+          "new_type": "string",
+          "detail": "renamed to locale (lift)"
+        },
+        {
+          "path": "owner",
+          "kind": "added",
+          "new_type": "object",
+          "detail": "new field in contract 2.0.0"
+        },
+        {
+          "path": "owner.id",
+          "kind": "added",
+          "new_type": "string",
+          "detail": "new field in contract 2.0.0"
+        },
+        {
+          "path": "priority",
+          "kind": "renamed",
+          "old_type": "string",
+          "new_type": "string",
+          "old_enum": [
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ],
+          "new_enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3",
+            "blocker"
+          ],
+          "detail": "renamed to severity (rename_enum_map)"
+        },
+        {
+          "path": "sentiment",
+          "kind": "enum_changed",
+          "old_enum": [
+            "positive",
+            "neutral",
+            "negative"
+          ],
+          "new_enum": [
+            "satisfied",
+            "neutral",
+            "frustrated"
+          ],
+          "detail": "enum set changed"
+        },
+        {
+          "path": "severity",
+          "kind": "enum_changed",
+          "old_enum": [
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ],
+          "new_enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3",
+            "blocker"
+          ],
+          "detail": "enum changed across rename with enum map"
+        },
+        {
+          "path": "tags",
+          "kind": "renamed",
+          "old_type": "array",
+          "new_type": "array",
+          "detail": "renamed to labels (rename)"
+        },
+        {
+          "path": "ticket_id",
+          "kind": "renamed",
+          "old_type": "string",
+          "new_type": "string",
+          "detail": "renamed to case_id (rename)"
+        }
+      ],
+      "required_changes": [
+        {
+          "field": "case_id",
+          "v1_required": false,
+          "v2_required": true,
+          "change": "added_required"
+        },
+        {
+          "field": "category",
+          "v1_required": true,
+          "v2_required": false,
+          "change": "removed_required",
+          "mapped_to": "issue_category"
+        },
+        {
+          "field": "issue_category",
+          "v1_required": false,
+          "v2_required": true,
+          "change": "added_required"
+        },
+        {
+          "field": "locale",
+          "v1_required": false,
+          "v2_required": true,
+          "change": "added_required"
+        },
+        {
+          "field": "owner",
+          "v1_required": false,
+          "v2_required": true,
+          "change": "added_required"
+        },
+        {
+          "field": "priority",
+          "v1_required": true,
+          "v2_required": false,
+          "change": "removed_required",
+          "mapped_to": "severity"
+        },
+        {
+          "field": "severity",
+          "v1_required": false,
+          "v2_required": true,
+          "change": "added_required"
+        },
+        {
+          "field": "summary",
+          "v1_required": true,
+          "v2_required": true,
+          "change": "unchanged",
+          "mapped_to": "summary"
+        },
+        {
+          "field": "ticket_id",
+          "v1_required": true,
+          "v2_required": false,
+          "change": "removed_required",
+          "mapped_to": "case_id"
+        }
+      ],
+      "enum_changes": [
+        {
+          "field_path": "severity",
+          "from": [
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ],
+          "to": [
+            "P0",
+            "P1",
+            "P2",
+            "P3",
+            "blocker"
+          ],
+          "added": [
+            "P0",
+            "P1",
+            "P2",
+            "P3",
+            "blocker"
+          ],
+          "removed": [
+            "high",
+            "low",
+            "medium",
+            "urgent"
+          ],
+          "renamed": [
+            {
+              "from": "high",
+              "to": "P1"
+            },
+            {
+              "from": "low",
+              "to": "P3"
+            },
+            {
+              "from": "medium",
+              "to": "P2"
+            },
+            {
+              "from": "urgent",
+              "to": "P0"
+            }
+          ]
+        },
+        {
+          "field_path": "issue_category",
+          "from": [
+            "billing",
+            "technical",
+            "account",
+            "other"
+          ],
+          "to": [
+            "billing",
+            "technical",
+            "account",
+            "other",
+            "security",
+            "outage"
+          ],
+          "added": [
+            "outage",
+            "security"
+          ],
+          "removed": null
+        },
+        {
+          "field_path": "sentiment",
+          "from": [
+            "positive",
+            "neutral",
+            "negative"
+          ],
+          "to": [
+            "satisfied",
+            "neutral",
+            "frustrated"
+          ],
+          "added": [
+            "frustrated",
+            "satisfied"
+          ],
+          "removed": [
+            "negative",
+            "positive"
+          ],
+          "renamed": [
+            {
+              "from": "negative",
+              "to": "frustrated"
+            },
+            {
+              "from": "positive",
+              "to": "satisfied"
+            }
+          ]
+        }
+      ],
+      "added_fields": [
+        "estimate",
+        "estimate.unit",
+        "owner",
+        "owner.id"
+      ],
+      "removed_fields": [
+        "metadata"
+      ],
+      "breaking_count": 13
+    },
+    "mapping": {
+      "id": "support-triage-migration",
+      "from_contract": "support-triage@1.0.0",
+      "to_contract": "support-triage@2.0.0",
+      "adapter": "internal/mapping",
+      "entries": [
+        {
+          "id": "map-ticket-id",
+          "from": "ticket_id",
+          "to": "case_id",
+          "transform": "rename",
+          "status": "mapped",
+          "breaking": true,
+          "note": "字段更名，旧键在 v2 严格解码下为 unknown field"
+        },
+        {
+          "id": "map-category",
+          "from": "category",
+          "to": "issue_category",
+          "transform": "rename",
+          "status": "mapped",
+          "breaking": true,
+          "note": "字段更名；枚举仅新增 security/outage，旧值全部保留"
+        },
+        {
+          "id": "map-priority",
+          "from": "priority",
+          "to": "severity",
+          "transform": "rename_enum_map",
+          "status": "mapped",
+          "breaking": true,
+          "enum_map": {
+            "high": "P1",
+            "low": "P3",
+            "medium": "P2",
+            "urgent": "P0"
+          },
+          "note": "更名且枚举整体替换为 P0-P3 代码"
+        },
+        {
+          "id": "map-summary",
+          "from": "summary",
+          "to": "summary",
+          "transform": "identity",
+          "status": "mapped",
+          "breaking": false
+        },
+        {
+          "id": "map-sentiment",
+          "from": "sentiment",
+          "to": "sentiment",
+          "transform": "enum_map",
+          "status": "mapped",
+          "breaking": true,
+          "enum_map": {
+            "negative": "frustrated",
+            "neutral": "neutral",
+            "positive": "satisfied"
+          },
+          "note": "枚举值更名"
+        },
+        {
+          "id": "map-confidence",
+          "from": "confidence",
+          "to": "confidence_score",
+          "transform": "rename",
+          "status": "mapped",
+          "breaking": false
+        },
+        {
+          "id": "map-tags",
+          "from": "tags",
+          "to": "labels",
+          "transform": "rename",
+          "status": "mapped",
+          "breaking": false
+        },
+        {
+          "id": "map-assignee",
+          "from": "assignee",
+          "to": "owner.display_name",
+          "transform": "string_to_owner",
+          "status": "mapped_with_default",
+          "breaking": true,
+          "defaults": {
+            "owner.id": "legacy:\u003cassignee\u003e"
+          },
+          "note": "字符串对象化为 owner；adapter 派生 owner.id=legacy:\u003cname\u003e，调用方需升级提供稳定 ID"
+        },
+        {
+          "id": "map-hours",
+          "from": "estimated_hours",
+          "to": "estimate.value",
+          "transform": "number_to_estimate",
+          "status": "mapped",
+          "breaking": false,
+          "fixed": {
+            "estimate.unit": "hours"
+          }
+        },
+        {
+          "id": "map-language",
+          "from": "metadata.language",
+          "to": "locale",
+          "transform": "lift",
+          "status": "mapped",
+          "breaking": true,
+          "note": "嵌套字段提升为顶层必填项"
+        },
+        {
+          "id": "map-channel",
+          "from": "metadata.channel",
+          "to": "channel",
+          "transform": "lift",
+          "status": "mapped",
+          "breaking": false
+        },
+        {
+          "id": "map-created-at",
+          "from": "created_at",
+          "to": "created_at",
+          "transform": "identity",
+          "status": "mapped",
+          "breaking": false
+        }
+      ],
+      "unmappable_enum_values": {
+        "priority": [
+          "critical"
+        ],
+        "sentiment": [
+          "angry"
+        ]
+      },
+      "rollback": {
+        "description": "契约注册表在 v1/v2 间切换 active 指针；运行中请求在进入时绑定具体契约版本快照，切流不影响已绑定请求。",
+        "strategy": "contract-pointer-switch"
+      }
+    },
+    "actors": [
+      {
+        "kind": "prompt",
+        "id": "prm-triage-en",
+        "name": "English Support Triage Prompt",
+        "version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "updated_at": "2026-09-18",
+        "raw_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "assignee",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "Alice Chen",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "category",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "billing",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "confidence",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 0.93,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "estimated_hours",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 1.5,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "metadata",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": {
+                "channel": "web",
+                "language": "en"
+              },
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "urgent",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "sentiment",
+              "code": "enum_value_invalid",
+              "message": "value \"negative\" is not in the contract enum",
+              "expected": "satisfied | neutral | frustrated",
+              "actual": "negative",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "tags",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": [
+                "double-charge",
+                "billing"
+              ],
+              "severity": "blocking"
+            },
+            {
+              "field_path": "ticket_id",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "TKT-20261120-0091",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "case_id",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "issue_category",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "v2 sentiment \"negative\" not in [satisfied neutral frustrated]"
+        },
+        "self_against_declared_v1": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "adapted_against_v2": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "compatible": false,
+        "adaptable": true,
+        "decision": "map_via_adapter",
+        "failure_count": 14
+      },
+      {
+        "kind": "prompt",
+        "id": "prm-triage-zh",
+        "name": "中文客服分诊提示词",
+        "version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "updated_at": "2026-08-02",
+        "raw_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "assignee",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "王磊",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "category",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "technical",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "confidence",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 0.88,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "estimated_hours",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 3,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "metadata",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": {
+                "channel": "mobile",
+                "language": "zh"
+              },
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "high",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "sentiment",
+              "code": "enum_value_invalid",
+              "message": "value \"negative\" is not in the contract enum",
+              "expected": "satisfied | neutral | frustrated",
+              "actual": "negative",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "tags",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": [
+                "login",
+                "white-screen"
+              ],
+              "severity": "blocking"
+            },
+            {
+              "field_path": "ticket_id",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "TKT-20261121-1042",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "case_id",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "issue_category",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "v2 sentiment \"negative\" not in [satisfied neutral frustrated]"
+        },
+        "self_against_declared_v1": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "adapted_against_v2": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "compatible": false,
+        "adaptable": true,
+        "decision": "map_via_adapter",
+        "failure_count": 14
+      },
+      {
+        "kind": "prompt",
+        "id": "prm-triage-legacy",
+        "name": "Legacy Triage Prompt (2024 few-shot)",
+        "version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "updated_at": "2024-11-30",
+        "raw_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "category",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "outage",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "critical",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "sentiment",
+              "code": "enum_value_invalid",
+              "message": "value \"angry\" is not in the contract enum",
+              "expected": "satisfied | neutral | frustrated",
+              "actual": "angry",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "ticket_id",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "TKT-20241201-0007",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "case_id",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "issue_category",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "v2 sentiment \"angry\" not in [satisfied neutral frustrated]"
+        },
+        "self_against_declared_v1": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "category",
+              "code": "enum_value_invalid",
+              "message": "value \"outage\" is not in the contract enum",
+              "expected": "billing | technical | account | other",
+              "actual": "outage",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "enum_value_invalid",
+              "message": "value \"critical\" is not in the contract enum",
+              "expected": "low | medium | high | urgent",
+              "actual": "critical",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "sentiment",
+              "code": "enum_value_invalid",
+              "message": "value \"angry\" is not in the contract enum",
+              "expected": "positive | neutral | negative",
+              "actual": "angry",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "v1 priority \"critical\" not in [low medium high urgent]"
+        },
+        "adapted_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "sentiment",
+              "code": "enum_value_invalid",
+              "message": "value \"angry\" is not in the contract enum",
+              "expected": "satisfied | neutral | frustrated",
+              "actual": "angry",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "enum_value_invalid",
+              "message": "value \"critical\" is not in the contract enum",
+              "expected": "P0 | P1 | P2 | P3 | blocker",
+              "actual": "critical",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "v2 sentiment \"angry\" not in [satisfied neutral frustrated]"
+        },
+        "adapt_warnings": [
+          "map-priority: enum value \"critical\" has no mapping to severity",
+          "map-sentiment: enum value \"angry\" has no mapping to sentiment"
+        ],
+        "compatible": false,
+        "adaptable": false,
+        "decision": "must_upgrade",
+        "failure_count": 9
+      },
+      {
+        "kind": "caller",
+        "id": "caller-support-portal",
+        "name": "Support Portal BFF",
+        "version": "3.2.0",
+        "language": "go",
+        "target_contract": "support-triage@1.0.0",
+        "updated_at": "2026-10-05",
+        "raw_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "assignee",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "Bob Singh",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "category",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "account",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "confidence",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 0.77,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "estimated_hours",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 0.5,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "metadata",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": {
+                "channel": "email",
+                "language": "en"
+              },
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "medium",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "tags",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": [
+                "password-reset"
+              ],
+              "severity": "blocking"
+            },
+            {
+              "field_path": "ticket_id",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "TKT-20261122-0003",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "case_id",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "issue_category",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "json: unknown field \"ticket_id\""
+        },
+        "self_against_declared_v1": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "adapted_against_v2": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "compatible": false,
+        "adaptable": true,
+        "decision": "map_via_adapter",
+        "failure_count": 13
+      },
+      {
+        "kind": "caller",
+        "id": "caller-mobile-ios",
+        "name": "Mobile iOS Client",
+        "version": "5.1.0",
+        "language": "swift",
+        "target_contract": "support-triage@1.0.0",
+        "updated_at": "2026-11-11",
+        "raw_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "category",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "technical",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "low",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "ticket_id",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "TKT-20261123-2210",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "case_id",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "issue_category",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "json: unknown field \"ticket_id\""
+        },
+        "self_against_declared_v1": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "adapted_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": true
+        },
+        "compatible": false,
+        "adaptable": false,
+        "decision": "must_upgrade",
+        "failure_count": 8
+      },
+      {
+        "kind": "caller",
+        "id": "caller-zendesk-bridge",
+        "name": "Zendesk Bridge",
+        "version": "1.9.4",
+        "language": "python",
+        "target_contract": "support-triage@1.0.0",
+        "updated_at": "2026-07-21",
+        "raw_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "assignee",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "Claire Dubois",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "category",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "billing",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "confidence",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 0.91,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "estimated_hours",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 4,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "metadata",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": {
+                "channel": "phone",
+                "language": "fr"
+              },
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "high",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "sentiment",
+              "code": "enum_value_invalid",
+              "message": "value \"negative\" is not in the contract enum",
+              "expected": "satisfied | neutral | frustrated",
+              "actual": "negative",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "tags",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": [
+                "invoice",
+                "enterprise"
+              ],
+              "severity": "blocking"
+            },
+            {
+              "field_path": "ticket_id",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "ZEN-88412",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "case_id",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "issue_category",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "v2 sentiment \"negative\" not in [satisfied neutral frustrated]"
+        },
+        "self_against_declared_v1": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "adapted_against_v2": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "compatible": false,
+        "adaptable": true,
+        "decision": "map_via_adapter",
+        "failure_count": 14
+      },
+      {
+        "kind": "caller",
+        "id": "caller-analytics-v2",
+        "name": "Analytics Warehouse Sync",
+        "version": "2.0.0",
+        "language": "go",
+        "target_contract": "support-triage@2.0.0",
+        "updated_at": "2026-11-28",
+        "raw_against_v2": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "compatible": true,
+        "adaptable": false,
+        "decision": "native_compatible",
+        "failure_count": 0
+      },
+      {
+        "kind": "parser",
+        "id": "parser-go-triage",
+        "name": "Go Triage Parser",
+        "version": "1.8.2",
+        "language": "go",
+        "target_contract": "support-triage@1.0.0",
+        "updated_at": "2026-10-12",
+        "raw_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "assignee",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "Dana Park",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "category",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "technical",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "confidence",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 0.95,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "estimated_hours",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 2,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "metadata",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": {
+                "channel": "phone",
+                "language": "en"
+              },
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "urgent",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "sentiment",
+              "code": "enum_value_invalid",
+              "message": "value \"negative\" is not in the contract enum",
+              "expected": "satisfied | neutral | frustrated",
+              "actual": "negative",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "tags",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": [
+                "mq",
+                "latency",
+                "prod"
+              ],
+              "severity": "blocking"
+            },
+            {
+              "field_path": "ticket_id",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "TKT-20261201-0101",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "case_id",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "issue_category",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "v2 sentiment \"negative\" not in [satisfied neutral frustrated]"
+        },
+        "self_against_declared_v1": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "adapted_against_v2": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "compatible": false,
+        "adaptable": true,
+        "decision": "map_via_adapter",
+        "failure_count": 14
+      },
+      {
+        "kind": "parser",
+        "id": "parser-ts-triage",
+        "name": "TypeScript Triage Parser",
+        "version": "2.3.1",
+        "language": "typescript",
+        "target_contract": "support-triage@1.0.0",
+        "updated_at": "2026-11-02",
+        "raw_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "assignee",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "Lin Wei",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "category",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "other",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "confidence",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 0.64,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "metadata",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": {
+                "channel": "web",
+                "language": "zh"
+              },
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "medium",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "tags",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": [
+                "feature-question",
+                "export"
+              ],
+              "severity": "blocking"
+            },
+            {
+              "field_path": "ticket_id",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "TKT-20261201-0102",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "case_id",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "issue_category",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "json: unknown field \"ticket_id\""
+        },
+        "self_against_declared_v1": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "adapted_against_v2": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "compatible": false,
+        "adaptable": true,
+        "decision": "map_via_adapter",
+        "failure_count": 12
+      },
+      {
+        "kind": "parser",
+        "id": "parser-py-triage",
+        "name": "Python Triage Parser",
+        "version": "0.6.0",
+        "language": "python",
+        "target_contract": "support-triage@1.0.0",
+        "updated_at": "2026-05-19",
+        "raw_against_v2": {
+          "schema_valid": false,
+          "failures": [
+            {
+              "field_path": "assignee",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "Marco Rossi",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "category",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "account",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "confidence",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 0.81,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "estimated_hours",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": 6,
+              "severity": "blocking"
+            },
+            {
+              "field_path": "metadata",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": {
+                "channel": "web",
+                "language": "it"
+              },
+              "severity": "blocking"
+            },
+            {
+              "field_path": "priority",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "high",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "sentiment",
+              "code": "enum_value_invalid",
+              "message": "value \"negative\" is not in the contract enum",
+              "expected": "satisfied | neutral | frustrated",
+              "actual": "negative",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "tags",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": [
+                "sso",
+                "login"
+              ],
+              "severity": "blocking"
+            },
+            {
+              "field_path": "ticket_id",
+              "code": "unknown_field",
+              "message": "field is not declared in target contract (renamed or removed?)",
+              "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+              "actual": "TKT-20261201-0103",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "case_id",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "issue_category",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "severity",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "locale",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null string",
+              "severity": "blocking"
+            },
+            {
+              "field_path": "owner",
+              "code": "missing_required",
+              "message": "required field is absent or null",
+              "expected": "non-null object",
+              "severity": "blocking"
+            }
+          ],
+          "strict_decode_ok": false,
+          "stdlib_error": "v2 sentiment \"negative\" not in [satisfied neutral frustrated]"
+        },
+        "self_against_declared_v1": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "adapted_against_v2": {
+          "schema_valid": true,
+          "failures": null,
+          "strict_decode_ok": true
+        },
+        "compatible": false,
+        "adaptable": true,
+        "decision": "map_via_adapter",
+        "failure_count": 14
+      }
+    ],
+    "findings": [
+      {
+        "field_path": "assignee",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "Alice Chen",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "category",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "billing",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "confidence",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 0.93,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "estimated_hours",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 1.5,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "metadata",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": {
+          "channel": "web",
+          "language": "en"
+        },
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "priority",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "urgent",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "sentiment",
+        "code": "enum_value_invalid",
+        "message": "value \"negative\" is not in the contract enum",
+        "expected": "satisfied | neutral | frustrated",
+        "actual": "negative",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "tags",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": [
+          "double-charge",
+          "billing"
+        ],
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "ticket_id",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "TKT-20261120-0091",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "case_id",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "issue_category",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "severity",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-en",
+        "actor_name": "English Support Triage Prompt",
+        "actor_version": "2.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "assignee",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "王磊",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "category",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "technical",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "confidence",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 0.88,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "estimated_hours",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 3,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "metadata",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": {
+          "channel": "mobile",
+          "language": "zh"
+        },
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "priority",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "high",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "sentiment",
+        "code": "enum_value_invalid",
+        "message": "value \"negative\" is not in the contract enum",
+        "expected": "satisfied | neutral | frustrated",
+        "actual": "negative",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "tags",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": [
+          "login",
+          "white-screen"
+        ],
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "ticket_id",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "TKT-20261121-1042",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "case_id",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "issue_category",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "severity",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-zh",
+        "actor_name": "中文客服分诊提示词",
+        "actor_version": "1.0.3",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "category",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "outage",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "priority",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "critical",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "sentiment",
+        "code": "enum_value_invalid",
+        "message": "value \"angry\" is not in the contract enum",
+        "expected": "satisfied | neutral | frustrated",
+        "actual": "angry",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "ticket_id",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "TKT-20241201-0007",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "case_id",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "issue_category",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "severity",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "sentiment",
+        "code": "enum_value_invalid",
+        "message": "value \"angry\" is not in the contract enum",
+        "expected": "satisfied | neutral | frustrated",
+        "actual": "angry",
+        "severity": "blocking",
+        "stage": "adapter_residual",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "severity",
+        "code": "enum_value_invalid",
+        "message": "value \"critical\" is not in the contract enum",
+        "expected": "P0 | P1 | P2 | P3 | blocker",
+        "actual": "critical",
+        "severity": "blocking",
+        "stage": "adapter_residual",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "adapter_residual",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "adapter_residual",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "category",
+        "code": "enum_value_invalid",
+        "message": "value \"outage\" is not in the contract enum",
+        "expected": "billing | technical | account | other",
+        "actual": "outage",
+        "severity": "blocking",
+        "stage": "self_v1_drift",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "priority",
+        "code": "enum_value_invalid",
+        "message": "value \"critical\" is not in the contract enum",
+        "expected": "low | medium | high | urgent",
+        "actual": "critical",
+        "severity": "blocking",
+        "stage": "self_v1_drift",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "sentiment",
+        "code": "enum_value_invalid",
+        "message": "value \"angry\" is not in the contract enum",
+        "expected": "positive | neutral | negative",
+        "actual": "angry",
+        "severity": "blocking",
+        "stage": "self_v1_drift",
+        "actor_kind": "prompt",
+        "actor_id": "prm-triage-legacy",
+        "actor_name": "Legacy Triage Prompt (2024 few-shot)",
+        "actor_version": "0.4.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "assignee",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "Bob Singh",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "category",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "account",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "confidence",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 0.77,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "estimated_hours",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 0.5,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "metadata",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": {
+          "channel": "email",
+          "language": "en"
+        },
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "priority",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "medium",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "tags",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": [
+          "password-reset"
+        ],
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "ticket_id",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "TKT-20261122-0003",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "case_id",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "issue_category",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "severity",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-support-portal",
+        "actor_name": "Support Portal BFF",
+        "actor_version": "3.2.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "category",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "technical",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "priority",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "low",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "ticket_id",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "TKT-20261123-2210",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "case_id",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "issue_category",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "severity",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "adapter_residual",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "adapter_residual",
+        "actor_kind": "caller",
+        "actor_id": "caller-mobile-ios",
+        "actor_name": "Mobile iOS Client",
+        "actor_version": "5.1.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "must_upgrade",
+        "resolved_by_mapping": false
+      },
+      {
+        "field_path": "assignee",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "Claire Dubois",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "category",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "billing",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "confidence",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 0.91,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "estimated_hours",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 4,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "metadata",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": {
+          "channel": "phone",
+          "language": "fr"
+        },
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "priority",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "high",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "sentiment",
+        "code": "enum_value_invalid",
+        "message": "value \"negative\" is not in the contract enum",
+        "expected": "satisfied | neutral | frustrated",
+        "actual": "negative",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "tags",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": [
+          "invoice",
+          "enterprise"
+        ],
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "ticket_id",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "ZEN-88412",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "case_id",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "issue_category",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "severity",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "caller",
+        "actor_id": "caller-zendesk-bridge",
+        "actor_name": "Zendesk Bridge",
+        "actor_version": "1.9.4",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "assignee",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "Dana Park",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "category",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "technical",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "confidence",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 0.95,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "estimated_hours",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 2,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "metadata",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": {
+          "channel": "phone",
+          "language": "en"
+        },
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "priority",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "urgent",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "sentiment",
+        "code": "enum_value_invalid",
+        "message": "value \"negative\" is not in the contract enum",
+        "expected": "satisfied | neutral | frustrated",
+        "actual": "negative",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "tags",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": [
+          "mq",
+          "latency",
+          "prod"
+        ],
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "ticket_id",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "TKT-20261201-0101",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "case_id",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "issue_category",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "severity",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-go-triage",
+        "actor_name": "Go Triage Parser",
+        "actor_version": "1.8.2",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "assignee",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "Lin Wei",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "category",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "other",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "confidence",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 0.64,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "metadata",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": {
+          "channel": "web",
+          "language": "zh"
+        },
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "priority",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "medium",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "tags",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": [
+          "feature-question",
+          "export"
+        ],
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "ticket_id",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "TKT-20261201-0102",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "case_id",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "issue_category",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "severity",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-ts-triage",
+        "actor_name": "TypeScript Triage Parser",
+        "actor_version": "2.3.1",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "assignee",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "Marco Rossi",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "category",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "account",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "confidence",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 0.81,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "estimated_hours",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": 6,
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "metadata",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": {
+          "channel": "web",
+          "language": "it"
+        },
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "priority",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "high",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "sentiment",
+        "code": "enum_value_invalid",
+        "message": "value \"negative\" is not in the contract enum",
+        "expected": "satisfied | neutral | frustrated",
+        "actual": "negative",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "tags",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": [
+          "sso",
+          "login"
+        ],
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "ticket_id",
+        "code": "unknown_field",
+        "message": "field is not declared in target contract (renamed or removed?)",
+        "expected": "case_id, channel, confidence_score, created_at, estimate, issue_category, labels, locale, owner, sentiment, severity, summary",
+        "actual": "TKT-20261201-0103",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "case_id",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "issue_category",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(billing|technical|account|other|security|outage)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "severity",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string enum(P0|P1|P2|P3|blocker)",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "locale",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null string",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      },
+      {
+        "field_path": "owner",
+        "code": "missing_required",
+        "message": "required field is absent or null",
+        "expected": "non-null object",
+        "severity": "blocking",
+        "stage": "legacy_vs_v2",
+        "actor_kind": "parser",
+        "actor_id": "parser-py-triage",
+        "actor_name": "Python Triage Parser",
+        "actor_version": "0.6.0",
+        "target_contract": "support-triage@1.0.0",
+        "decision": "map_via_adapter",
+        "resolved_by_mapping": true
+      }
+    ],
+    "legacy_versions": {
+      "generated_at": "2026-12-03T17:56:41.516543668Z",
+      "toolchain": "go1.24 stdlib (build with /home/hj/go124/go/bin/go)",
+      "contract": {
+        "id": "support-triage",
+        "old_version": "1.0.0",
+        "new_version": "2.0.0",
+        "old_coordinate": "support-triage@1.0.0",
+        "new_coordinate": "support-triage@2.0.0"
+      },
+      "prompts": [
+        {
+          "id": "prm-triage-en",
+          "name": "English Support Triage Prompt",
+          "kind": "prompt",
+          "version": "2.1.0",
+          "owner": "ml-platform",
+          "target_contract": "support-triage@1.0.0",
+          "updated_at": "2026-09-18"
+        },
+        {
+          "id": "prm-triage-zh",
+          "name": "中文客服分诊提示词",
+          "kind": "prompt",
+          "version": "1.0.3",
+          "owner": "cn-support-ml",
+          "target_contract": "support-triage@1.0.0",
+          "updated_at": "2026-08-02"
+        },
+        {
+          "id": "prm-triage-legacy",
+          "name": "Legacy Triage Prompt (2024 few-shot)",
+          "kind": "prompt",
+          "version": "0.4.1",
+          "owner": "deprecated-ml",
+          "target_contract": "support-triage@1.0.0",
+          "updated_at": "2024-11-30"
+        }
+      ],
+      "callers": [
+        {
+          "id": "caller-support-portal",
+          "name": "Support Portal BFF",
+          "kind": "caller",
+          "version": "3.2.0",
+          "language": "go",
+          "team": "support-platform",
+          "target_contract": "support-triage@1.0.0",
+          "updated_at": "2026-10-05"
+        },
+        {
+          "id": "caller-mobile-ios",
+          "name": "Mobile iOS Client",
+          "kind": "caller",
+          "version": "5.1.0",
+          "language": "swift",
+          "team": "mobile",
+          "target_contract": "support-triage@1.0.0",
+          "updated_at": "2026-11-11"
+        },
+        {
+          "id": "caller-zendesk-bridge",
+          "name": "Zendesk Bridge",
+          "kind": "caller",
+          "version": "1.9.4",
+          "language": "python",
+          "team": "integrations",
+          "target_contract": "support-triage@1.0.0",
+          "updated_at": "2026-07-21"
+        },
+        {
+          "id": "caller-analytics-v2",
+          "name": "Analytics Warehouse Sync",
+          "kind": "caller",
+          "version": "2.0.0",
+          "language": "go",
+          "team": "data-platform",
+          "target_contract": "support-triage@2.0.0",
+          "updated_at": "2026-11-28"
+        }
+      ],
+      "parsers": [
+        {
+          "id": "parser-go-triage",
+          "name": "Go Triage Parser",
+          "kind": "parser",
+          "version": "1.8.2",
+          "language": "go",
+          "team": "support-platform",
+          "target_contract": "support-triage@1.0.0",
+          "updated_at": "2026-10-12"
+        },
+        {
+          "id": "parser-ts-triage",
+          "name": "TypeScript Triage Parser",
+          "kind": "parser",
+          "version": "2.3.1",
+          "language": "typescript",
+          "team": "web-frontend",
+          "target_contract": "support-triage@1.0.0",
+          "updated_at": "2026-11-02"
+        },
+        {
+          "id": "parser-py-triage",
+          "name": "Python Triage Parser",
+          "kind": "parser",
+          "version": "0.6.0",
+          "language": "python",
+          "team": "data-ml",
+          "target_contract": "support-triage@1.0.0",
+          "updated_at": "2026-05-19"
+        }
+      ],
+      "counts": {
+        "callers": 4,
+        "parsers": 3,
+        "prompts": 3,
+        "total": 10
+      }
+    },
+    "summary": {
+      "actors_total": 10,
+      "prompts": 3,
+      "callers": 4,
+      "parsers": 3,
+      "native_compatible": 1,
+      "map_via_adapter": 7,
+      "must_upgrade": 2,
+      "findings_total": 112,
+      "blocking_fields": 112,
+      "distinct_failure_fields": 14
+    }
+  },
+  "rollback": {
+    "scenario": "rollback-drill",
+    "status": "rolled_back",
+    "active_contract": "1.0.0",
+    "started_at": "2026-12-03T17:56:41.518725606Z",
+    "finished_at": "2026-12-03T17:56:41.518839818Z",
+    "steps": [
+      {
+        "seq": 1,
+        "at": "17:56:41.518",
+        "phase": "detect",
+        "message": "发布前兼容性检测完成：10 个旧角色（提示词 3 / 调用方 4 / 解析器 3），112 条失败字段记录，2 个对象必须升级",
+        "ok": true,
+        "detail": "Schema 差异与失败字段由本地 mock + Go 1.24 encoding/json 产出；报告已生成"
+      },
+      {
+        "seq": 2,
+        "at": "17:56:41.518",
+        "phase": "report",
+        "message": "字段映射 / 必填项 / 枚举变更报告与兼容版本 JSON 已落盘",
+        "ok": true,
+        "detail": "report/compat-report.json, report/compat-report.md, artifacts/compat-versions.json"
+      },
+      {
+        "seq": 3,
+        "at": "17:56:41.518",
+        "phase": "registry",
+        "message": "契约注册表初始化：v1 1.0.0 为 active；v2 2.0.0 已注册待发布",
+        "ok": true,
+        "detail": "注册表持有不可变契约快照，飞行请求在入口绑定版本"
+      },
+      {
+        "seq": 4,
+        "at": "17:56:41.518",
+        "phase": "cutover",
+        "message": "切流完成：active=2.0.0；3 个在途 v1 请求绑定原契约并完成，2 个切流后新请求绑定 v2",
+        "ok": true,
+        "detail": "运行中的请求不随 active 指针切换而改变契约"
+      },
+      {
+        "seq": 5,
+        "at": "17:56:41.518",
+        "phase": "verify",
+        "message": "迁移后校验失败，触发回滚流程",
+        "ok": false,
+        "detail": "注入的迁移后校验失败：canary 探针 2/2 未通过（模拟 v2 发布后健康检查异常）；2/2 v2 冒烟样例通过 schema 校验"
+      },
+      {
+        "seq": 6,
+        "at": "17:56:41.518",
+        "phase": "rollback",
+        "message": "迁移失败已回滚：active 指针恢复为 1.0.0；在途请求继续按入口绑定的原契约执行，无中断",
+        "ok": true,
+        "detail": "回滚策略=契约指针切换（contract-pointer-switch），无需重建连接"
+      }
+    ],
+    "flight_events": [
+      {
+        "seq": 1,
+        "at": "17:56:41.518",
+        "phase": "baseline",
+        "message": "契约注册表初始 active=1.0.0；模拟 3 个已在运行的 v1 请求",
+        "ok": true,
+        "active_version": "1.0.0"
+      },
+      {
+        "seq": 2,
+        "at": "17:56:41.518",
+        "phase": "flight_begin",
+        "message": "请求 FLT-V1-001（旧提示词 prm-triage-en 的产出）进入，绑定契约 1.0.0 快照",
+        "ok": true,
+        "detail": "flight pinned to contract snapshot at entry",
+        "flight_id": "FLT-V1-001",
+        "bound_version": "1.0.0",
+        "active_version": "1.0.0"
+      },
+      {
+        "seq": 3,
+        "at": "17:56:41.518",
+        "phase": "flight_begin",
+        "message": "请求 FLT-V1-002（调用方 caller-support-portal 抓包）进入，绑定契约 1.0.0 快照",
+        "ok": true,
+        "detail": "flight pinned to contract snapshot at entry",
+        "flight_id": "FLT-V1-002",
+        "bound_version": "1.0.0",
+        "active_version": "1.0.0"
+      },
+      {
+        "seq": 4,
+        "at": "17:56:41.518",
+        "phase": "flight_begin",
+        "message": "请求 FLT-V1-003（解析器 parser-go-triage 的输入）进入，绑定契约 1.0.0 快照",
+        "ok": true,
+        "detail": "flight pinned to contract snapshot at entry",
+        "flight_id": "FLT-V1-003",
+        "bound_version": "1.0.0",
+        "active_version": "1.0.0"
+      },
+      {
+        "seq": 5,
+        "at": "17:56:41.518",
+        "phase": "cutover",
+        "message": "发布 v2：active 指针切换为 2.0.0；新请求走 v2，运行中请求不受影响",
+        "ok": true,
+        "detail": "registry pointer switched; flight bindings are immutable snapshots",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 6,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "运行中请求 FLT-V1-001 在 active=v2 下完成，仍按原契约 v1 解析",
+        "ok": true,
+        "detail": "按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true",
+        "flight_id": "FLT-V1-001",
+        "bound_version": "1.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 7,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "运行中请求 FLT-V1-002 在 active=v2 下完成，仍按原契约 v1 解析",
+        "ok": true,
+        "detail": "按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true",
+        "flight_id": "FLT-V1-002",
+        "bound_version": "1.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 8,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "运行中请求 FLT-V1-003 在 active=v2 下完成，仍按原契约 v1 解析",
+        "ok": true,
+        "detail": "按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true",
+        "flight_id": "FLT-V1-003",
+        "bound_version": "1.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 9,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "切流后新请求 FLT-V2-001（调用方 caller-analytics-v2 原生 v2）绑定 v2 并校验通过",
+        "ok": true,
+        "detail": "0 field failures; strict decode ok=true",
+        "flight_id": "FLT-V2-001",
+        "bound_version": "2.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 10,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "切流后新请求 FLT-V2-002（旧提示词 prm-triage-en 经映射适配器）绑定 v2 并校验通过",
+        "ok": true,
+        "detail": "0 field failures; strict decode ok=true",
+        "flight_id": "FLT-V2-002",
+        "bound_version": "2.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 11,
+        "at": "17:56:41.518",
+        "phase": "summary",
+        "message": "演示结束：3 个运行中请求始终绑定 v1 并成功完成；2 个新请求绑定 v2",
+        "ok": true,
+        "active_version": "2.0.0"
+      }
+    ],
+    "flight_summary": "回滚演练中 3 个在途 v1 请求与 2 个 v2 新请求均按各自绑定契约完成",
+    "rollback": {
+      "occurred": true,
+      "scenario": "rollback-drill",
+      "reason": "注入的迁移后校验失败：canary 探针 2/2 未通过（模拟 v2 发布后健康检查异常）",
+      "at": "2026-12-03T17:56:41.518835635Z",
+      "restored_active": "1.0.0",
+      "steps": [
+        {
+          "seq": 1,
+          "at": "17:56:41.518",
+          "phase": "detect",
+          "message": "发布前兼容性检测完成：10 个旧角色（提示词 3 / 调用方 4 / 解析器 3），112 条失败字段记录，2 个对象必须升级",
+          "ok": true,
+          "detail": "Schema 差异与失败字段由本地 mock + Go 1.24 encoding/json 产出；报告已生成"
+        },
+        {
+          "seq": 2,
+          "at": "17:56:41.518",
+          "phase": "report",
+          "message": "字段映射 / 必填项 / 枚举变更报告与兼容版本 JSON 已落盘",
+          "ok": true,
+          "detail": "report/compat-report.json, report/compat-report.md, artifacts/compat-versions.json"
+        },
+        {
+          "seq": 3,
+          "at": "17:56:41.518",
+          "phase": "registry",
+          "message": "契约注册表初始化：v1 1.0.0 为 active；v2 2.0.0 已注册待发布",
+          "ok": true,
+          "detail": "注册表持有不可变契约快照，飞行请求在入口绑定版本"
+        },
+        {
+          "seq": 4,
+          "at": "17:56:41.518",
+          "phase": "cutover",
+          "message": "切流完成：active=2.0.0；3 个在途 v1 请求绑定原契约并完成，2 个切流后新请求绑定 v2",
+          "ok": true,
+          "detail": "运行中的请求不随 active 指针切换而改变契约"
+        },
+        {
+          "seq": 5,
+          "at": "17:56:41.518",
+          "phase": "verify",
+          "message": "迁移后校验失败，触发回滚流程",
+          "ok": false,
+          "detail": "注入的迁移后校验失败：canary 探针 2/2 未通过（模拟 v2 发布后健康检查异常）；2/2 v2 冒烟样例通过 schema 校验"
+        },
+        {
+          "seq": 6,
+          "at": "17:56:41.518",
+          "phase": "rollback",
+          "message": "迁移失败已回滚：active 指针恢复为 1.0.0；在途请求继续按入口绑定的原契约执行，无中断",
+          "ok": true,
+          "detail": "回滚策略=契约指针切换（contract-pointer-switch），无需重建连接"
+        }
+      ]
+    },
+    "state_file": "report/migration-state-rollback.json"
+  },
+  "success": {
+    "scenario": "success",
+    "status": "succeeded",
+    "active_contract": "2.0.0",
+    "started_at": "2026-12-03T17:56:41.518591251Z",
+    "finished_at": "2026-12-03T17:56:41.518725237Z",
+    "steps": [
+      {
+        "seq": 1,
+        "at": "17:56:41.518",
+        "phase": "detect",
+        "message": "发布前兼容性检测完成：10 个旧角色（提示词 3 / 调用方 4 / 解析器 3），112 条失败字段记录，2 个对象必须升级",
+        "ok": true,
+        "detail": "Schema 差异与失败字段由本地 mock + Go 1.24 encoding/json 产出；报告已生成"
+      },
+      {
+        "seq": 2,
+        "at": "17:56:41.518",
+        "phase": "report",
+        "message": "字段映射 / 必填项 / 枚举变更报告与兼容版本 JSON 已落盘",
+        "ok": true,
+        "detail": "report/compat-report.json, report/compat-report.md, artifacts/compat-versions.json"
+      },
+      {
+        "seq": 3,
+        "at": "17:56:41.518",
+        "phase": "registry",
+        "message": "契约注册表初始化：v1 1.0.0 为 active；v2 2.0.0 已注册待发布",
+        "ok": true,
+        "detail": "注册表持有不可变契约快照，飞行请求在入口绑定版本"
+      },
+      {
+        "seq": 4,
+        "at": "17:56:41.518",
+        "phase": "cutover",
+        "message": "切流完成：active=2.0.0；3 个在途 v1 请求绑定原契约并完成，2 个切流后新请求绑定 v2",
+        "ok": true,
+        "detail": "运行中的请求不随 active 指针切换而改变契约"
+      },
+      {
+        "seq": 5,
+        "at": "17:56:41.518",
+        "phase": "verify",
+        "message": "迁移后冒烟校验通过：v2 原生样例与映射适配器样例全部满足 v2 契约，stdlib strict decode 成功",
+        "ok": true,
+        "detail": "2/2 v2 冒烟样例通过 schema 校验"
+      }
+    ],
+    "flight_events": [
+      {
+        "seq": 1,
+        "at": "17:56:41.518",
+        "phase": "baseline",
+        "message": "契约注册表初始 active=1.0.0；模拟 3 个已在运行的 v1 请求",
+        "ok": true,
+        "active_version": "1.0.0"
+      },
+      {
+        "seq": 2,
+        "at": "17:56:41.518",
+        "phase": "flight_begin",
+        "message": "请求 FLT-V1-001（旧提示词 prm-triage-en 的产出）进入，绑定契约 1.0.0 快照",
+        "ok": true,
+        "detail": "flight pinned to contract snapshot at entry",
+        "flight_id": "FLT-V1-001",
+        "bound_version": "1.0.0",
+        "active_version": "1.0.0"
+      },
+      {
+        "seq": 3,
+        "at": "17:56:41.518",
+        "phase": "flight_begin",
+        "message": "请求 FLT-V1-002（调用方 caller-support-portal 抓包）进入，绑定契约 1.0.0 快照",
+        "ok": true,
+        "detail": "flight pinned to contract snapshot at entry",
+        "flight_id": "FLT-V1-002",
+        "bound_version": "1.0.0",
+        "active_version": "1.0.0"
+      },
+      {
+        "seq": 4,
+        "at": "17:56:41.518",
+        "phase": "flight_begin",
+        "message": "请求 FLT-V1-003（解析器 parser-go-triage 的输入）进入，绑定契约 1.0.0 快照",
+        "ok": true,
+        "detail": "flight pinned to contract snapshot at entry",
+        "flight_id": "FLT-V1-003",
+        "bound_version": "1.0.0",
+        "active_version": "1.0.0"
+      },
+      {
+        "seq": 5,
+        "at": "17:56:41.518",
+        "phase": "cutover",
+        "message": "发布 v2：active 指针切换为 2.0.0；新请求走 v2，运行中请求不受影响",
+        "ok": true,
+        "detail": "registry pointer switched; flight bindings are immutable snapshots",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 6,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "运行中请求 FLT-V1-001 在 active=v2 下完成，仍按原契约 v1 解析",
+        "ok": true,
+        "detail": "按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true",
+        "flight_id": "FLT-V1-001",
+        "bound_version": "1.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 7,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "运行中请求 FLT-V1-002 在 active=v2 下完成，仍按原契约 v1 解析",
+        "ok": true,
+        "detail": "按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true",
+        "flight_id": "FLT-V1-002",
+        "bound_version": "1.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 8,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "运行中请求 FLT-V1-003 在 active=v2 下完成，仍按原契约 v1 解析",
+        "ok": true,
+        "detail": "按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true",
+        "flight_id": "FLT-V1-003",
+        "bound_version": "1.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 9,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "切流后新请求 FLT-V2-001（调用方 caller-analytics-v2 原生 v2）绑定 v2 并校验通过",
+        "ok": true,
+        "detail": "0 field failures; strict decode ok=true",
+        "flight_id": "FLT-V2-001",
+        "bound_version": "2.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 10,
+        "at": "17:56:41.518",
+        "phase": "flight_complete",
+        "message": "切流后新请求 FLT-V2-002（旧提示词 prm-triage-en 经映射适配器）绑定 v2 并校验通过",
+        "ok": true,
+        "detail": "0 field failures; strict decode ok=true",
+        "flight_id": "FLT-V2-002",
+        "bound_version": "2.0.0",
+        "active_version": "2.0.0"
+      },
+      {
+        "seq": 11,
+        "at": "17:56:41.518",
+        "phase": "summary",
+        "message": "演示结束：3 个运行中请求始终绑定 v1 并成功完成；2 个新请求绑定 v2",
+        "ok": true,
+        "active_version": "2.0.0"
+      }
+    ],
+    "flight_summary": "3 个运行中请求绑定原契约 v1 完成；2 个切流后新请求绑定 v2",
+    "state_file": "report/migration-state.json"
+  }
+}

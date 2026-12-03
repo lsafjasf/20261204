@@ -1,0 +1,77 @@
+{
+  "kind": "parsers",
+  "description": "本地 mock：下游结构化解析器版本及其解析的模型原始输出样例（解析器按 v1 结构生成）。",
+  "generated_by": "internal/mockdata",
+  "items": [
+    {
+      "id": "parser-go-triage",
+      "name": "Go Triage Parser",
+      "version": "1.8.2",
+      "language": "go",
+      "package": "github.com/example/triageparser",
+      "team": "support-platform",
+      "updated_at": "2026-10-12",
+      "target_contract": "support-triage@1.0.0",
+      "reads_fields": ["ticket_id", "category", "priority", "summary", "sentiment", "confidence", "tags", "assignee", "estimated_hours", "metadata.language", "metadata.channel", "created_at"],
+      "sample": {
+        "ticket_id": "TKT-20261201-0101",
+        "category": "technical",
+        "priority": "urgent",
+        "summary": "生产环境消息队列堆积，分诊服务延迟升高",
+        "sentiment": "negative",
+        "confidence": 0.95,
+        "tags": ["mq", "latency", "prod"],
+        "assignee": "Dana Park",
+        "estimated_hours": 2,
+        "metadata": {"language": "en", "channel": "phone"},
+        "created_at": "2026-12-01T03:30:00Z"
+      }
+    },
+    {
+      "id": "parser-ts-triage",
+      "name": "TypeScript Triage Parser",
+      "version": "2.3.1",
+      "language": "typescript",
+      "package": "@support/triage-parser",
+      "team": "web-frontend",
+      "updated_at": "2026-11-02",
+      "target_contract": "support-triage@1.0.0",
+      "reads_fields": ["ticket_id", "category", "priority", "summary", "sentiment", "tags", "assignee", "metadata.language"],
+      "sample": {
+        "ticket_id": "TKT-20261201-0102",
+        "category": "other",
+        "priority": "medium",
+        "summary": "客户咨询新版导出功能何时上线",
+        "sentiment": "neutral",
+        "confidence": 0.64,
+        "tags": ["feature-question", "export"],
+        "assignee": "Lin Wei",
+        "metadata": {"language": "zh", "channel": "web"}
+      }
+    },
+    {
+      "id": "parser-py-triage",
+      "name": "Python Triage Parser",
+      "version": "0.6.0",
+      "language": "python",
+      "package": "triage_parser",
+      "team": "data-ml",
+      "updated_at": "2026-05-19",
+      "target_contract": "support-triage@1.0.0",
+      "reads_fields": ["ticket_id", "category", "priority", "summary", "confidence", "estimated_hours"],
+      "sample": {
+        "ticket_id": "TKT-20261201-0103",
+        "category": "account",
+        "priority": "high",
+        "summary": "SSO 登录回调报错 invalid_state，部分用户无法登录",
+        "sentiment": "negative",
+        "confidence": 0.81,
+        "tags": ["sso", "login"],
+        "assignee": "Marco Rossi",
+        "estimated_hours": 6,
+        "metadata": {"language": "it", "channel": "web"},
+        "created_at": "2026-12-01T05:10:00Z"
+      }
+    }
+  ]
+}

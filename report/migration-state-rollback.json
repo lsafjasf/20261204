@@ -1,0 +1,231 @@
+{
+  "scenario": "rollback-drill",
+  "status": "rolled_back",
+  "active_contract": "1.0.0",
+  "started_at": "2026-12-03T17:56:41.518725606Z",
+  "finished_at": "2026-12-03T17:56:41.518839818Z",
+  "steps": [
+    {
+      "seq": 1,
+      "at": "17:56:41.518",
+      "phase": "detect",
+      "message": "发布前兼容性检测完成：10 个旧角色（提示词 3 / 调用方 4 / 解析器 3），112 条失败字段记录，2 个对象必须升级",
+      "ok": true,
+      "detail": "Schema 差异与失败字段由本地 mock + Go 1.24 encoding/json 产出；报告已生成"
+    },
+    {
+      "seq": 2,
+      "at": "17:56:41.518",
+      "phase": "report",
+      "message": "字段映射 / 必填项 / 枚举变更报告与兼容版本 JSON 已落盘",
+      "ok": true,
+      "detail": "report/compat-report.json, report/compat-report.md, artifacts/compat-versions.json"
+    },
+    {
+      "seq": 3,
+      "at": "17:56:41.518",
+      "phase": "registry",
+      "message": "契约注册表初始化：v1 1.0.0 为 active；v2 2.0.0 已注册待发布",
+      "ok": true,
+      "detail": "注册表持有不可变契约快照，飞行请求在入口绑定版本"
+    },
+    {
+      "seq": 4,
+      "at": "17:56:41.518",
+      "phase": "cutover",
+      "message": "切流完成：active=2.0.0；3 个在途 v1 请求绑定原契约并完成，2 个切流后新请求绑定 v2",
+      "ok": true,
+      "detail": "运行中的请求不随 active 指针切换而改变契约"
+    },
+    {
+      "seq": 5,
+      "at": "17:56:41.518",
+      "phase": "verify",
+      "message": "迁移后校验失败，触发回滚流程",
+      "ok": false,
+      "detail": "注入的迁移后校验失败：canary 探针 2/2 未通过（模拟 v2 发布后健康检查异常）；2/2 v2 冒烟样例通过 schema 校验"
+    },
+    {
+      "seq": 6,
+      "at": "17:56:41.518",
+      "phase": "rollback",
+      "message": "迁移失败已回滚：active 指针恢复为 1.0.0；在途请求继续按入口绑定的原契约执行，无中断",
+      "ok": true,
+      "detail": "回滚策略=契约指针切换（contract-pointer-switch），无需重建连接"
+    }
+  ],
+  "flight_events": [
+    {
+      "seq": 1,
+      "at": "17:56:41.518",
+      "phase": "baseline",
+      "message": "契约注册表初始 active=1.0.0；模拟 3 个已在运行的 v1 请求",
+      "ok": true,
+      "active_version": "1.0.0"
+    },
+    {
+      "seq": 2,
+      "at": "17:56:41.518",
+      "phase": "flight_begin",
+      "message": "请求 FLT-V1-001（旧提示词 prm-triage-en 的产出）进入，绑定契约 1.0.0 快照",
+      "ok": true,
+      "detail": "flight pinned to contract snapshot at entry",
+      "flight_id": "FLT-V1-001",
+      "bound_version": "1.0.0",
+      "active_version": "1.0.0"
+    },
+    {
+      "seq": 3,
+      "at": "17:56:41.518",
+      "phase": "flight_begin",
+      "message": "请求 FLT-V1-002（调用方 caller-support-portal 抓包）进入，绑定契约 1.0.0 快照",
+      "ok": true,
+      "detail": "flight pinned to contract snapshot at entry",
+      "flight_id": "FLT-V1-002",
+      "bound_version": "1.0.0",
+      "active_version": "1.0.0"
+    },
+    {
+      "seq": 4,
+      "at": "17:56:41.518",
+      "phase": "flight_begin",
+      "message": "请求 FLT-V1-003（解析器 parser-go-triage 的输入）进入，绑定契约 1.0.0 快照",
+      "ok": true,
+      "detail": "flight pinned to contract snapshot at entry",
+      "flight_id": "FLT-V1-003",
+      "bound_version": "1.0.0",
+      "active_version": "1.0.0"
+    },
+    {
+      "seq": 5,
+      "at": "17:56:41.518",
+      "phase": "cutover",
+      "message": "发布 v2：active 指针切换为 2.0.0；新请求走 v2，运行中请求不受影响",
+      "ok": true,
+      "detail": "registry pointer switched; flight bindings are immutable snapshots",
+      "active_version": "2.0.0"
+    },
+    {
+      "seq": 6,
+      "at": "17:56:41.518",
+      "phase": "flight_complete",
+      "message": "运行中请求 FLT-V1-001 在 active=v2 下完成，仍按原契约 v1 解析",
+      "ok": true,
+      "detail": "按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true",
+      "flight_id": "FLT-V1-001",
+      "bound_version": "1.0.0",
+      "active_version": "2.0.0"
+    },
+    {
+      "seq": 7,
+      "at": "17:56:41.518",
+      "phase": "flight_complete",
+      "message": "运行中请求 FLT-V1-002 在 active=v2 下完成，仍按原契约 v1 解析",
+      "ok": true,
+      "detail": "按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true",
+      "flight_id": "FLT-V1-002",
+      "bound_version": "1.0.0",
+      "active_version": "2.0.0"
+    },
+    {
+      "seq": 8,
+      "at": "17:56:41.518",
+      "phase": "flight_complete",
+      "message": "运行中请求 FLT-V1-003 在 active=v2 下完成，仍按原契约 v1 解析",
+      "ok": true,
+      "detail": "按绑定的 v1 校验：0 个字段失败；stdlib strict decode=true",
+      "flight_id": "FLT-V1-003",
+      "bound_version": "1.0.0",
+      "active_version": "2.0.0"
+    },
+    {
+      "seq": 9,
+      "at": "17:56:41.518",
+      "phase": "flight_complete",
+      "message": "切流后新请求 FLT-V2-001（调用方 caller-analytics-v2 原生 v2）绑定 v2 并校验通过",
+      "ok": true,
+      "detail": "0 field failures; strict decode ok=true",
+      "flight_id": "FLT-V2-001",
+      "bound_version": "2.0.0",
+      "active_version": "2.0.0"
+    },
+    {
+      "seq": 10,
+      "at": "17:56:41.518",
+      "phase": "flight_complete",
+      "message": "切流后新请求 FLT-V2-002（旧提示词 prm-triage-en 经映射适配器）绑定 v2 并校验通过",
+      "ok": true,
+      "detail": "0 field failures; strict decode ok=true",
+      "flight_id": "FLT-V2-002",
+      "bound_version": "2.0.0",
+      "active_version": "2.0.0"
+    },
+    {
+      "seq": 11,
+      "at": "17:56:41.518",
+      "phase": "summary",
+      "message": "演示结束：3 个运行中请求始终绑定 v1 并成功完成；2 个新请求绑定 v2",
+      "ok": true,
+      "active_version": "2.0.0"
+    }
+  ],
+  "flight_summary": "回滚演练中 3 个在途 v1 请求与 2 个 v2 新请求均按各自绑定契约完成",
+  "rollback": {
+    "occurred": true,
+    "scenario": "rollback-drill",
+    "reason": "注入的迁移后校验失败：canary 探针 2/2 未通过（模拟 v2 发布后健康检查异常）",
+    "at": "2026-12-03T17:56:41.518835635Z",
+    "restored_active": "1.0.0",
+    "steps": [
+      {
+        "seq": 1,
+        "at": "17:56:41.518",
+        "phase": "detect",
+        "message": "发布前兼容性检测完成：10 个旧角色（提示词 3 / 调用方 4 / 解析器 3），112 条失败字段记录，2 个对象必须升级",
+        "ok": true,
+        "detail": "Schema 差异与失败字段由本地 mock + Go 1.24 encoding/json 产出；报告已生成"
+      },
+      {
+        "seq": 2,
+        "at": "17:56:41.518",
+        "phase": "report",
+        "message": "字段映射 / 必填项 / 枚举变更报告与兼容版本 JSON 已落盘",
+        "ok": true,
+        "detail": "report/compat-report.json, report/compat-report.md, artifacts/compat-versions.json"
+      },
+      {
+        "seq": 3,
+        "at": "17:56:41.518",
+        "phase": "registry",
+        "message": "契约注册表初始化：v1 1.0.0 为 active；v2 2.0.0 已注册待发布",
+        "ok": true,
+        "detail": "注册表持有不可变契约快照，飞行请求在入口绑定版本"
+      },
+      {
+        "seq": 4,
+        "at": "17:56:41.518",
+        "phase": "cutover",
+        "message": "切流完成：active=2.0.0；3 个在途 v1 请求绑定原契约并完成，2 个切流后新请求绑定 v2",
+        "ok": true,
+        "detail": "运行中的请求不随 active 指针切换而改变契约"
+      },
+      {
+        "seq": 5,
+        "at": "17:56:41.518",
+        "phase": "verify",
+        "message": "迁移后校验失败，触发回滚流程",
+        "ok": false,
+        "detail": "注入的迁移后校验失败：canary 探针 2/2 未通过（模拟 v2 发布后健康检查异常）；2/2 v2 冒烟样例通过 schema 校验"
+      },
+      {
+        "seq": 6,
+        "at": "17:56:41.518",
+        "phase": "rollback",
+        "message": "迁移失败已回滚：active 指针恢复为 1.0.0；在途请求继续按入口绑定的原契约执行，无中断",
+        "ok": true,
+        "detail": "回滚策略=契约指针切换（contract-pointer-switch），无需重建连接"
+      }
+    ]
+  },
+  "state_file": "report/migration-state-rollback.json"
+}
