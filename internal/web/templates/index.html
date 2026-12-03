@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能体提权审批台 · escalation</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2733;--muted:#667085;--line:#e4e8f0;--brand:#2f54eb;--ok:#15803d;--okbg:#eaf7ee;--bad:#b42318;--badbg:#fdeceb;--pending:#b54708;--pendingbg:#fef3e2;}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#1d39c4,#2f54eb);color:#fff;padding:22px 28px}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;opacity:.88;font-size:13px;max-width:980px}
+.wrap{max-width:1080px;margin:20px auto 60px;padding:0 16px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;min-width:130px;flex:1}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{color:var(--muted);font-size:12px}
+.flash{background:#e6f4ff;border:1px solid #91caff;color:#0958d9;padding:10px 14px;border-radius:8px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.card h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f2f4f8;border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge-pending{background:var(--pendingbg);color:var(--pending)}
+.badge-ok{background:var(--okbg);color:var(--ok)}
+.badge-bad{background:var(--badbg);color:var(--bad)}
+.tag{font-size:11px;padding:1px 7px;border-radius:4px;background:#fff3e8;color:#d46b08;border:1px solid #ffd8bf}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px;margin:12px 0}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
+.field div{word-break:break-all}
+ul.res{margin:2px 0;padding-left:18px}
+.timeline{list-style:none;margin:8px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 12px 16px}
+.timeline li::before{content:"";position:absolute;left:-23px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.timeline li.merged::before{background:#fa8c16}
+.meta{color:var(--muted);font-size:12px}
+.decision{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f8fafc;border:1px dashed var(--line)}
+form.decide{margin-top:12px;display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:center}
+form.decide input,form.decide textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+form.decide textarea{min-height:38px;resize:vertical}
+form.decide .btns{display:flex;gap:8px}
+button{border:0;border-radius:8px;padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-bad{background:#fff;color:var(--bad);border:1px solid #f0a39e}
+button:hover{filter:brightness(.96)}
+h2.section{font-size:17px;margin:28px 0 12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f8fafc;color:var(--muted);font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}
+.empty{color:var(--muted);padding:18px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:12px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:30px 0 10px}
+a{color:var(--brand)}
+@media(max-width:720px){form.decide{grid-template-columns:1fr}form.decide .btns{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>智能体提权审批台</h1>
+  <p>智能体发现权限不足时生成提权申请，说明目标动作、必要范围与最短期限；审批通过后权限只对当前任务生效，任务结束自动回收；重复申请合并但保留新理由。纯 Go 1.24 标准库实现，必要权限由本地 mock 供给。</p>
+</header>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>{{.Counts.Pending}}</b><span>待审批申请</span></div>
+    <div class="stat"><b>{{.Counts.Approved}}</b><span>已批准</span></div>
+    <div class="stat"><b>{{.Counts.Rejected}}</b><span>已拒绝</span></div>
+    <div class="stat"><b>{{.Counts.DuplicateReason}}</b><span>合并保留的重复理由</span></div>
+    <div class="stat"><b>{{.Counts.Revocations}}</b><span>权限回收记录</span></div>
+  </div>
+  {{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}
+  <p class="meta">表单审批无需 JavaScript；页面每 4 秒轮询状态，发现审批结果变化会自动刷新。接口：<a href="/api/requests">/api/requests</a> · <a href="/api/audit">/api/audit</a></p>
+
+  {{if not .Requests}}
+  <div class="empty">暂无提权申请。运行 <span class="mono">go run ./cmd/escalationdemo</span> 后，智能体的申请将出现在这里。</div>
+  {{end}}
+
+  {{range .Requests}}
+  <section class="card" data-request-id="{{.ID}}" data-status="{{.Status}}">
+    <div class="card-head">
+      <div>
+        <h3><span class="mono">{{.ID}}</span><span class="badge {{statusClass .Status}}">{{.Status}}</span>{{if .MergeCount}}<span class="tag">已合并 {{.MergeCount}} 次重复申请</span>{{end}}</h3>
+        <div class="meta">任务 <span class="mono">{{.TaskID}}</span> · 智能体 <span class="mono">{{.AgentID}}</span> · 创建 {{.CreatedAt.Format "2006-01-02 15:04:05"}}</div>
+      </div>
+      <div class="meta">更新 {{.UpdatedAt.Format "2006-01-02 15:04:05"}}<br>授权 <span class="mono">{{if .GrantID}}{{.GrantID}}{{else}}-{{end}}</span></div>
+    </div>
+    <div class="grid">
+      <div class="field"><label>目标动作</label><div><span class="mono">{{.Action.ID}}</span> {{.Action.Description}}</div></div>
+      <div class="field"><label>最短期限</label><div><b>{{.MinDurationText}}</b> <span class="meta">授权 TTL 上限，任务结束立即回收</span></div></div>
+      <div class="field"><label>必要范围 · 资源类型</label><div><span class="mono">{{.Scope.ResourceType}}</span></div></div>
+      <div class="field"><label>必要范围 · 操作</label><div>{{range .Scope.Operations}}<span class="mono">{{.}}</span> {{end}}</div></div>
+      <div class="field" style="grid-column:1/-1"><label>必要范围 · 资源（最小集合）</label><ul class="res">{{range .Scope.Resources}}<li class="mono">{{.}}</li>{{end}}</ul></div>
+    </div>
+    <div class="field"><label>申请理由（首次理由 + 重复合并保留的新理由）</label>
+      <ul class="timeline">
+        {{range $i, $reason := .Reasons}}
+        <li class="{{if gt $i 0}}merged{{end}}">
+          <div>{{$reason.Reason}}{{if gt $i 0}}<span class="tag">重复合并 · 新理由 #{{$i}}</span>{{end}}</div>
+          <div class="meta">{{$reason.Source}} · {{$reason.At.Format "2006-01-02 15:04:05"}}</div>
+        </li>
+        {{end}}
+      </ul>
+    </div>
+    {{if .Decision}}
+    <div class="decision"><b>审批结论：{{if .Decision.Approved}}批准{{else}}拒绝{{end}}</b> · 审批人 {{.Decision.DecidedBy}} · {{.Decision.At.Format "2006-01-02 15:04:05"}}{{if .Decision.Note}}<div>意见：{{.Decision.Note}}</div>{{end}}</div>
+    {{end}}
+    {{if eq .Status "pending"}}
+    <form class="decide" method="post" action="/requests/{{.ID}}/approve">
+      <input name="decided_by" value="审批员" aria-label="审批人">
+      <textarea name="note" placeholder="审批意见（可选）；批准后权限仅对当前任务生效，任务结束自动回收"></textarea>
+      <div class="btns">
+        <button class="btn-bad" type="submit" formaction="/requests/{{.ID}}/reject">拒绝</button>
+        <button class="btn-ok" type="submit">批准</button>
+      </div>
+    </form>
+    {{end}}
+  </section>
+  {{end}}
+
+  <h2 class="section">重复理由留痕（JSON 文件 <span class="mono">data/audit.json</span> → duplicate_reasons）</h2>
+  {{if .Audit.DuplicateReasons}}
+  <table>
+    <thead><tr><th>记录 ID</th><th>申请</th><th>任务</th><th>合并次数</th><th>保留的新理由</th><th>来源 / 时间</th></tr></thead>
+    <tbody>
+    {{range .Audit.DuplicateReasons}}
+      <tr>
+        <td class="mono">{{.ID}}</td>
+        <td class="mono">{{.RequestID}}</td>
+        <td class="mono">{{.TaskID}}</td>
+        <td>{{.MergeCount}}</td>
+        <td>{{.NewReason}}</td>
+        <td class="meta">{{.Source}}<br>{{.At.Format "2006-01-02 15:04:05"}}</td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <div class="empty">暂无重复合并记录。</div>
+  {{end}}
+
+  <h2 class="section">权限回收结果（JSON 文件 <span class="mono">data/audit.json</span> → revocations）</h2>
+  {{if .Audit.Revocations}}
+  <table>
+    <thead><tr><th>回收记录</th><th>任务 / 触发</th><th>结果统计</th><th>授权回收明细</th><th>时间 / 原因</th></tr></thead>
+    <tbody>
+    {{range .Audit.Revocations}}
+      <tr>
+        <td class="mono">{{.ID}}</td>
+        <td class="mono">{{.TaskID}}<br>{{.Trigger}}</td>
+        <td>{{.Result}}<br><span class="meta">回收 {{.RevokedCount}} · 过期 {{.ExpiredCount}} · 失败 {{.FailedCount}}</span></td>
+        <td>{{range .Grants}}<div class="mono">{{.GrantID}} {{.ActionID}} → {{.Status}}{{if .Detail}}（{{.Detail}}）{{end}}</div>{{end}}</td>
+        <td class="meta">{{.At.Format "2006-01-02 15:04:05"}}<br>{{.Reason}}</td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <div class="empty">暂无权限回收记录。任务结束后回收结果会出现在这里并写入 JSON。</div>
+  {{end}}
+
+  <footer>escalation · Go 1.24 标准库（net/http · html/template · encoding/json · time · crypto/rand · sync）· 必要权限由本地 mock 供给 · 页面生成于 {{.Generated.Format "2006-01-02 15:04:05"}}</footer>
+</div>
+<script>
+(function () {
+  var initial = {};
+  document.querySelectorAll('section.card[data-request-id]').forEach(function (card) {
+    initial[card.getAttribute('data-request-id')] = card.getAttribute('data-status');
+  });
+  setInterval(function () {
+    fetch('/api/requests', { headers: { 'Accept': 'application/json' } })
+      .then(function (resp) { return resp.json(); })
+      .then(function (data) {
+        var changed = false;
+        (data.requests || []).forEach(function (req) {
+          if (Object.prototype.hasOwnProperty.call(initial, req.id) && initial[req.id] !== req.status) {
+            changed = true;
+          }
+        });
+        if (changed) { window.location.reload(); }
+      })
+      .catch(function () {});
+  }, 4000);
+})();
+</script>
+</body>
+</html>

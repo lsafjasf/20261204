@@ -1,0 +1,7 @@
+# 演示运行时生成的 JSON 审计数据目录
+/data/
+
+# 临时文件与测试产物
+*.tmp
+*.test
+/escalationdemo
