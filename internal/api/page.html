@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedding 模型迁移控制台 · Go 1.24 标准库</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#172033; --muted:#5d6b85; --line:#e3e8f2;
+  --brand:#3949c9; --brand-soft:#eef0fe; --old:#d97706; --old-soft:#fdf3e3;
+  --new:#059669; --new-soft:#e7f7f1; --danger:#dc2626; --danger-soft:#fdecec;
+  --ok:#059669; --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
+header.top{background:linear-gradient(120deg,#1e2a5e,#3949c9 60%,#4f63d8);color:#fff;padding:22px 28px}
+.top-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+header h1{margin:0;font-size:21px;letter-spacing:.5px}
+header .sub{opacity:.85;font-size:13px;margin-top:4px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
+.wrap{max-width:1180px;margin:22px auto;padding:0 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+.card h2{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:9px}
+.card .desc{color:var(--muted);font-size:13px;margin:0 0 16px}
+.step-no{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand);align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;font-weight:600;transition:.15s}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px rgba(57,73,201,.18)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.newbtn{background:var(--new);border-color:var(--new);color:#fff}
+button.ghost{background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+button.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+select,input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+input[type=text]{flex:1;min-width:220px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.model-card{border:1px solid var(--line);border-radius:12px;padding:16px;overflow:hidden}
+.model-card.old{border-top:4px solid var(--old);background:linear-gradient(180deg,var(--old-soft),#fff 42%)}
+.model-card.new{border-top:4px solid var(--new);background:linear-gradient(180deg,var(--new-soft),#fff 42%)}
+.model-card h3{margin:0 0 2px;font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.tag.old{background:var(--old-soft);color:var(--old)}
+.tag.new{background:var(--new-soft);color:var(--new)}
+.tag.active{background:var(--new-soft);color:var(--new)}
+.tag.candidate{background:#eef0fe;color:var(--brand)}
+.tag.retained{background:#eef1f6;color:var(--muted)}
+dl.spec{display:grid;grid-template-columns:88px 1fr;gap:5px 10px;margin:12px 0 0;font-size:13px}
+dl.spec dt{color:var(--muted)} dl.spec dd{margin:0;font-weight:600;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:12px;background:#fafbfe}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.table-scroll table{margin:0}
+.diff-changed{color:var(--danger);font-weight:700}
+.diff-same{color:var(--ok);font-weight:700}
+.gate{border-radius:12px;padding:14px 16px;margin-top:14px;font-weight:600;display:none;align-items:center;gap:10px}
+.gate.show{display:flex}
+.gate.pass{background:var(--new-soft);color:#065f46;border:1px solid #b7e4d4}
+.gate.fail{background:var(--danger-soft);color:#991b1b;border:1px solid #f3c2c2}
+.hist{display:flex;align-items:flex-end;gap:2px;height:110px;margin:12px 0 6px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.hist .bar{flex:1;min-width:3px;border-radius:3px 3px 0 0;opacity:.85}
+.hist.old .bar{background:linear-gradient(180deg,#f5b454,var(--old))}
+.hist.new .bar{background:linear-gradient(180deg,#46d3a0,var(--new))}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stat{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat .k{font-size:11px;color:var(--muted)} .stat .v{font-weight:700;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:52px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+.track{height:10px;background:#eef1f7;border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.fill.old{background:var(--old)} .fill.new{background:var(--new)}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+ul.notes{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+ul.notes li{margin:4px 0}
+pre.json{background:#0f1730;color:#d7e0ff;border-radius:12px;padding:14px;max-height:320px;overflow:auto;font-size:12px;line-height:1.55;margin:0;white-space:pre-wrap;word-break:break-all}
+.result-hit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;display:flex;gap:12px;align-items:flex-start}
+.result-hit .rank{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px}
+.result-hit .body{flex:1;min-width:0}
+.result-hit .title{font-weight:600;word-break:break-all}
+.result-hit .meta{color:var(--muted);font-size:12px}
+.score{font-weight:700;font-variant-numeric:tabular-nums;color:var(--brand)}
+.flag-rel{color:var(--new);font-weight:700}
+.flag-irrel{color:var(--muted)}
+#toast{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:50}
+.toast-item{padding:11px 16px;border-radius:10px;color:#fff;font-size:13px;box-shadow:var(--shadow);max-width:380px;animation:slide .2s ease}
+.toast-item.err{background:var(--danger)} .toast-item.ok{background:var(--new)} .toast-item.info{background:#334155}
+@keyframes slide{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-2px;margin-right:6px}
+button:not(.primary):not(.newbtn) .spin{border-color:rgba(57,73,201,.25);border-top-color:var(--brand)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.muted{color:var(--muted)} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:#f1f4fa;color:var(--muted)}
+.footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <h1>Embedding 模型迁移控制台</h1>
+      <div class="sub">维度 · 归一化 · 相似度分布对照 → 重建前召回门禁 → 版本索引保留与 JSON 映射持久化</div>
+    </div>
+    <div class="badges">
+      <span class="badge" id="badge-go">Go 1.24 标准库编排</span>
+      <span class="badge">新旧分布本地 mock</span>
+      <span class="badge">新旧索引禁止混查</span>
+      <span class="badge" id="badge-health">健康检查中…</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+  <section class="card">
+    <h2><span class="step-no">1</span>模型规格与相似度分布对照</h2>
+    <p class="desc">对比两代 mock 嵌入模型的维度、归一化方式与打分度量，并统计本地 mock 模拟的查询-文档相似度分布（24 桶直方图与分位数）。</p>
+    <div class="row" style="margin-bottom:14px">
+      <button class="primary" id="btn-compare">运行规格 / 分布对照</button>
+      <span class="pill" id="compare-time">尚未运行</span>
+    </div>
+    <div class="grid2" id="spec-grid"><div class="muted">点击按钮加载两代模型规格…</div></div>
+    <h3 style="font-size:14px;margin:18px 0 8px">规格差异</h3>
+    <div class="table-scroll" style="max-height:none">
+      <table id="diff-table"><thead><tr><th>对照轴</th><th>旧版 v1</th><th>新版 v2</th><th>是否变化</th><th>说明</th></tr></thead><tbody><tr><td colspan="5" class="muted">运行对照后展示</td></tr></tbody></table>
+    </div>
+    <h3 style="font-size:14px;margin:18px 0 8px">相似度分布</h3>
+    <div class="grid2" id="dist-grid"><div class="muted">运行对照后展示直方图与统计…</div></div>
+    <ul class="notes" id="compare-notes"></ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">2</span>重建索引前的召回对照</h2>
+    <p class="desc">使用同一组 32 条带相关性标注的查询，分别在独立的 v1 / v2 索引上计算 Recall@1/3/5/10 与命中率。召回对照通过门禁前，重建接口会拒绝提升新版本。</p>
+    <div class="row" style="margin-bottom:14px">
+      <button class="primary" id="btn-recall">运行召回对照</button>
+      <span class="pill" id="recall-time">尚未运行</span>
+    </div>
+    <div id="gate-banner" class="gate"></div>
+    <div class="table-scroll" style="max-height:none;margin-top:14px">
+      <table id="recall-table"><thead><tr><th class="num">K</th><th class="num">旧 Recall@K</th><th class="num">新 Recall@K</th><th class="num">Delta</th><th class="num">旧 Hit@K</th><th class="num">新 Hit@K</th><th>对照</th></tr></thead><tbody><tr><td colspan="7" class="muted">运行召回对照后展示</td></tr></tbody></table>
+    </div>
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer;font-weight:600">逐查询明细（Recall@1/3/5/10 与 Top5 命中）</summary>
+      <div class="table-scroll" style="margin-top:8px"><table id="query-table"></table></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">3</span>门禁通过后重建并提升版本</h2>
+    <p class="desc">重建动作会再次校验召回门禁：通过后将 v2 提升为 active，v1 保留为 retained（仍可显式查询/回滚），并把文档↔版本映射写入 JSON 文件。</p>
+    <div class="row">
+      <button class="newbtn" id="btn-rebuild">执行重建并提升 v2</button>
+      <button class="ghost" id="btn-activate-v1">切回 active = v1（回滚）</button>
+      <span class="pill" id="rebuild-time">尚未重建</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">4</span>版本索引与 JSON 映射持久化</h2>
+    <p class="desc">注册表同时持有所有版本索引；<span class="mono">mapping.json</span> 记录每个文档属于哪些向量版本、模型维度与索引时间。刷新页面后服务会按映射恢复版本索引。</p>
+    <div class="grid2">
+      <div>
+        <div id="version-cards" class="grid" style="display:grid;grid-template-columns:1fr;gap:10px"></div>
+      </div>
+      <div>
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <strong style="font-size:13px">mapping.json</strong>
+          <button class="sm" id="btn-refresh-mapping">刷新映射</button>
+        </div>
+        <pre class="json" id="mapping-json">加载中…</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">5</span>单版本检索（新旧索引不混查）</h2>
+    <p class="desc">每次检索必须显式选择一个版本；请求只会在该版本的独立索引与向量空间内执行，接口层不存在跨版本合并查询。</p>
+    <form id="search-form" class="row">
+      <select id="search-version" aria-label="向量版本"></select>
+      <input type="text" id="search-query" placeholder="例如：HNSW 多层图如何剪枝？ / 归一化与余弦相似度" value="HNSW 图索引的邻接表剪枝实践">
+      <select id="search-k"><option value="3">Top 3</option><option value="5" selected>Top 5</option><option value="10">Top 10</option></select>
+      <button class="primary" type="submit">检索</button>
+    </form>
+    <div class="note" id="search-scope"></div>
+    <div id="search-results" style="margin-top:12px"></div>
+  </section>
+
+  <div class="footer">embedding-migration · Go 1.24 标准库（net/http / encoding/json / sync / math/rand/v2）· 数据与分布均为本地确定性 mock</div>
+</main>
+<div id="toast"></div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+function esc(v){
+  return String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function fmt(x, d = 4){
+  if (x === null || x === undefined || Number.isNaN(Number(x))) return "—";
+  return Number(x).toFixed(d);
+}
+function pct(x){ return (Number(x) * 100).toFixed(1) + "%"; }
+
+async function api(path, options = {}){
+  const res = await fetch(path, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  let body = null;
+  try { body = await res.json(); } catch { body = null; }
+  if (!res.ok) {
+    const msg = body?.error?.message || (`HTTP ${res.status}`);
+    const err = new Error(msg);
+    err.status = res.status;
+    err.body = body;
+    throw err;
+  }
+  return body;
+}
+
+function toast(message, kind = "info", ms = 3600){
+  const box = $("toast");
+  const el = document.createElement("div");
+  el.className = "toast-item " + kind;
+  el.textContent = message;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity .3s"; setTimeout(() => el.remove(), 320); }, ms);
+}
+
+async function withButton(btn, busyText, fn){
+  if (!btn) return fn();
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>' + busyText;
+  try { return await fn(); }
+  finally { btn.disabled = false; btn.innerHTML = original; }
+}
+
+function statusTag(status){
+  const map = { active: ["active","active"], candidate: ["candidate","候选"], retained: ["retained","保留"] };
+  const [cls, label] = map[status] || ["retained", status];
+  return `<span class="tag ${cls}">${esc(label)}</span>`;
+}
+
+function renderSpecs(res){
+  const card = (role, p) => `
+    <div class="model-card ${role}">
+      <h3>${esc(p.name)}${role === "old" ? '<span class="tag old">旧版 v1</span>' : '<span class="tag new">新版 v2</span>'}</h3>
+      <div class="muted mono">${esc(p.model_id)}</div>
+      <dl class="spec">
+        <dt>版本 ID</dt><dd class="mono">${esc(p.version_id)}</dd>
+        <dt>维度</dt><dd>${p.dim} 维</dd>
+        <dt>归一化</dt><dd>${esc(p.normalization)}</dd>
+        <dt>相似度度量</dt><dd>${esc(p.metric)}</dd>
+        <dt>簇噪声 mock</dt><dd>${fmt(p.noise_sigma, 2)}</dd>
+        <dt>索引文档数</dt><dd>${p.doc_count}</dd>
+      </dl>
+    </div>`;
+  $("spec-grid").innerHTML = card("old", res.old) + card("new", res.new);
+
+  $("diff-table").querySelector("tbody").innerHTML = (res.diffs || []).map((d) => `
+    <tr>
+      <td><strong>${esc(d.label)}</strong><div class="muted mono" style="font-size:11px">${esc(d.key)}</div></td>
+      <td class="mono">${esc(typeof d.old === "number" ? d.old : d.old)}</td>
+      <td class="mono">${esc(typeof d.new === "number" ? d.new : d.new)}</td>
+      <td>${d.changed ? '<span class="diff-changed">已变化</span>' : '<span class="diff-same">一致</span>'}</td>
+      <td class="muted" style="white-space:normal;min-width:260px">${esc(d.note)}</td>
+    </tr>`).join("");
+
+  $("compare-notes").innerHTML = (res.notes || []).map((n) => `<li>${esc(n)}</li>`).join("");
+  $("compare-time").textContent = "完成于 " + new Date(res.generated_at).toLocaleTimeString("zh-CN");
+  renderDistributions(res.distributions || []);
+}
+
+function histogramHTML(d){
+  const bins = d.histogram || [];
+  const maxCount = Math.max(1, ...bins.map((b) => b.count));
+  const bars = bins.map((b) =>
+    `<div class="bar" style="height:${(b.count / maxCount * 100).toFixed(1)}%" title="[${fmt(b.left,3)}, ${fmt(b.right,3)}] 计数 ${b.count}"></div>`).join("");
+  return `<div class="hist ${d.version_id === "v1" ? "old" : "new"}">${bars}</div>
+  <div class="axis"><span>${fmt(d.min, 3)}</span><span>查询×文档分数（${d.samples} 个样本）</span><span>${fmt(d.max, 3)}</span></div>`;
+}
+
+function stat(k, v){ return `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`; }
+
+function renderDistributions(dists){
+  $("dist-grid").innerHTML = dists.map((d) => `
+    <div class="model-card ${d.version_id === "v1" ? "old" : "new"}">
+      <h3>${esc(d.model_id)} <span class="pill">${esc(d.metric)} · ${esc(d.normalization)}</span></h3>
+      ${histogramHTML(d)}
+      <div class="stats">
+        ${stat("均值", fmt(d.mean))}${stat("标准差", fmt(d.std))}
+        ${stat("P50", fmt(d.p50))}${stat("P95", fmt(d.p95))}
+        ${stat("P99", fmt(d.p99))}${stat("相关文档均分", fmt(d.relevant_mean))}
+        ${stat("无关文档均分", fmt(d.non_relevant_mean))}${stat("正负分离度", fmt(d.separation))}
+      </div>
+    </div>`).join("");
+}
+
+async function loadModels(){
+  try {
+    const data = await api("/api/models");
+    if (!$("spec-grid").dataset.loaded) {
+      const fake = { old: data.profiles[0], new: data.profiles[1], diffs: [], notes: [] };
+      $("spec-grid").innerHTML = `
+        <div class="model-card old"><h3>${esc(data.profiles[0].name)}<span class="tag old">旧版 v1</span></h3>
+          <dl class="spec"><dt>维度</dt><dd>${data.profiles[0].dim} 维</dd><dt>归一化</dt><dd>${esc(data.profiles[0].normalization)}</dd><dt>度量</dt><dd>${esc(data.profiles[0].metric)}</dd></dl></div>
+        <div class="model-card new"><h3>${esc(data.profiles[1].name)}<span class="tag new">新版 v2</span></h3>
+          <dl class="spec"><dt>维度</dt><dd>${data.profiles[1].dim} 维</dd><dt>归一化</dt><dd>${esc(data.profiles[1].normalization)}</dd><dt>度量</dt><dd>${esc(data.profiles[1].metric)}</dd></dl></div>`;
+      $("spec-grid").dataset.loaded = "1";
+    }
+  } catch (e) { /* 页面其他流程会暴露错误 */ }
+}
+
+function renderRecall(rep){
+  $("recall-time").textContent = "完成于 " + new Date().toLocaleTimeString("zh-CN") + ` · ${rep.query_count} 条查询`;
+  const gate = $("gate-banner");
+  gate.className = "gate show " + (rep.gate.pass ? "pass" : "fail");
+  gate.innerHTML = (rep.gate.pass ? "✅ 召回门禁通过：" : "⛔ 召回门禁未通过：") + esc(rep.gate.message) +
+    ` <span class="pill">准则：${esc(rep.gate.criterion)}</span>`;
+
+  $("recall-table").querySelector("tbody").innerHTML = rep.per_k.map((r) => {
+    const cls = r.delta >= 0 ? "diff-same" : "diff-changed";
+    return `<tr>
+      <td class="num"><strong>@${r.k}</strong></td>
+      <td class="num">${fmt(r.old_recall)}</td>
+      <td class="num"><strong style="color:var(--new)">${fmt(r.new_recall)}</strong></td>
+      <td class="num ${cls}">${r.delta >= 0 ? "+" : ""}${fmt(r.delta)}</td>
+      <td class="num">${pct(r.old_hit_rate)}</td>
+      <td class="num">${pct(r.new_hit_rate)}</td>
+      <td style="min-width:220px">
+        <div class="bar-row" style="grid-template-columns:34px 1fr 48px"><span class="muted">旧</span><div class="track"><div class="fill old" style="width:${Math.min(100, r.old_recall*100)}%"></div></div><span class="num">${fmt(r.old_recall,3)}</span></div>
+        <div class="bar-row" style="grid-template-columns:34px 1fr 48px"><span class="muted">新</span><div class="track"><div class="fill new" style="width:${Math.min(100, r.new_recall*100)}%"></div></div><span class="num">${fmt(r.new_recall,3)}</span></div>
+      </td></tr>`;
+  }).join("");
+
+  $("query-table").innerHTML = `<thead><tr>
+    <th>查询</th><th>文本</th><th class="num">R@1 旧/新</th><th class="num">R@3 旧/新</th>
+    <th class="num">R@5 旧/新</th><th class="num">R@10 旧/新</th><th>Top5 相关命中（旧 → 新）</th>
+  </tr></thead><tbody>` + rep.queries.map((q) => {
+    const kd = {};
+    q.k_details.forEach((d) => { kd[d.k] = d; });
+    const cell = (k) => kd[k] ? `<span style="color:var(--old)">${fmt(kd[k].old_recall,2)}</span> / <span style="color:var(--new);font-weight:700">${fmt(kd[k].new_recall,2)}</span>` : "—";
+    const chips = (hits) => hits.map((h) => `<span class="pill ${h.relevant ? "flag-rel" : "flag-irrel"}" title="${esc(h.title)} · score ${fmt(h.score)}" style="${h.relevant ? "background:var(--new-soft)" : ""}">${esc(h.doc_id)}${h.relevant ? "✓" : ""}</span>`).join(" ");
+    return `<tr>
+      <td class="mono">${esc(q.query_id)}<div class="muted" style="font-size:11px">${esc(q.group_id)}</div></td>
+      <td style="white-space:normal;min-width:240px">${esc(q.text)}</td>
+      <td class="num">${cell(1)}</td><td class="num">${cell(3)}</td>
+      <td class="num">${cell(5)}</td><td class="num">${cell(10)}</td>
+      <td style="white-space:normal;min-width:300px"><div style="margin-bottom:4px">旧：${chips(q.old_top)}</div><div>新：${chips(q.new_top)}</div></td>
+    </tr>`;
+  }).join("") + "</tbody>";
+}
+
+function renderVersions(versions, active){
+  $("version-cards").innerHTML = versions.map((v) => `
+    <div class="model-card ${v.version_id === "v1" ? "old" : "new"}" style="padding:14px">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">${esc(v.version_id)} · ${esc(v.model_id)} ${statusTag(v.status)}${v.version_id === active ? '<span class="tag active">当前 active</span>' : ""}</h3>
+        <button class="sm ghost" data-activate="${esc(v.version_id)}">切换为 active</button>
+      </div>
+      <dl class="spec" style="grid-template-columns:76px 1fr;margin-top:8px">
+        <dt>维度</dt><dd>${v.dim} 维</dd>
+        <dt>归一化/度量</dt><dd>${esc(v.normalization)} / ${esc(v.metric)}</dd>
+        <dt>文档数</dt><dd>${v.doc_count}</dd>
+        <dt>构建来源</dt><dd>${esc(v.source)} · ${new Date(v.built_at).toLocaleString("zh-CN")}</dd>
+      </dl>
+    </div>`).join("");
+  const sel = $("search-version");
+  const current = sel.value;
+  sel.innerHTML = versions.map((v) => `<option value="${esc(v.version_id)}">${esc(v.version_id)}（${v.dim}维 · ${esc(v.metric)} · ${v.doc_count} 篇）</option>`).join("");
+  if (versions.some((v) => v.version_id === current)) sel.value = current;
+  else if (active) sel.value = active;
+  $("search-scope").textContent = `当前检索仅作用于选中的单一索引（${sel.value}），不会合并 v1/v2 结果。`;
+}
+
+async function loadMapping(){
+  const m = await api("/api/mapping");
+  $("mapping-json").textContent = JSON.stringify(m, null, 2);
+}
+
+async function refreshState(){
+  const st = await api("/api/migration/state");
+  renderVersions(st.versions || [], st.active_version);
+  if (st.rebuilt_at) $("rebuild-time").textContent = "重建于 " + new Date(st.rebuilt_at).toLocaleString("zh-CN");
+  if (st.last_recall) {
+    $("recall-time").textContent = "最近召回对照 " + new Date(st.last_recall.generated_at).toLocaleTimeString("zh-CN") +
+      ` · R@${st.last_recall.primary_k} 旧 ${fmt(st.last_recall.old_recall,3)} / 新 ${fmt(st.last_recall.new_recall,3)}`;
+  }
+  return st;
+}
+
+async function loadLatestReport(){
+  try { renderRecall(await api("/api/migration/recall/latest")); } catch { /* 尚未运行 */ }
+}
+
+async function loadHealth(){
+  try {
+    const h = await api("/api/health");
+    $("badge-health").textContent = `服务正常 · ${h.go_version}`;
+    $("badge-go").textContent = h.go_version + " 标准库编排";
+  } catch { $("badge-health").textContent = "服务不可达"; }
+}
+
+$("btn-compare").addEventListener("click", async (e) => {
+  await withButton(e.currentTarget, "对照中…", async () => {
+    try {
+      const res = await api("/api/migration/compare", { method: "POST" });
+      renderSpecs(res);
+      await refreshState();
+      toast("维度/归一化/分布对照完成，v2 候选索引已就绪", "ok");
+    } catch (err) { toast("对照失败：" + err.message, "err", 6000); }
+  });
+});
+
+$("btn-recall").addEventListener("click", async (e) => {
+  await withButton(e.currentTarget, "召回计算中…", async () => {
+    try {
+      const rep = await api("/api/migration/recall", { method: "POST" });
+      renderRecall(rep);
+      await refreshState();
+      toast(rep.gate.pass ? "召回对照完成，门禁通过" : "召回对照完成，但门禁未通过", rep.gate.pass ? "ok" : "err", 5000);
+    } catch (err) { toast("召回对照失败：" + err.message, "err", 6000); }
+  });
+});
+
+$("btn-rebuild").addEventListener("click", async (e) => {
+  await withButton(e.currentTarget, "重建中…", async () => {
+    try {
+      const res = await api("/api/migration/rebuild", { method: "POST" });
+      renderRecall(res.report);
+      await Promise.all([refreshState(), loadMapping()]);
+      toast(`重建完成：${res.promoted_version} 已提升为 active，${res.retained.join("/")} 索引保留`, "ok", 5000);
+    } catch (err) {
+      if (err.status === 409 && err.body?.report) renderRecall(err.body.report);
+      toast("重建被拦截：" + err.message, "err", 7000);
+    }
+  });
+});
+
+$("btn-activate-v1").addEventListener("click", async () => {
+  try {
+    await api("/api/versions/activate", { method: "POST", body: JSON.stringify({ version: "v1" }) });
+    await Promise.all([refreshState(), loadMapping()]);
+    toast("已切回 active = v1，v2 索引仍保留可查", "ok");
+  } catch (err) { toast("切换失败：" + err.message, "err"); }
+});
+
+$("btn-refresh-mapping").addEventListener("click", async () => {
+  try { await loadMapping(); toast("mapping.json 已刷新", "ok", 1800); }
+  catch (err) { toast("映射读取失败：" + err.message, "err"); }
+});
+
+$("version-cards").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-activate]");
+  if (!btn) return;
+  const version = btn.dataset.activate;
+  try {
+    await api("/api/versions/activate", { method: "POST", body: JSON.stringify({ version }) });
+    await Promise.all([refreshState(), loadMapping()]);
+    toast(`active 已切换为 ${version}（所有版本索引均保留）`, "ok");
+  } catch (err) { toast("切换失败：" + err.message, "err"); }
+});
+
+$("search-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button[type=submit]");
+  const version = $("search-version").value;
+  const query = $("search-query").value.trim();
+  const k = Number($("search-k").value);
+  if (!query) { toast("请输入检索文本", "err"); return; }
+  await withButton(btn, "检索中…", async () => {
+    try {
+      const res = await api("/api/search", { method: "POST", body: JSON.stringify({ version, query, k }) });
+      $("search-scope").textContent = `仅查询 ${res.version.version_id} 单一索引（${res.version.model_id}，${res.version.dim} 维，${res.version.normalization}/${res.version.metric}），未跨版本混查。`;
+      $("search-results").innerHTML = res.hits.map((h) => `
+        <div class="result-hit">
+          <div class="rank">${h.rank}</div>
+          <div class="body">
+            <div class="title">${esc(h.title)}</div>
+            <div class="meta"><span class="mono">${esc(h.doc_id)}</span> · 相似度得分 <span class="score">${fmt(h.score, 6)}</span></div>
+          </div>
+        </div>`).join("") || '<div class="muted">无结果</div>';
+    } catch (err) {
+      $("search-results").innerHTML = `<div class="gate fail show">检索失败：${esc(err.message)}</div>`;
+      toast("检索失败：" + err.message, "err");
+    }
+  });
+});
+
+(async function init(){
+  await loadHealth();
+  await loadModels();
+  try { await refreshState(); } catch (e) { toast("状态加载失败：" + e.message, "err"); }
+  try { await loadMapping(); } catch (e) { /* mapping may be unavailable in tests */ }
+  await loadLatestReport();
+  $("search-version").addEventListener("change", () => {
+    const v = $("search-version").value;
+    $("search-scope").textContent = `当前检索仅作用于选中的单一索引（${v}），不会合并 v1/v2 结果。`;
+  });
+})();
+</script>
+</body>
+</html>

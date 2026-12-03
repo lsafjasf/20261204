@@ -1,0 +1,3917 @@
+{
+  "schema_version": 1,
+  "active_version": "v2",
+  "updated_at": "2026-12-03T20:55:56.926071543Z",
+  "versions": [
+    {
+      "version_id": "v1",
+      "model_id": "mock-embed-v1",
+      "model_name": "MockEmbed V1（旧版模型）",
+      "dim": 256,
+      "normalization": "none",
+      "metric": "dot",
+      "status": "retained",
+      "doc_count": 192,
+      "created_at": "2026-12-03T20:55:56.923465844Z",
+      "built_at": "2026-12-03T20:55:56.923465844Z",
+      "source": "mock-seed"
+    },
+    {
+      "version_id": "v2",
+      "model_id": "mock-embed-v2",
+      "model_name": "MockEmbed V2（新版模型）",
+      "dim": 768,
+      "normalization": "l2",
+      "metric": "cosine",
+      "status": "active",
+      "doc_count": 192,
+      "created_at": "2026-12-03T20:55:56.925723429Z",
+      "built_at": "2026-12-03T20:55:56.925723429Z",
+      "source": "mock-seed"
+    }
+  ],
+  "documents": {
+    "doc-001": {
+      "id": "doc-001",
+      "title": "向量数据库｜HNSW 图索引｜多层图构建 案例1",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-hnsw-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-002": {
+      "id": "doc-002",
+      "title": "向量数据库｜HNSW 图索引｜多层图构建 案例2",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-hnsw-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-003": {
+      "id": "doc-003",
+      "title": "向量数据库｜HNSW 图索引｜多层图构建 案例3",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-hnsw-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-004": {
+      "id": "doc-004",
+      "title": "向量数据库｜HNSW 图索引｜邻接表剪枝 案例1",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-hnsw-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-005": {
+      "id": "doc-005",
+      "title": "向量数据库｜HNSW 图索引｜邻接表剪枝 案例2",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-hnsw-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-006": {
+      "id": "doc-006",
+      "title": "向量数据库｜HNSW 图索引｜邻接表剪枝 案例3",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-hnsw-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-007": {
+      "id": "doc-007",
+      "title": "向量数据库｜IVF 聚类分区｜聚类中心训练 案例1",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-ivf-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-008": {
+      "id": "doc-008",
+      "title": "向量数据库｜IVF 聚类分区｜聚类中心训练 案例2",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-ivf-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-009": {
+      "id": "doc-009",
+      "title": "向量数据库｜IVF 聚类分区｜聚类中心训练 案例3",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-ivf-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-010": {
+      "id": "doc-010",
+      "title": "向量数据库｜IVF 聚类分区｜探针数调优 案例1",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-ivf-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-011": {
+      "id": "doc-011",
+      "title": "向量数据库｜IVF 聚类分区｜探针数调优 案例2",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-ivf-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-012": {
+      "id": "doc-012",
+      "title": "向量数据库｜IVF 聚类分区｜探针数调优 案例3",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-ivf-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-013": {
+      "id": "doc-013",
+      "title": "向量数据库｜乘积量化压缩｜码本训练 案例1",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-pq-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-014": {
+      "id": "doc-014",
+      "title": "向量数据库｜乘积量化压缩｜码本训练 案例2",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-pq-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-015": {
+      "id": "doc-015",
+      "title": "向量数据库｜乘积量化压缩｜码本训练 案例3",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-pq-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-016": {
+      "id": "doc-016",
+      "title": "向量数据库｜乘积量化压缩｜压缩比评估 案例1",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-pq-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-017": {
+      "id": "doc-017",
+      "title": "向量数据库｜乘积量化压缩｜压缩比评估 案例2",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-pq-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-018": {
+      "id": "doc-018",
+      "title": "向量数据库｜乘积量化压缩｜压缩比评估 案例3",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-pq-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-019": {
+      "id": "doc-019",
+      "title": "向量数据库｜元数据过滤检索｜过滤下推 案例1",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-filter-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-020": {
+      "id": "doc-020",
+      "title": "向量数据库｜元数据过滤检索｜过滤下推 案例2",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-filter-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-021": {
+      "id": "doc-021",
+      "title": "向量数据库｜元数据过滤检索｜过滤下推 案例3",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-filter-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-022": {
+      "id": "doc-022",
+      "title": "向量数据库｜元数据过滤检索｜标量条件 案例1",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-filter-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-023": {
+      "id": "doc-023",
+      "title": "向量数据库｜元数据过滤检索｜标量条件 案例2",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-filter-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-024": {
+      "id": "doc-024",
+      "title": "向量数据库｜元数据过滤检索｜标量条件 案例3",
+      "topic_id": "topic-vector-db",
+      "group_id": "sub-filter-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-025": {
+      "id": "doc-025",
+      "title": "嵌入模型｜向量维度选择｜维度权衡 案例1",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-dim-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-026": {
+      "id": "doc-026",
+      "title": "嵌入模型｜向量维度选择｜维度权衡 案例2",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-dim-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-027": {
+      "id": "doc-027",
+      "title": "嵌入模型｜向量维度选择｜维度权衡 案例3",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-dim-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-028": {
+      "id": "doc-028",
+      "title": "嵌入模型｜向量维度选择｜降维影响 案例1",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-dim-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-029": {
+      "id": "doc-029",
+      "title": "嵌入模型｜向量维度选择｜降维影响 案例2",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-dim-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-030": {
+      "id": "doc-030",
+      "title": "嵌入模型｜向量维度选择｜降维影响 案例3",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-dim-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-031": {
+      "id": "doc-031",
+      "title": "嵌入模型｜归一化策略｜L2 归一化 案例1",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-norm-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-032": {
+      "id": "doc-032",
+      "title": "嵌入模型｜归一化策略｜L2 归一化 案例2",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-norm-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-033": {
+      "id": "doc-033",
+      "title": "嵌入模型｜归一化策略｜L2 归一化 案例3",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-norm-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-034": {
+      "id": "doc-034",
+      "title": "嵌入模型｜归一化策略｜原始模长 案例1",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-norm-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-035": {
+      "id": "doc-035",
+      "title": "嵌入模型｜归一化策略｜原始模长 案例2",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-norm-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-036": {
+      "id": "doc-036",
+      "title": "嵌入模型｜归一化策略｜原始模长 案例3",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-norm-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-037": {
+      "id": "doc-037",
+      "title": "嵌入模型｜批量编码｜批大小 案例1",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-batch-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-038": {
+      "id": "doc-038",
+      "title": "嵌入模型｜批量编码｜批大小 案例2",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-batch-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-039": {
+      "id": "doc-039",
+      "title": "嵌入模型｜批量编码｜批大小 案例3",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-batch-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-040": {
+      "id": "doc-040",
+      "title": "嵌入模型｜批量编码｜并发编码 案例1",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-batch-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-041": {
+      "id": "doc-041",
+      "title": "嵌入模型｜批量编码｜并发编码 案例2",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-batch-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-042": {
+      "id": "doc-042",
+      "title": "嵌入模型｜批量编码｜并发编码 案例3",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-batch-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-043": {
+      "id": "doc-043",
+      "title": "嵌入模型｜文本截断｜超长文本 案例1",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-token-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-044": {
+      "id": "doc-044",
+      "title": "嵌入模型｜文本截断｜超长文本 案例2",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-token-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-045": {
+      "id": "doc-045",
+      "title": "嵌入模型｜文本截断｜超长文本 案例3",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-token-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-046": {
+      "id": "doc-046",
+      "title": "嵌入模型｜文本截断｜截断策略 案例1",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-token-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-047": {
+      "id": "doc-047",
+      "title": "嵌入模型｜文本截断｜截断策略 案例2",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-token-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-048": {
+      "id": "doc-048",
+      "title": "嵌入模型｜文本截断｜截断策略 案例3",
+      "topic_id": "topic-embedding",
+      "group_id": "sub-token-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-049": {
+      "id": "doc-049",
+      "title": "召回评估｜Recall@K 指标｜TopK 命中 案例1",
+      "topic_id": "topic-recall",
+      "group_id": "sub-recall-k-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-050": {
+      "id": "doc-050",
+      "title": "召回评估｜Recall@K 指标｜TopK 命中 案例2",
+      "topic_id": "topic-recall",
+      "group_id": "sub-recall-k-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-051": {
+      "id": "doc-051",
+      "title": "召回评估｜Recall@K 指标｜TopK 命中 案例3",
+      "topic_id": "topic-recall",
+      "group_id": "sub-recall-k-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-052": {
+      "id": "doc-052",
+      "title": "召回评估｜Recall@K 指标｜Macro 平均 案例1",
+      "topic_id": "topic-recall",
+      "group_id": "sub-recall-k-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-053": {
+      "id": "doc-053",
+      "title": "召回评估｜Recall@K 指标｜Macro 平均 案例2",
+      "topic_id": "topic-recall",
+      "group_id": "sub-recall-k-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-054": {
+      "id": "doc-054",
+      "title": "召回评估｜Recall@K 指标｜Macro 平均 案例3",
+      "topic_id": "topic-recall",
+      "group_id": "sub-recall-k-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-055": {
+      "id": "doc-055",
+      "title": "召回评估｜相关性标注｜标注集构建 案例1",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ground-truth-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-056": {
+      "id": "doc-056",
+      "title": "召回评估｜相关性标注｜标注集构建 案例2",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ground-truth-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-057": {
+      "id": "doc-057",
+      "title": "召回评估｜相关性标注｜标注集构建 案例3",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ground-truth-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-058": {
+      "id": "doc-058",
+      "title": "召回评估｜相关性标注｜相关文档判定 案例1",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ground-truth-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-059": {
+      "id": "doc-059",
+      "title": "召回评估｜相关性标注｜相关文档判定 案例2",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ground-truth-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-060": {
+      "id": "doc-060",
+      "title": "召回评估｜相关性标注｜相关文档判定 案例3",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ground-truth-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-061": {
+      "id": "doc-061",
+      "title": "召回评估｜迁移门禁｜重建前对照 案例1",
+      "topic_id": "topic-recall",
+      "group_id": "sub-gate-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-062": {
+      "id": "doc-062",
+      "title": "召回评估｜迁移门禁｜重建前对照 案例2",
+      "topic_id": "topic-recall",
+      "group_id": "sub-gate-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-063": {
+      "id": "doc-063",
+      "title": "召回评估｜迁移门禁｜重建前对照 案例3",
+      "topic_id": "topic-recall",
+      "group_id": "sub-gate-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-064": {
+      "id": "doc-064",
+      "title": "召回评估｜迁移门禁｜阈值判定 案例1",
+      "topic_id": "topic-recall",
+      "group_id": "sub-gate-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-065": {
+      "id": "doc-065",
+      "title": "召回评估｜迁移门禁｜阈值判定 案例2",
+      "topic_id": "topic-recall",
+      "group_id": "sub-gate-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-066": {
+      "id": "doc-066",
+      "title": "召回评估｜迁移门禁｜阈值判定 案例3",
+      "topic_id": "topic-recall",
+      "group_id": "sub-gate-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-067": {
+      "id": "doc-067",
+      "title": "召回评估｜新旧对照实验｜同一查询集 案例1",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ab-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-068": {
+      "id": "doc-068",
+      "title": "召回评估｜新旧对照实验｜同一查询集 案例2",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ab-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-069": {
+      "id": "doc-069",
+      "title": "召回评估｜新旧对照实验｜同一查询集 案例3",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ab-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-070": {
+      "id": "doc-070",
+      "title": "召回评估｜新旧对照实验｜指标对齐 案例1",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ab-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-071": {
+      "id": "doc-071",
+      "title": "召回评估｜新旧对照实验｜指标对齐 案例2",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ab-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-072": {
+      "id": "doc-072",
+      "title": "召回评估｜新旧对照实验｜指标对齐 案例3",
+      "topic_id": "topic-recall",
+      "group_id": "sub-ab-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-073": {
+      "id": "doc-073",
+      "title": "相似度分布｜余弦相似度｜夹角计算 案例1",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-cosine-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-074": {
+      "id": "doc-074",
+      "title": "相似度分布｜余弦相似度｜夹角计算 案例2",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-cosine-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-075": {
+      "id": "doc-075",
+      "title": "相似度分布｜余弦相似度｜夹角计算 案例3",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-cosine-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-076": {
+      "id": "doc-076",
+      "title": "相似度分布｜余弦相似度｜分数区间 案例1",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-cosine-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-077": {
+      "id": "doc-077",
+      "title": "相似度分布｜余弦相似度｜分数区间 案例2",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-cosine-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-078": {
+      "id": "doc-078",
+      "title": "相似度分布｜余弦相似度｜分数区间 案例3",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-cosine-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-079": {
+      "id": "doc-079",
+      "title": "相似度分布｜内积打分｜模长影响 案例1",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-dot-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-080": {
+      "id": "doc-080",
+      "title": "相似度分布｜内积打分｜模长影响 案例2",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-dot-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-081": {
+      "id": "doc-081",
+      "title": "相似度分布｜内积打分｜模长影响 案例3",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-dot-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-082": {
+      "id": "doc-082",
+      "title": "相似度分布｜内积打分｜点积分布 案例1",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-dot-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-083": {
+      "id": "doc-083",
+      "title": "相似度分布｜内积打分｜点积分布 案例2",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-dot-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-084": {
+      "id": "doc-084",
+      "title": "相似度分布｜内积打分｜点积分布 案例3",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-dot-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-085": {
+      "id": "doc-085",
+      "title": "相似度分布｜直方图统计｜分桶计数 案例1",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-hist-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-086": {
+      "id": "doc-086",
+      "title": "相似度分布｜直方图统计｜分桶计数 案例2",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-hist-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-087": {
+      "id": "doc-087",
+      "title": "相似度分布｜直方图统计｜分桶计数 案例3",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-hist-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-088": {
+      "id": "doc-088",
+      "title": "相似度分布｜直方图统计｜分位数 案例1",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-hist-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-089": {
+      "id": "doc-089",
+      "title": "相似度分布｜直方图统计｜分位数 案例2",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-hist-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-090": {
+      "id": "doc-090",
+      "title": "相似度分布｜直方图统计｜分位数 案例3",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-hist-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-091": {
+      "id": "doc-091",
+      "title": "相似度分布｜正负样本分离｜相关分数 案例1",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-sep-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-092": {
+      "id": "doc-092",
+      "title": "相似度分布｜正负样本分离｜相关分数 案例2",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-sep-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-093": {
+      "id": "doc-093",
+      "title": "相似度分布｜正负样本分离｜相关分数 案例3",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-sep-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-094": {
+      "id": "doc-094",
+      "title": "相似度分布｜正负样本分离｜无关分数 案例1",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-sep-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-095": {
+      "id": "doc-095",
+      "title": "相似度分布｜正负样本分离｜无关分数 案例2",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-sep-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-096": {
+      "id": "doc-096",
+      "title": "相似度分布｜正负样本分离｜无关分数 案例3",
+      "topic_id": "topic-similarity",
+      "group_id": "sub-sep-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-097": {
+      "id": "doc-097",
+      "title": "Go 标准库编排｜net/http 路由｜方法路由 案例1",
+      "topic_id": "topic-go",
+      "group_id": "sub-http-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-098": {
+      "id": "doc-098",
+      "title": "Go 标准库编排｜net/http 路由｜方法路由 案例2",
+      "topic_id": "topic-go",
+      "group_id": "sub-http-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-099": {
+      "id": "doc-099",
+      "title": "Go 标准库编排｜net/http 路由｜方法路由 案例3",
+      "topic_id": "topic-go",
+      "group_id": "sub-http-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-100": {
+      "id": "doc-100",
+      "title": "Go 标准库编排｜net/http 路由｜中间件 案例1",
+      "topic_id": "topic-go",
+      "group_id": "sub-http-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-101": {
+      "id": "doc-101",
+      "title": "Go 标准库编排｜net/http 路由｜中间件 案例2",
+      "topic_id": "topic-go",
+      "group_id": "sub-http-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-102": {
+      "id": "doc-102",
+      "title": "Go 标准库编排｜net/http 路由｜中间件 案例3",
+      "topic_id": "topic-go",
+      "group_id": "sub-http-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-103": {
+      "id": "doc-103",
+      "title": "Go 标准库编排｜encoding/json｜结构体标签 案例1",
+      "topic_id": "topic-go",
+      "group_id": "sub-json-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-104": {
+      "id": "doc-104",
+      "title": "Go 标准库编排｜encoding/json｜结构体标签 案例2",
+      "topic_id": "topic-go",
+      "group_id": "sub-json-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-105": {
+      "id": "doc-105",
+      "title": "Go 标准库编排｜encoding/json｜结构体标签 案例3",
+      "topic_id": "topic-go",
+      "group_id": "sub-json-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-106": {
+      "id": "doc-106",
+      "title": "Go 标准库编排｜encoding/json｜JSON 编解码 案例1",
+      "topic_id": "topic-go",
+      "group_id": "sub-json-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-107": {
+      "id": "doc-107",
+      "title": "Go 标准库编排｜encoding/json｜JSON 编解码 案例2",
+      "topic_id": "topic-go",
+      "group_id": "sub-json-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-108": {
+      "id": "doc-108",
+      "title": "Go 标准库编排｜encoding/json｜JSON 编解码 案例3",
+      "topic_id": "topic-go",
+      "group_id": "sub-json-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-109": {
+      "id": "doc-109",
+      "title": "Go 标准库编排｜并发编排｜Worker 池 案例1",
+      "topic_id": "topic-go",
+      "group_id": "sub-concurrency-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-110": {
+      "id": "doc-110",
+      "title": "Go 标准库编排｜并发编排｜Worker 池 案例2",
+      "topic_id": "topic-go",
+      "group_id": "sub-concurrency-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-111": {
+      "id": "doc-111",
+      "title": "Go 标准库编排｜并发编排｜Worker 池 案例3",
+      "topic_id": "topic-go",
+      "group_id": "sub-concurrency-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-112": {
+      "id": "doc-112",
+      "title": "Go 标准库编排｜并发编排｜优雅关闭 案例1",
+      "topic_id": "topic-go",
+      "group_id": "sub-concurrency-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-113": {
+      "id": "doc-113",
+      "title": "Go 标准库编排｜并发编排｜优雅关闭 案例2",
+      "topic_id": "topic-go",
+      "group_id": "sub-concurrency-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-114": {
+      "id": "doc-114",
+      "title": "Go 标准库编排｜并发编排｜优雅关闭 案例3",
+      "topic_id": "topic-go",
+      "group_id": "sub-concurrency-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-115": {
+      "id": "doc-115",
+      "title": "Go 标准库编排｜确定性随机｜种子复现 案例1",
+      "topic_id": "topic-go",
+      "group_id": "sub-rand-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-116": {
+      "id": "doc-116",
+      "title": "Go 标准库编排｜确定性随机｜种子复现 案例2",
+      "topic_id": "topic-go",
+      "group_id": "sub-rand-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-117": {
+      "id": "doc-117",
+      "title": "Go 标准库编排｜确定性随机｜种子复现 案例3",
+      "topic_id": "topic-go",
+      "group_id": "sub-rand-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-118": {
+      "id": "doc-118",
+      "title": "Go 标准库编排｜确定性随机｜PCG 随机源 案例1",
+      "topic_id": "topic-go",
+      "group_id": "sub-rand-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-119": {
+      "id": "doc-119",
+      "title": "Go 标准库编排｜确定性随机｜PCG 随机源 案例2",
+      "topic_id": "topic-go",
+      "group_id": "sub-rand-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-120": {
+      "id": "doc-120",
+      "title": "Go 标准库编排｜确定性随机｜PCG 随机源 案例3",
+      "topic_id": "topic-go",
+      "group_id": "sub-rand-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-121": {
+      "id": "doc-121",
+      "title": "JSON 持久化｜文档版本映射｜映射结构 案例1",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-mapping-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-122": {
+      "id": "doc-122",
+      "title": "JSON 持久化｜文档版本映射｜映射结构 案例2",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-mapping-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-123": {
+      "id": "doc-123",
+      "title": "JSON 持久化｜文档版本映射｜映射结构 案例3",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-mapping-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-124": {
+      "id": "doc-124",
+      "title": "JSON 持久化｜文档版本映射｜版本引用 案例1",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-mapping-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-125": {
+      "id": "doc-125",
+      "title": "JSON 持久化｜文档版本映射｜版本引用 案例2",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-mapping-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-126": {
+      "id": "doc-126",
+      "title": "JSON 持久化｜文档版本映射｜版本引用 案例3",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-mapping-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-127": {
+      "id": "doc-127",
+      "title": "JSON 持久化｜原子替换写入｜临时文件 案例1",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-atomic-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-128": {
+      "id": "doc-128",
+      "title": "JSON 持久化｜原子替换写入｜临时文件 案例2",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-atomic-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-129": {
+      "id": "doc-129",
+      "title": "JSON 持久化｜原子替换写入｜临时文件 案例3",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-atomic-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-130": {
+      "id": "doc-130",
+      "title": "JSON 持久化｜原子替换写入｜rename 替换 案例1",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-atomic-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-131": {
+      "id": "doc-131",
+      "title": "JSON 持久化｜原子替换写入｜rename 替换 案例2",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-atomic-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-132": {
+      "id": "doc-132",
+      "title": "JSON 持久化｜原子替换写入｜rename 替换 案例3",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-atomic-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-133": {
+      "id": "doc-133",
+      "title": "JSON 持久化｜启动恢复｜映射读取 案例1",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-reload-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-134": {
+      "id": "doc-134",
+      "title": "JSON 持久化｜启动恢复｜映射读取 案例2",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-reload-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-135": {
+      "id": "doc-135",
+      "title": "JSON 持久化｜启动恢复｜映射读取 案例3",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-reload-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-136": {
+      "id": "doc-136",
+      "title": "JSON 持久化｜启动恢复｜索引重建 案例1",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-reload-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-137": {
+      "id": "doc-137",
+      "title": "JSON 持久化｜启动恢复｜索引重建 案例2",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-reload-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-138": {
+      "id": "doc-138",
+      "title": "JSON 持久化｜启动恢复｜索引重建 案例3",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-reload-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-139": {
+      "id": "doc-139",
+      "title": "JSON 持久化｜备份与回滚｜版本保留 案例1",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-backup-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-140": {
+      "id": "doc-140",
+      "title": "JSON 持久化｜备份与回滚｜版本保留 案例2",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-backup-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-141": {
+      "id": "doc-141",
+      "title": "JSON 持久化｜备份与回滚｜版本保留 案例3",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-backup-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-142": {
+      "id": "doc-142",
+      "title": "JSON 持久化｜备份与回滚｜切回旧版 案例1",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-backup-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-143": {
+      "id": "doc-143",
+      "title": "JSON 持久化｜备份与回滚｜切回旧版 案例2",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-backup-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-144": {
+      "id": "doc-144",
+      "title": "JSON 持久化｜备份与回滚｜切回旧版 案例3",
+      "topic_id": "topic-persistence",
+      "group_id": "sub-backup-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-145": {
+      "id": "doc-145",
+      "title": "迁移接口｜迁移控制台页面｜页面数据接口 案例1",
+      "topic_id": "topic-api",
+      "group_id": "sub-page-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-146": {
+      "id": "doc-146",
+      "title": "迁移接口｜迁移控制台页面｜页面数据接口 案例2",
+      "topic_id": "topic-api",
+      "group_id": "sub-page-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-147": {
+      "id": "doc-147",
+      "title": "迁移接口｜迁移控制台页面｜页面数据接口 案例3",
+      "topic_id": "topic-api",
+      "group_id": "sub-page-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-148": {
+      "id": "doc-148",
+      "title": "迁移接口｜迁移控制台页面｜流程按钮 案例1",
+      "topic_id": "topic-api",
+      "group_id": "sub-page-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-149": {
+      "id": "doc-149",
+      "title": "迁移接口｜迁移控制台页面｜流程按钮 案例2",
+      "topic_id": "topic-api",
+      "group_id": "sub-page-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-150": {
+      "id": "doc-150",
+      "title": "迁移接口｜迁移控制台页面｜流程按钮 案例3",
+      "topic_id": "topic-api",
+      "group_id": "sub-page-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-151": {
+      "id": "doc-151",
+      "title": "迁移接口｜单版本检索接口｜版本参数 案例1",
+      "topic_id": "topic-api",
+      "group_id": "sub-search-api-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-152": {
+      "id": "doc-152",
+      "title": "迁移接口｜单版本检索接口｜版本参数 案例2",
+      "topic_id": "topic-api",
+      "group_id": "sub-search-api-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-153": {
+      "id": "doc-153",
+      "title": "迁移接口｜单版本检索接口｜版本参数 案例3",
+      "topic_id": "topic-api",
+      "group_id": "sub-search-api-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-154": {
+      "id": "doc-154",
+      "title": "迁移接口｜单版本检索接口｜禁止混查 案例1",
+      "topic_id": "topic-api",
+      "group_id": "sub-search-api-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-155": {
+      "id": "doc-155",
+      "title": "迁移接口｜单版本检索接口｜禁止混查 案例2",
+      "topic_id": "topic-api",
+      "group_id": "sub-search-api-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-156": {
+      "id": "doc-156",
+      "title": "迁移接口｜单版本检索接口｜禁止混查 案例3",
+      "topic_id": "topic-api",
+      "group_id": "sub-search-api-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-157": {
+      "id": "doc-157",
+      "title": "迁移接口｜对照接口｜规格对照 案例1",
+      "topic_id": "topic-api",
+      "group_id": "sub-compare-api-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-158": {
+      "id": "doc-158",
+      "title": "迁移接口｜对照接口｜规格对照 案例2",
+      "topic_id": "topic-api",
+      "group_id": "sub-compare-api-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-159": {
+      "id": "doc-159",
+      "title": "迁移接口｜对照接口｜规格对照 案例3",
+      "topic_id": "topic-api",
+      "group_id": "sub-compare-api-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-160": {
+      "id": "doc-160",
+      "title": "迁移接口｜对照接口｜分布返回 案例1",
+      "topic_id": "topic-api",
+      "group_id": "sub-compare-api-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-161": {
+      "id": "doc-161",
+      "title": "迁移接口｜对照接口｜分布返回 案例2",
+      "topic_id": "topic-api",
+      "group_id": "sub-compare-api-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-162": {
+      "id": "doc-162",
+      "title": "迁移接口｜对照接口｜分布返回 案例3",
+      "topic_id": "topic-api",
+      "group_id": "sub-compare-api-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-163": {
+      "id": "doc-163",
+      "title": "迁移接口｜重建接口｜门禁校验 案例1",
+      "topic_id": "topic-api",
+      "group_id": "sub-rebuild-api-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-164": {
+      "id": "doc-164",
+      "title": "迁移接口｜重建接口｜门禁校验 案例2",
+      "topic_id": "topic-api",
+      "group_id": "sub-rebuild-api-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-165": {
+      "id": "doc-165",
+      "title": "迁移接口｜重建接口｜门禁校验 案例3",
+      "topic_id": "topic-api",
+      "group_id": "sub-rebuild-api-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-166": {
+      "id": "doc-166",
+      "title": "迁移接口｜重建接口｜版本提升 案例1",
+      "topic_id": "topic-api",
+      "group_id": "sub-rebuild-api-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-167": {
+      "id": "doc-167",
+      "title": "迁移接口｜重建接口｜版本提升 案例2",
+      "topic_id": "topic-api",
+      "group_id": "sub-rebuild-api-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-168": {
+      "id": "doc-168",
+      "title": "迁移接口｜重建接口｜版本提升 案例3",
+      "topic_id": "topic-api",
+      "group_id": "sub-rebuild-api-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-169": {
+      "id": "doc-169",
+      "title": "索引隔离｜版本索引注册表｜按版本取用 案例1",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-registry-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-170": {
+      "id": "doc-170",
+      "title": "索引隔离｜版本索引注册表｜按版本取用 案例2",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-registry-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-171": {
+      "id": "doc-171",
+      "title": "索引隔离｜版本索引注册表｜按版本取用 案例3",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-registry-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-172": {
+      "id": "doc-172",
+      "title": "索引隔离｜版本索引注册表｜元数据 案例1",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-registry-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-173": {
+      "id": "doc-173",
+      "title": "索引隔离｜版本索引注册表｜元数据 案例2",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-registry-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-174": {
+      "id": "doc-174",
+      "title": "索引隔离｜版本索引注册表｜元数据 案例3",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-registry-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-175": {
+      "id": "doc-175",
+      "title": "索引隔离｜查询版本约束｜显式版本 案例1",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-query-guard-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-176": {
+      "id": "doc-176",
+      "title": "索引隔离｜查询版本约束｜显式版本 案例2",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-query-guard-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-177": {
+      "id": "doc-177",
+      "title": "索引隔离｜查询版本约束｜显式版本 案例3",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-query-guard-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-178": {
+      "id": "doc-178",
+      "title": "索引隔离｜查询版本约束｜拒绝跨版 案例1",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-query-guard-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-179": {
+      "id": "doc-179",
+      "title": "索引隔离｜查询版本约束｜拒绝跨版 案例2",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-query-guard-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-180": {
+      "id": "doc-180",
+      "title": "索引隔离｜查询版本约束｜拒绝跨版 案例3",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-query-guard-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-181": {
+      "id": "doc-181",
+      "title": "索引隔离｜旧索引保留｜双索引共存 案例1",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-retain-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-182": {
+      "id": "doc-182",
+      "title": "索引隔离｜旧索引保留｜双索引共存 案例2",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-retain-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-183": {
+      "id": "doc-183",
+      "title": "索引隔离｜旧索引保留｜双索引共存 案例3",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-retain-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-184": {
+      "id": "doc-184",
+      "title": "索引隔离｜旧索引保留｜随时回查 案例1",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-retain-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-185": {
+      "id": "doc-185",
+      "title": "索引隔离｜旧索引保留｜随时回查 案例2",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-retain-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-186": {
+      "id": "doc-186",
+      "title": "索引隔离｜旧索引保留｜随时回查 案例3",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-retain-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-187": {
+      "id": "doc-187",
+      "title": "索引隔离｜命名空间｜向量空间独立 案例1",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-namespace-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-188": {
+      "id": "doc-188",
+      "title": "索引隔离｜命名空间｜向量空间独立 案例2",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-namespace-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-189": {
+      "id": "doc-189",
+      "title": "索引隔离｜命名空间｜向量空间独立 案例3",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-namespace-g1",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-190": {
+      "id": "doc-190",
+      "title": "索引隔离｜命名空间｜维度隔离 案例1",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-namespace-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-191": {
+      "id": "doc-191",
+      "title": "索引隔离｜命名空间｜维度隔离 案例2",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-namespace-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    },
+    "doc-192": {
+      "id": "doc-192",
+      "title": "索引隔离｜命名空间｜维度隔离 案例3",
+      "topic_id": "topic-isolation",
+      "group_id": "sub-namespace-g2",
+      "versions": {
+        "v1": {
+          "version_id": "v1",
+          "model_id": "mock-embed-v1",
+          "dim": 256,
+          "indexed_at": "2026-12-03T20:54:04.75210761Z"
+        },
+        "v2": {
+          "version_id": "v2",
+          "model_id": "mock-embed-v2",
+          "dim": 768,
+          "indexed_at": "2026-12-03T20:54:16.598929172Z"
+        }
+      }
+    }
+  },
+  "migration": {
+    "compare_at": "2026-12-03T20:54:16.562134136Z",
+    "recall_at": "2026-12-03T20:54:16.586335984Z",
+    "rebuilt_at": "2026-12-03T20:54:16.598929172Z",
+    "last_recall": {
+      "generated_at": "2026-12-03T20:54:16.586335984Z",
+      "old_version": "v1",
+      "new_version": "v2",
+      "primary_k": 5,
+      "old_recall": 0.5781,
+      "new_recall": 1,
+      "delta": 0.4219,
+      "gate_pass": true,
+      "per_k": [
+        {
+          "k": 1,
+          "old_recall": 0.2083,
+          "new_recall": 0.3333,
+          "delta": 0.125
+        },
+        {
+          "k": 3,
+          "old_recall": 0.4583,
+          "new_recall": 1,
+          "delta": 0.5417
+        },
+        {
+          "k": 5,
+          "old_recall": 0.5781,
+          "new_recall": 1,
+          "delta": 0.4219
+        },
+        {
+          "k": 10,
+          "old_recall": 0.7135,
+          "new_recall": 1,
+          "delta": 0.2865
+        }
+      ]
+    },
+    "gate_passed": true
+  }
+}

@@ -1,0 +1,11 @@
+# Go build artifacts
+/migration-server
+/mig-server
+/mig-server-*
+*.test
+
+# OS/editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
