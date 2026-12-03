@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "authority_base": 25,
+  "recency_half_life_days": 180,
+  "recency_weight": 0.7,
+  "relevance_weight": 0.3,
+  "stale_below_recency": 0.25,
+  "updated_at": "2026-12-03T19:04:16.08861724Z"
+}

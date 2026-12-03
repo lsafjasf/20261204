@@ -1,0 +1,95 @@
+[
+  {
+    "id": "go-official",
+    "name": "Go 官方文档",
+    "url": "https://go.dev/doc/",
+    "authority_level": 5,
+    "scopes": {
+      "topics": [
+        "go-1.24"
+      ],
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "regions": [
+        "global",
+        "cn"
+      ]
+    },
+    "updated_at": "2026-11-30T19:04:16.08861724Z"
+  },
+  {
+    "id": "go-blog",
+    "name": "Go 官方博客",
+    "url": "https://go.dev/blog/",
+    "authority_level": 4,
+    "scopes": {
+      "topics": [
+        "go-1.24"
+      ],
+      "languages": [
+        "en"
+      ],
+      "regions": [
+        "global"
+      ]
+    },
+    "updated_at": "2026-11-26T19:04:16.08861724Z"
+  },
+  {
+    "id": "community-forum",
+    "name": "Go 社区论坛",
+    "url": "https://forum.example.local/",
+    "authority_level": 2,
+    "scopes": {
+      "topics": [
+        "go-1.24"
+      ],
+      "languages": [
+        "zh"
+      ],
+      "regions": [
+        "cn"
+      ]
+    },
+    "updated_at": "2026-12-02T19:04:16.08861724Z"
+  },
+  {
+    "id": "vendor-doc",
+    "name": "厂商迁移手册",
+    "url": "https://vendor.example.local/",
+    "authority_level": 3,
+    "scopes": {
+      "topics": [
+        "go-1.24"
+      ],
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "regions": [
+        "global"
+      ]
+    },
+    "updated_at": "2026-10-04T19:04:16.08861724Z"
+  },
+  {
+    "id": "wiki-archive",
+    "name": "历史 Wiki 归档",
+    "url": "https://wiki.example.local/",
+    "authority_level": 1,
+    "scopes": {
+      "topics": [
+        "*"
+      ],
+      "languages": [
+        "*"
+      ],
+      "regions": [
+        "*"
+      ]
+    },
+    "updated_at": "2026-02-06T19:04:16.08861724Z"
+  }
+]

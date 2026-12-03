@@ -1,0 +1,84 @@
+[
+  {
+    "key": "release-status",
+    "text": "Go 1.24 已于 2026-02-11 发布",
+    "evidences": [
+      {
+        "source_id": "go-official",
+        "relevance": 0.96
+      }
+    ]
+  },
+  {
+    "key": "release-status",
+    "text": "Go 1.24 已发布",
+    "evidences": [
+      {
+        "source_id": "go-blog",
+        "relevance": 0.91
+      },
+      {
+        "source_id": "wiki-archive",
+        "relevance": 0.72
+      }
+    ]
+  },
+  {
+    "key": "release-status",
+    "text": "Go 1.24 目前仍是预览版",
+    "evidences": [
+      {
+        "source_id": "community-forum",
+        "relevance": 0.88
+      }
+    ]
+  },
+  {
+    "key": "release-date",
+    "text": "正式发布日期是 2026-02-11",
+    "evidences": [
+      {
+        "source_id": "go-official",
+        "relevance": 0.94
+      }
+    ]
+  },
+  {
+    "key": "release-date",
+    "text": "正式发布日期是 2026-02-10",
+    "evidences": [
+      {
+        "source_id": "go-blog",
+        "relevance": 0.82
+      }
+    ]
+  },
+  {
+    "key": "release-date",
+    "text": "正式发布日期是 2026-02-12",
+    "evidences": [
+      {
+        "source_id": "wiki-archive",
+        "relevance": 0.61
+      }
+    ]
+  },
+  {
+    "key": "toolchain",
+    "text": "工具链版本为 go1.24.0",
+    "evidences": [
+      {
+        "source_id": "go-official",
+        "relevance": 0.93
+      },
+      {
+        "source_id": "vendor-doc",
+        "relevance": 0.78
+      },
+      {
+        "source_id": "wiki-archive",
+        "relevance": 0.55
+      }
+    ]
+  }
+]
