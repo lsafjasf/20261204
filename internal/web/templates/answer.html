@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Answer.Question}} · ImpactTrace</title>
+  {{template "style" .}}
+</head>
+<body>
+  <header class="top">
+    <div class="inner">
+      <h1>生成答案</h1>
+      <p>已发布答案不会被删除；来源失效时保留原文并引导重生成</p>
+      <nav><a href="/">首页</a><a href="/cleanup">缓存清理页</a></nav>
+    </div>
+  </header>
+  <main>
+    {{if .Created}}
+      <div class="notice info"><strong>已创建重生成草稿</strong>原已发布答案保持不变，草稿可继续审核。</div>
+    {{end}}
+    {{if .Answer.SourceInvalid}}
+      <div class="notice">
+        <strong>来源已失效：{{.Answer.InvalidReason}}</strong>
+        该已发布答案仍被保留，但受影响结论已标记，不应在未复核前继续作为可信结论使用。
+        <div class="actions" style="margin-top:10px">
+          <a class="button primary" href="{{.Answer.RegeneratePath}}">基于最新来源重生成</a>
+        </div>
+      </div>
+    {{else}}
+      <div class="notice info"><strong>引用来源有效</strong>当前答案的结论均能对应到未失效的引用快照。</div>
+    {{end}}
+
+    <section class="panel">
+      <h2>{{.Answer.Question}}</h2>
+      <p>{{.Answer.Conclusion}}</p>
+      <div class="kv"><b>答案标识</b><span class="mono">{{.Answer.ID}}</span></div>
+      <div class="kv"><b>发布状态</b>{{if eq .Answer.Status "published"}}<span class="badge ok">已发布</span>{{else}}<span class="badge neutral">草稿</span>{{end}}</div>
+      <div class="kv"><b>来源状态</b>{{if .Answer.SourceInvalid}}<span class="badge danger">来源失效</span>{{else}}<span class="badge ok">有效</span>{{end}}</div>
+      {{if .Answer.RegeneratedFrom}}<div class="kv"><b>重生成自</b><span class="mono">{{.Answer.RegeneratedFrom}}</span></div>{{end}}
+      {{if .Answer.InvalidatedAt}}<div class="kv"><b>失效时间</b>{{fmtTime .Answer.InvalidatedAt}}</div>{{end}}
+      <div class="actions" style="margin-top:14px">
+        <a class="button primary" href="{{.Answer.RegeneratePath}}">重生成入口</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>结论与判定</h2>
+      {{range .Answer.Claims}}
+        <div class="claim">
+          <div class="actions">
+            <strong>{{.Text}}</strong>
+            {{if eq .Status "source_invalid"}}<span class="badge danger">来源失效</span>
+            {{else}}<span class="badge ok">有效</span>{{end}}
+          </div>
+          {{if .Reason}}<div class="small muted">{{.Reason}}</div>{{end}}
+          <div class="mono">引用：{{range .CitationIDs}}{{.}} {{end}}</div>
+        </div>
+      {{else}}
+        <p class="muted">该答案没有拆解结论。</p>
+      {{end}}
+    </section>
+
+    <section class="panel">
+      <h2>引用快照</h2>
+      <table>
+        <thead><tr><th>快照</th><th>文档版本</th><th>引用内容</th><th>状态</th></tr></thead>
+        <tbody>
+        {{range .Citations}}
+          <tr>
+            <td class="mono">{{.ID}}</td>
+            <td>v{{.DocumentVersion}}</td>
+            <td>{{.Quote}}</td>
+            <td>{{if .Invalid}}<span class="badge danger">失效</span>{{else}}<span class="badge ok">有效</span>{{end}}</td>
+          </tr>
+        {{else}}
+          <tr><td colspan="4" class="muted">暂无引用快照。</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+    </section>
+    <footer>答案与引用快照从 JSON 文件读取，页面由服务端输出。</footer>
+  </main>
+</body>
+</html>

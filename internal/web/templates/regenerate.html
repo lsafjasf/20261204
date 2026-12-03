@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>重生成 · ImpactTrace</title>
+  {{template "style" .}}
+</head>
+<body>
+  <header class="top">
+    <div class="inner">
+      <h1>重生成答案</h1>
+      <p>旧答案保留，新内容进入草稿审核流程</p>
+      <nav><a href="/">首页</a><a href="/cleanup">缓存清理页</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>{{.Answer.Question}}</h2>
+      <div class="kv"><b>当前答案</b>{{.Answer.Conclusion}}</div>
+      <div class="kv"><b>来源状态</b>{{if .Answer.SourceInvalid}}<span class="badge danger">来源失效</span>{{else}}<span class="badge ok">有效</span>{{end}}</div>
+      <div class="kv"><b>答案标识</b><span class="mono">{{.Answer.ID}}</span></div>
+      <p class="muted">本地 mock 重生成会创建一个新的草稿，不对旧已发布答案执行覆盖或删除。</p>
+      <form method="post" action="/answers/{{.Answer.ID}}/regenerate">
+        <button class="primary" type="submit">创建重生成草稿</button>
+        <a class="button" href="/answers/{{.Answer.ID}}">返回答案</a>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

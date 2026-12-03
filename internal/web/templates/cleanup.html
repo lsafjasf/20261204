@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>缓存清理 · ImpactTrace</title>
+  {{template "style" .}}
+</head>
+<body>
+  <header class="top">
+    <div class="inner">
+      <h1>缓存清理</h1>
+      <p>清理前校验运行中查询依赖；任务分批复用与恢复，快照持久化到 JSON</p>
+      <nav><a href="/">首页</a><a href="/cleanup">缓存清理页</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cards">
+      <div class="card"><div class="num">{{len .State.RunningQueries}}</div><div class="label">运行中查询</div></div>
+      <div class="card"><div class="num">{{len .State.Caches}}</div><div class="label">当前缓存</div></div>
+      <div class="card"><div class="num">{{.StaleCount}}</div><div class="label">过期缓存</div></div>
+      <div class="card"><div class="num">{{len .State.CleanupJobs}}</div><div class="label">清理快照</div></div>
+    </div>
+
+    <section class="panel">
+      <h2>运行中的查询</h2>
+      <table>
+        <thead><tr><th>查询</th><th>依赖缓存键</th><th>开始时间</th><th>操作</th></tr></thead>
+        <tbody>
+        {{range .State.RunningQueries}}
+          <tr>
+            <td><strong>{{.Text}}</strong><div class="mono">{{.ID}}</div></td>
+            <td class="mono">{{range .CacheKeys}}{{.}}<br>{{else}}无{{end}}</td>
+            <td class="small muted">{{fmtTime .StartedAt}}</td>
+            <td>
+              <form method="post" action="/cleanup/queries/{{.ID}}/finish">
+                <button type="submit">结束查询</button>
+              </form>
+            </td>
+          </tr>
+        {{else}}
+          <tr><td colspan="4" class="muted">没有运行中的查询。</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+      <form method="post" action="/cleanup/queries/start" class="actions" style="margin-top:12px">
+        <input type="text" name="text" placeholder="查询内容" required>
+        <input type="text" name="cache_keys" placeholder="依赖缓存键，逗号分隔">
+        <button type="submit">模拟运行查询</button>
+      </form>
+      <p class="small muted">清理会跳过被任意运行查询引用的缓存；结束查询后可再次续跑清理任务。</p>
+    </section>
+
+    <section class="panel">
+      <h2>缓存清单</h2>
+      <table>
+        <thead><tr><th>缓存键</th><th>来源</th><th>版本</th><th>状态</th><th>运行查询保护</th></tr></thead>
+        <tbody>
+        {{range .CacheRows}}
+          <tr>
+            <td class="mono">{{.Cache.Key}}</td>
+            <td><div>{{.Cache.DocumentID}}</div><div class="mono">{{.Cache.ChunkID}}</div></td>
+            <td>v{{.Cache.SourceVersion}}</td>
+            <td>{{if .Cache.Stale}}<span class="badge warn">过期</span><div class="small muted">{{.Cache.StaleReason}}</div>{{else}}<span class="badge ok">有效</span>{{end}}</td>
+            <td>{{if .Protected}}<span class="badge danger">受保护</span><div class="small muted">被 {{len .ProtectedBy}} 个查询依赖</div>{{else}}<span class="badge neutral">可清理</span>{{end}}</td>
+          </tr>
+        {{else}}
+          <tr><td colspan="5" class="muted">暂无缓存。</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>发起清理</h2>
+      <form method="post" action="/cleanup/start" class="actions">
+        <label>每批数量 <input type="number" name="batch_size" value="3" min="1" max="50"></label>
+        <button class="primary" type="submit">清理过期缓存</button>
+      </form>
+      <p class="small muted">每批执行前会重新核对运行查询；快照包含可恢复的缓存条目。</p>
+    </section>
+
+    <section class="panel">
+      <h2>清理任务与快照</h2>
+      {{range .Jobs}}
+        <div class="claim">
+          <div class="actions">
+            <strong class="mono">{{.Job.ID}}</strong>
+            {{if eq .Job.Status "running"}}<span class="badge warn">进行中</span>
+            {{else if eq .Job.Status "completed"}}<span class="badge ok">清理完成</span>
+            {{else if eq .Job.Status "restoring"}}<span class="badge warn">恢复中</span>
+            {{else}}<span class="badge ok">已恢复</span>{{end}}
+            <span class="small muted">已清理 {{len .Job.RemovedIDs}} · 已恢复 {{len .Job.RestoredIDs}} · 待处理 {{.Remaining}}</span>
+          </div>
+          <div class="progress"><span style="width: {{.ProgressPercent}}%"></span></div>
+          <div class="small muted">快照条目 {{len .Job.Entries}} · 受保护键 {{len .Job.ProtectedKeys}} · 创建 {{fmtTime .Job.CreatedAt}}</div>
+          {{if .Job.ProtectedKeys}}
+            <div class="small" style="margin-top:6px">受保护：{{range .Job.ProtectedKeys}}<span class="badge danger">{{.}}</span> {{end}}</div>
+          {{end}}
+          <div class="actions" style="margin-top:9px">
+            {{if .CanResume}}
+              <form method="post" action="/cleanup/jobs/{{.Job.ID}}/resume">
+                <input type="hidden" name="batch_size" value="{{.Job.BatchSize}}">
+                <button type="submit">续跑下一批</button>
+              </form>
+            {{end}}
+            {{if .CanRestore}}
+              <form method="post" action="/cleanup/jobs/{{.Job.ID}}/restore">
+                <input type="hidden" name="batch_size" value="{{.Job.BatchSize}}">
+                <button type="submit">分批恢复</button>
+              </form>
+            {{end}}
+          </div>
+          {{range .Job.Batches}}
+            <div class="batch small">
+              #{{.Index}} {{if eq .Action "restore"}}恢复{{else}}清理{{end}}
+              {{len .EntryIDs}} 条 · {{fmtTime .CompletedAt}}
+              {{range .EntryIDs}}<span class="mono">{{.}} </span>{{end}}
+            </div>
+          {{end}}
+        </div>
+      {{else}}
+        <p class="muted">还没有清理任务。发起清理后会在此展示批次进度和恢复入口。</p>
+      {{end}}
+    </section>
+    <footer>运行中查询写入 running_queries.json；清理快照写入 cleanup_snapshots.json。</footer>
+  </main>
+</body>
+</html>

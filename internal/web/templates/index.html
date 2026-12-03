@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ImpactTrace 来源变更追踪</title>
+  {{template "style" .}}
+</head>
+<body>
+  <header class="top">
+    <div class="inner">
+      <h1>ImpactTrace</h1>
+      <p>文档变更沿分片、引用快照与生成答案追踪影响范围</p>
+      <nav><a href="/">首页</a><a href="/cleanup">缓存清理页</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cards">
+      <div class="card"><div class="num">{{len .Documents}}</div><div class="label">文档</div></div>
+      <div class="card"><div class="num">{{.PublicAnswers}}</div><div class="label">已发布答案（全部保留）</div></div>
+      <div class="card"><div class="num">{{.InvalidAnswers}}</div><div class="label">来源失效答案</div></div>
+      <div class="card"><div class="num">{{len .RunningQueries}}</div><div class="label">运行中查询</div></div>
+    </div>
+
+    <section class="panel">
+      <h2>文档</h2>
+      <table>
+        <thead><tr><th>标题</th><th>标识</th><th>版本</th><th>状态</th><th>更新时间</th></tr></thead>
+        <tbody>
+        {{range .Documents}}
+          <tr>
+            <td><strong>{{.Title}}</strong></td>
+            <td class="mono">{{.ID}}</td>
+            <td>v{{.Version}}</td>
+            <td>{{template "docStatus" .Status}}</td>
+            <td class="small muted">{{fmtTime .UpdatedAt}}</td>
+          </tr>
+        {{else}}
+          <tr><td colspan="5" class="muted">暂无文档。</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+      <p class="small muted">删除与替换通过 API 执行；影响报告会列出分片、快照、答案和结论判定。</p>
+    </section>
+
+    <section class="panel">
+      <h2>生成答案</h2>
+      <table>
+        <thead><tr><th>问题与结论</th><th>状态</th><th>来源</th><th>操作</th></tr></thead>
+        <tbody>
+        {{range .Answers}}
+          <tr>
+            <td>
+              <a href="/answers/{{.ID}}"><strong>{{.Question}}</strong></a>
+              <div class="small muted">{{.Conclusion}}</div>
+            </td>
+            <td>{{template "answerStatus" .}}</td>
+            <td>
+              {{if .SourceInvalid}}<span class="badge danger">来源失效</span>
+              {{else}}<span class="badge ok">引用完整</span>{{end}}
+            </td>
+            <td><a class="button" href="/answers/{{.ID}}/regenerate">重生成</a></td>
+          </tr>
+        {{else}}
+          <tr><td colspan="4" class="muted">暂无答案。</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+    </section>
+    <footer>Go 1.24 标准库实现 · 结论判定使用本地 mock · 数据来自 JSON 文件</footer>
+  </main>
+</body>
+</html>
+
+{{define "docStatus"}}
+  {{if eq . "active"}}<span class="badge ok">启用</span>
+  {{else if eq . "deleted"}}<span class="badge danger">已删除</span>
+  {{else}}<span class="badge warn">{{.}}</span>{{end}}
+{{end}}
+
+{{define "answerStatus"}}
+  {{if eq .Status "published"}}<span class="badge ok">已发布</span>
+  {{else}}<span class="badge neutral">草稿</span>{{end}}
+{{end}}
