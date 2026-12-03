@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长期记忆库 · 导出 / 导入 / 删除</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f7;--panel:#fff;--ink:#17202a;--muted:#617080;--line:#d8e0e7;--accent:#0f766e;--accent-ink:#fff;--warn:#9a6700;--danger:#b42318;--ok:#1a7f4b}
+@media(prefers-color-scheme:dark){:root{--bg:#101417;--panel:#182026;--ink:#e8edf1;--muted:#9aabb8;--line:#2e3b45;--accent:#2dd4bf;--accent-ink:#062a27;--warn:#fbbf24;--danger:#fb7185;--ok:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1180px,94vw);margin:28px auto 72px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:22px;margin:0}
+h1 small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+nav a{color:var(--accent);text-decoration:none;font-weight:600;margin-left:14px}
+.health{font-size:13px;color:var(--muted)}
+.health b{color:var(--ok)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.panel h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.chip b{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600}
+button.secondary{background:transparent;color:var(--accent)}
+button.danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+button.small{padding:4px 10px;font-size:12.5px;border-radius:7px}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:13.5px}
+textarea{width:100%;min-height:88px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:color-mix(in srgb,var(--muted) 12%,transparent);padding:1px 5px;border-radius:5px;word-break:break-all}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line)}
+.pill.gray{color:var(--muted)}
+.pill.done{color:var(--ok);border-color:var(--ok)}
+.pill.pending{color:var(--warn);border-color:var(--warn)}
+.pill.bad{color:var(--danger);border-color:var(--danger)}
+.expired{color:var(--danger);font-weight:600}
+.banner{display:none;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px;white-space:pre-wrap}
+.banner.ok{display:block;background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid var(--ok)}
+.banner.err{display:block;background:color-mix(in srgb,var(--danger) 10%,transparent);border:1px solid var(--danger)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:320px;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>长期记忆库
+      <small>导出 · 迁移 · 重新导入，保留作用域 / 有效期 / 来源引用（Go 1.24 标准库）</small>
+    </h1>
+    <nav>
+      <span class="health" id="health">接口检测中…</span>
+      <a href="/migrate">迁移控制台 →</a>
+    </nav>
+  </header>
+  <div id="banner" class="banner"></div>
+
+  <section class="panel">
+    <h2>记忆概览</h2>
+    <div class="chips" id="stats"><span class="chip">加载中…</span></div>
+    <div class="row">
+      <label class="muted">作用域筛选
+        <select id="scopeFilter" onchange="loadMemories()">
+          <option value="">全部</option>
+          <option value="session">session（旧会话）</option>
+          <option value="user">user（用户）</option>
+          <option value="global">global（全局）</option>
+        </select>
+      </label>
+      <button onclick="exportPackage()">导出记忆包（含校验和）</button>
+      <button class="secondary" onclick="loadAll()">刷新</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>重新导入导出包</h2>
+    <p class="muted" style="margin:0 0 10px">上传或粘贴 <code>lt-memory-export</code> JSON。已删除（存在墓碑）的记忆 ID 会被拦截，<b>不会</b>因旧包而恢复。</p>
+    <div class="row" style="margin-bottom:10px">
+      <input type="file" id="pkgFile" accept=".json,application/json">
+      <button onclick="importFile()">导入所选文件</button>
+      <button class="secondary" onclick="importText()">导入粘贴的 JSON</button>
+    </div>
+    <textarea id="pkgText" placeholder='也可直接粘贴导出包 JSON，例如 {"format":"lt-memory-export", ...}'></textarea>
+    <div id="importReport"></div>
+  </section>
+
+  <section class="panel">
+    <h2>当前记忆（新结构 v2）</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>ID</th><th>内容</th><th>作用域</th><th>有效期</th><th>来源引用</th><th>版本</th><th>操作</th></tr></thead>
+        <tbody id="memRows"><tr><td colspan="7" class="muted">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>清除墓碑（删除记录）</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>记忆 ID</th><th>清除时间 (UTC)</th><th>原因</th><th>来源</th></tr></thead>
+        <tbody id="tombRows"><tr><td colspan="4" class="muted">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+const API = '';
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtTime(s){if(!s)return '—';const d=new Date(s);return isNaN(d)?esc(s):d.toLocaleString('zh-CN',{hour12:false});}
+function banner(msg,ok){const b=document.getElementById('banner');b.className='banner '+(ok?'ok':'err');b.textContent=msg;clearTimeout(b._t);b._t=setTimeout(()=>{b.className='banner';},8000);}
+async function api(path,opts){const res=await fetch(API+path,opts||{});const text=await res.text();let data=null;try{data=text?JSON.parse(text):null;}catch(e){data={raw:text};}if(!res.ok){throw new Error((data&&data.error)||('HTTP '+res.status));}return data;}
+function isExpired(m){if(!m.valid_until)return false;const t=Date.parse(m.valid_until);return !isNaN(t)&&t<Date.now();}
+
+async function checkHealth(){try{const h=await api('/api/health');document.getElementById('health').innerHTML='接口正常 · 记忆 <b>'+h.memories+'</b> · 墓碑 <b>'+h.tombstones+'</b>';}catch(e){document.getElementById('health').textContent='接口不可用';}}
+
+async function loadStats(){try{const [ms,ts]=await Promise.all([api('/api/memories'),api('/api/tombstones')]);const memories=ms.memories||ms;const tombs=ts.tombstones||ts;document.getElementById('stats').innerHTML=
+  '<span class="chip">有效记忆 <b>'+memories.length+'</b></span>'+
+  '<span class="chip">清除墓碑 <b>'+tombs.length+'</b></span>'+
+  '<span class="chip">导出格式 <b>lt-memory-export v1 / schema v2</b></span>';}catch(e){document.getElementById('stats').innerHTML='<span class="chip">统计加载失败：'+esc(e.message)+'</span>';}}
+
+function scopeCell(m){return '<span class="pill gray">'+esc(m.scope.type)+'</span> <code>'+esc(m.scope.id)+'</code>';}
+function validityCell(m){let html='<div>'+esc(fmtTime(m.valid_from))+' 起</div>';if(m.valid_until){html+='<div class="'+(isExpired(m)?'expired':'muted')+'">至 '+esc(fmtTime(m.valid_until))+(isExpired(m)?'（已过期）':'')+'</div>';}else{html+='<div class="muted">长期有效</div>';}return html;}
+function sourceCell(m){const s=(m.sources&&m.sources[0])||{};let html='<code>'+esc(s.kind||'?')+':'+esc(s.ref||'?')+'</code>';if(s.url){html+='<br><a href="'+esc(s.url)+'" target="_blank" rel="noopener">来源链接</a>';}if(s.snapshot){html+='<br><span class="muted">快照 '+esc(s.snapshot)+'</span>';}if((m.sources||[]).length>1){html+='<br><span class="muted">+'+(m.sources.length-1)+' 条引用</span>';}return html;}
+
+async function loadMemories(){const box=document.getElementById('memRows');box.innerHTML='<tr><td colspan="7" class="muted">加载中…</td></tr>';const st=document.getElementById('scopeFilter').value;try{const q=st?('?scope_type='+encodeURIComponent(st)):'';const data=await api('/api/memories'+q);const memories=data.memories||data;if(!memories.length){box.innerHTML='<tr><td colspan="7" class="muted">暂无记忆</td></tr>';return;}box.innerHTML=memories.map(m=>'<tr>'+
+  '<td><code>'+esc(m.id)+'</code></td>'+
+  '<td style="min-width:260px">'+esc(m.content)+'</td>'+
+  '<td>'+scopeCell(m)+'</td>'+
+  '<td>'+validityCell(m)+'</td>'+
+  '<td style="min-width:170px">'+sourceCell(m)+'</td>'+
+  '<td>r'+esc(m.revision)+'<br><span class="muted">'+esc(m.origin||'')+'</span></td>'+
+  '<td><button class="small danger" onclick="removeMemory(\''+esc(m.id)+'\')">删除</button></td></tr>').join('');}
+catch(e){box.innerHTML='<tr><td colspan="7" class="muted">加载失败：'+esc(e.message)+'</td></tr>';}}
+
+async function loadTombstones(){const box=document.getElementById('tombRows');try{const data=await api('/api/tombstones');const ts=data.tombstones||data;if(!ts.length){box.innerHTML='<tr><td colspan="4" class="muted">暂无清除记录</td></tr>';return;}box.innerHTML=ts.map(t=>'<tr><td><code>'+esc(t.memory_id)+'</code></td><td>'+esc(fmtTime(t.deleted_at))+'</td><td>'+esc(t.reason||'')+'</td><td>'+esc(t.source||'')+'</td></tr>').join('');}catch(e){box.innerHTML='<tr><td colspan="4" class="muted">加载失败：'+esc(e.message)+'</td></tr>';}}
+
+async function loadAll(){await Promise.all([checkHealth(),loadStats(),loadMemories(),loadTombstones()]);}
+
+async function exportPackage(){try{const pkg=await api('/api/memories/export');const blob=new Blob([JSON.stringify(pkg,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pkg.export_id+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(a.href);banner('已导出 '+pkg.export_id+'：记忆 '+pkg.memories.length+' 条、墓碑 '+pkg.tombstones.length+' 条；校验和 '+pkg.checksum.slice(0,16)+'…',true);await loadAll();}catch(e){banner('导出失败：'+e.message,false);}}
+
+async function postImport(raw){const report=await api('/api/memories/import',{method:'POST',headers:{'Content-Type':'application/json'},body:raw});const box=document.getElementById('importReport');box.innerHTML='<pre>'+esc(JSON.stringify(report,null,2))+'</pre>';const blocked=report.skipped_deleted||[];const invalid=(report.invalid||[]).length;banner('导入完成：新增 '+report.added+'、更新 '+report.updated+'、无变化 '+report.unchanged+'、拦截已删除 '+blocked.length+'、无效 '+invalid+(report.checksum_ok===false?'（校验和与本实现算法不一致，已按结构导入）':''),invalid===0);await loadAll();return report;}
+
+async function importFile(){const f=document.getElementById('pkgFile').files[0];if(!f){banner('请先选择导出包 JSON 文件',false);return;}try{const raw=await f.text();await postImport(raw);}catch(e){banner('导入失败：'+e.message,false);}}
+
+async function importText(){const raw=document.getElementById('pkgText').value.trim();if(!raw){banner('请粘贴导出包 JSON',false);return;}try{JSON.parse(raw);await postImport(raw);}catch(e){banner('JSON 解析失败：'+e.message,false);}}
+
+async function removeMemory(id){const reason=prompt('删除记忆 '+id+' 的原因（将写入墓碑，导入包不可恢复）：','用户主动清除');if(reason===null)return;try{await api('/api/memories/'+encodeURIComponent(id),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({reason:reason||'用户主动清除',source:'web-console'})});banner('已删除 '+id+' 并写入墓碑；后续导入将拦截该 ID。',true);await loadAll();}catch(e){banner('删除失败：'+e.message,false);}}
+
+loadAll();
+</script>
+</body>
+</html>

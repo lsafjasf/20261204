@@ -1,0 +1,144 @@
+{
+  "format": "lt-legacy-snapshot",
+  "snapshotId": "snap_legacy_seed_20261204",
+  "version": "legacy-v1",
+  "source": "local-mock",
+  "takenAt": "2026-12-04T01:30:00Z",
+  "sessions": [
+    {
+      "sessionId": "sess-old-2026-01",
+      "userId": "u-1001",
+      "title": "订单售后咨询",
+      "startedAt": "2026-01-08T09:58:00+08:00"
+    },
+    {
+      "sessionId": "sess-old-2026-02",
+      "userId": "u-1002",
+      "title": "差旅报销偏好",
+      "startedAt": "2026-02-14T14:20:00+08:00"
+    },
+    {
+      "sessionId": "sess-old-2026-03",
+      "userId": "u-1001",
+      "title": "产品功能反馈",
+      "startedAt": "2026-03-02T19:05:00+08:00"
+    }
+  ],
+  "memories": [
+    {
+      "memoryId": "LEG-001",
+      "sessionId": "sess-old-2026-01",
+      "userId": "u-1001",
+      "audience": "session",
+      "text": "用户希望售后退款优先原路退回，到账时效通常为 1-3 个工作日。",
+      "createdAt": "2026-01-08T10:02:00+08:00",
+      "expiresAt": "2027-01-08T10:02:00+08:00",
+      "source": {
+        "kind": "chat_message",
+        "ref": "msg-1001",
+        "url": "https://mock.local/sessions/sess-old-2026-01/msg-1001"
+      },
+      "confidence": 0.94
+    },
+    {
+      "memoryId": "LEG-002",
+      "sessionId": "sess-old-2026-01",
+      "userId": "u-1001",
+      "audience": "user",
+      "text": "用户订单 A-8821 的发票抬头为「杭州云栖科技有限公司」，税号 91330100MA27X2K40B。",
+      "createdAt": "2026-01-08T10:15:00+08:00",
+      "source": {
+        "kind": "chat_message",
+        "ref": "msg-1018",
+        "url": "https://mock.local/sessions/sess-old-2026-01/msg-1018"
+      },
+      "confidence": 0.99
+    },
+    {
+      "memoryId": "LEG-003",
+      "sessionId": "sess-old-2026-02",
+      "userId": "u-1002",
+      "audience": "user",
+      "text": "出差住宿标准为每晚不超过 500 元，预订时优先选择含早餐的酒店。",
+      "createdAt": "2026-02-14T14:31:00+08:00",
+      "expiresAt": "2026-12-31T23:59:59+08:00",
+      "source": {
+        "kind": "chat_message",
+        "ref": "msg-2207",
+        "url": "https://mock.local/sessions/sess-old-2026-02/msg-2207"
+      },
+      "confidence": 0.91
+    },
+    {
+      "memoryId": "LEG-004",
+      "sessionId": "sess-old-2026-02",
+      "userId": "u-1002",
+      "audience": "session",
+      "text": "用户提交报销单时偏好使用 PDF 格式的附件，不接受截图。",
+      "createdAt": "2026-02-14T14:40:00+08:00",
+      "source": {
+        "kind": "chat_message",
+        "ref": "msg-2231",
+        "url": "https://mock.local/sessions/sess-old-2026-02/msg-2231"
+      },
+      "confidence": 0.88
+    },
+    {
+      "memoryId": "LEG-005",
+      "sessionId": "sess-old-2026-03",
+      "userId": "u-1001",
+      "audience": "global",
+      "text": "客服话术不得承诺具体赔偿金额，补偿方案需以工单审批结果为准。",
+      "createdAt": "2026-03-02T19:12:00+08:00",
+      "source": {
+        "kind": "note",
+        "ref": "policy-note-09",
+        "url": "https://mock.local/notes/policy-note-09"
+      },
+      "confidence": 1
+    },
+    {
+      "memoryId": "LEG-006",
+      "sessionId": "sess-old-2026-03",
+      "userId": "u-1001",
+      "audience": "session",
+      "text": "用户反馈导出 CSV 时中文乱码，该问题已在 2.4 版本修复。",
+      "createdAt": "2026-03-02T19:25:00+08:00",
+      "expiresAt": "2026-09-01T00:00:00+08:00",
+      "source": {
+        "kind": "document",
+        "ref": "feedback-doc-77",
+        "url": "https://mock.local/docs/feedback-doc-77"
+      },
+      "confidence": 0.86
+    },
+    {
+      "memoryId": "LEG-007",
+      "sessionId": "sess-old-2026-03",
+      "userId": "u-1001",
+      "audience": "user",
+      "text": "用户习惯使用简体中文沟通，回复应简洁、先给结论。",
+      "createdAt": "2026-03-02T19:33:00+08:00",
+      "source": {
+        "kind": "chat_message",
+        "ref": "msg-3055",
+        "url": "https://mock.local/sessions/sess-old-2026-03/msg-3055"
+      },
+      "confidence": 0.97
+    },
+    {
+      "memoryId": "LEG-008",
+      "sessionId": "sess-old-2026-01",
+      "userId": "u-1001",
+      "audience": "session",
+      "text": "用户曾要求记住的临时验证码偏好（已被用户主动清除）。",
+      "createdAt": "2026-01-08T11:00:00+08:00",
+      "source": {
+        "kind": "chat_message",
+        "ref": "msg-1099",
+        "url": "https://mock.local/sessions/sess-old-2026-01/msg-1099"
+      },
+      "confidence": 0.7
+    }
+  ]
+}

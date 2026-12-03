@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长期记忆迁移台 · v1 → v2</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f7;--panel:#fff;--ink:#17202a;--muted:#617080;--line:#d8e0e7;--accent:#0f766e;--accent-ink:#fff;--warn:#9a6700;--danger:#b42318;--ok:#1a7f4b}
+@media(prefers-color-scheme:dark){:root{--bg:#101417;--panel:#182026;--ink:#e8edf1;--muted:#9aabb8;--line:#2e3b45;--accent:#2dd4bf;--accent-ink:#062a27;--warn:#fbbf24;--danger:#fb7185;--ok:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1180px,94vw);margin:28px auto 72px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:22px;margin:0}h1 small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+nav a{color:var(--accent);text-decoration:none;font-weight:600;margin-left:14px}
+.health{font-size:13px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.panel h2{font-size:16px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}.chip b{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600}
+button.secondary{background:transparent;color:var(--accent)}button.danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+button.small{padding:4px 10px;font-size:12.5px;border-radius:7px}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:color-mix(in srgb,var(--muted) 12%,transparent);padding:1px 5px;border-radius:5px;word-break:break-all}
+a{color:var(--accent)}.muted{color:var(--muted)}.empty{color:var(--muted);padding:10px 2px}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line);white-space:nowrap}
+.pill.gray{color:var(--muted)}.pill.done{color:var(--ok);border-color:var(--ok)}.pill.pending{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--danger);border-color:var(--danger)}.pill.info{color:var(--accent);border-color:var(--accent)}
+.banner{display:none;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px;white-space:pre-wrap}
+.banner.ok{display:block;background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid var(--ok)}
+.banner.err{display:block;background:color-mix(in srgb,var(--danger) 10%,transparent);border:1px solid var(--danger)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:300px;font-size:12px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.sess-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+.sess-btn{text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font-weight:400;width:100%}
+.sess-btn.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.cf{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--bg)}
+.cf.resolved{opacity:.85}
+.cf-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.cf-meta{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:860px){.diff-grid{grid-template-columns:1fr}}
+.diff-label{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.cf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.archive-path{font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>长期记忆迁移台
+      <small>旧会话原快照接入本地 mock · v1 → v2 · 冲突待审 · 版本化 JSON 留档 · 可回滚</small>
+    </h1>
+    <nav>
+      <span class="health" id="health">接口检测中…</span>
+      <a href="/">← 记忆库</a>
+    </nav>
+  </header>
+  <div id="banner" class="banner"></div>
+
+  <section class="panel">
+    <h2>1. 旧会话记忆样例（本地 mock / 冻结原快照）</h2>
+    <div class="muted" id="snapshot-meta">读取快照元数据…</div>
+    <div class="sess-grid" id="sessions" style="margin-top:10px"></div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>旧 ID</th><th>内容（原快照）</th><th>受众/作用域</th><th>有效期</th><th>来源引用</th></tr></thead>
+        <tbody id="legacy-records"><tr><td colspan="5" class="empty">选择左侧会话查看原快照记录</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. 迁移预览（只读，不写盘）</h2>
+    <div class="row">
+      <button onclick="loadPreview()">生成预览</button>
+      <button class="danger" onclick="executeMigration()">执行 v1 → v2 迁移</button>
+    </div>
+    <div id="preview" style="margin-top:10px"><div class="empty">预览基于冻结快照计算差异，不产生写入。</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. 迁移运行与冲突待审</h2>
+    <div id="runs"><div class="empty">加载运行记录中…</div></div>
+    <div id="conflicts" style="margin-top:14px"></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. 版本化 JSON 归档（冲突字段 / 回滚快照 / 运行记录）</h2>
+    <div id="archives"><div class="empty">加载归档文件中…</div></div>
+  </section>
+</main>
+<script>
+let selectedRunId = null;
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtTime(s){if(!s)return '—';const d=new Date(s);return isNaN(d)?esc(s):d.toLocaleString('zh-CN',{hour12:false});}
+function jsonPre(v){return '<pre>'+esc(JSON.stringify(v,null,2))+'</pre>';}
+function banner(msg,ok){const b=document.getElementById('banner');b.className='banner '+(ok?'ok':'err');b.textContent=msg;clearTimeout(b._t);b._t=setTimeout(()=>{b.className='banner';},8000);}
+async function api(path,opts){const res=await fetch(path,opts||{});const text=await res.text();let data=null;try{data=text?JSON.parse(text):null;}catch(e){data={raw:text};}if(!res.ok){throw new Error((data&&data.error)||('HTTP '+res.status));}return data;}
+function pill(status){const map={pending:['pending','待审'],resolved_candidate:['done','已采用迁移值'],resolved_current:['done','已保留现值'],resolved_custom:['done','已自定义'],completed:['info','已完成'],rolled_back:['bad','已回滚'],insert:['done','新增'],conflict:['pending','冲突'],skipped_deleted:['bad','跳过(已删除)'],unchanged:['gray','无变化']};const [cls,label]=map[status]||['gray',status||'—'];return '<span class="pill '+cls+'">'+esc(label)+'</span>';}
+function kindPill(k){const map={snapshot:['gray','旧快照'],run:['info','运行记录'],conflict:['pending','冲突档案'],rollback:['bad','回滚快照'],state:['gray','状态文件'],export:['info','导出包'],import:['done','导入报告'],other:['gray',k]};const [cls,label]=map[k]||['gray',k];return '<span class="pill '+cls+'">'+esc(label)+'</span>';}
+
+async function checkHealth(){try{await api('/api/health');document.getElementById('health').textContent='接口正常';}catch(e){document.getElementById('health').textContent='接口不可用';}}
+
+async function loadLegacy(){try{const d=await api('/api/legacy/sessions');document.getElementById('snapshot-meta').innerHTML='快照 <code>'+esc(d.snapshot_id)+'</code> · 来源 '+esc(d.source)+' · 版本 '+esc(d.version)+' · 冻结只读';document.getElementById('sessions').innerHTML=d.sessions.map((s,i)=>'<button class="sess-btn'+(i===0?' active':'')+'" onclick="loadSessionMemories(\''+s.session_id+'\',this)"><b>'+esc(s.title)+'</b><br><span class="muted">'+esc(s.session_id+' · '+s.user_id+' · '+s.memory_count+' 条')+'</span></button>').join('');if(d.sessions.length)loadSessionMemories(d.sessions[0].session_id,document.querySelector('.sess-btn'));}catch(e){banner('加载旧会话失败：'+e.message,false);}}
+
+async function loadSessionMemories(sid,btn){document.querySelectorAll('.sess-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');const box=document.getElementById('legacy-records');box.innerHTML='<tr><td colspan="5" class="empty">读取原快照中…</td></tr>';try{const d=await api('/api/legacy/sessions/'+encodeURIComponent(sid)+'/memories');box.innerHTML=d.records.map(m=>'<tr><td><code>'+esc(m.memoryId)+'</code></td><td style="min-width:260px">'+esc(m.text)+'</td><td>'+esc(m.audience)+'<br><span class="muted">'+esc(m.userId||m.sessionId)+'</span></td><td>'+esc(fmtTime(m.createdAt))+'<br>至 '+(m.expiresAt?esc(fmtTime(m.expiresAt)):'长期')+'</td><td><code>'+esc(m.source.kind)+':'+esc(m.source.ref)+'</code>'+(m.source.url?'<br><a href="'+esc(m.source.url)+'" target="_blank" rel="noopener">来源链接</a>':'')+'</td></tr>').join('');}catch(e){box.innerHTML='<tr><td colspan="5" class="empty">读取失败：'+esc(e.message)+'</td></tr>';}}
+
+async function loadPreview(){const box=document.getElementById('preview');box.innerHTML='<div class="empty">生成预览中…</div>';try{const p=await api('/api/migrations/preview',{method:'POST'});const chips=[['样例总数',p.total],['可新增',p.insert],['无变化',p.unchanged],['冲突记忆',p.conflict_memories],['冲突字段',p.conflict_fields],['已删除跳过',p.skipped_deleted]].map(([k,v])=>'<span class="chip">'+esc(k)+' <b>'+v+'</b></span>').join('');const rows=p.items.map(it=>'<tr><td><code>'+esc(it.legacy_id)+'</code></td><td><code>'+esc(it.memory_id)+'</code></td><td>'+pill(it.action)+'</td><td>'+(it.diffs&&it.diffs.length?it.diffs.map(d=>esc(d.label)+'('+esc(d.field)+')').join('、'):'—')+'</td></tr>').join('');box.innerHTML='<div class="chips">'+chips+'</div><div class="muted">预览基于快照 <code>'+esc(p.snapshot_id)+'</code>，不产生任何写入。</div><table style="margin-top:8px"><tr><th>旧记忆</th><th>新结构 ID</th><th>动作</th><th>冲突字段</th></tr>'+rows+'</table>';}catch(e){box.innerHTML='<div class="empty">预览失败：'+esc(e.message)+'</div>';}}
+
+async function executeMigration(){if(!confirm('确认执行 v1 → v2 迁移？将冻结原快照、备份回滚快照并写入新结构，冲突字段进入待审。'))return;try{const run=await api('/api/migrations',{method:'POST'});banner('迁移完成：运行 '+run.id+'，新增 '+run.inserted+'，冲突字段 '+run.conflict_field_count+'，跳过已删除 '+(run.skipped_deleted||[]).length+'。',true);await loadRuns();await loadArchives();openRun(run.id);}catch(e){banner('迁移执行失败：'+e.message,false);}}
+
+async function loadRuns(){const box=document.getElementById('runs');try{const d=await api('/api/migrations');const runs=d.runs||d;if(!runs.length){box.innerHTML='<div class="empty">暂无迁移运行，先在上方执行一次迁移。</div>';return;}box.innerHTML='<div style="overflow-x:auto"><table><tr><th>运行 ID</th><th>版本</th><th>开始时间 (UTC)</th><th>状态</th><th>新增</th><th>无变化</th><th>冲突字段</th><th>跳过删除</th><th>操作</th></tr>'+runs.map(r=>'<tr><td><code>'+esc(r.id)+'</code></td><td>'+esc(r.version)+'<br><span class="muted">'+esc(r.archive_version)+' 归档</span></td><td>'+esc(fmtTime(r.started_at))+'</td><td>'+pill(r.status)+'</td><td>'+r.inserted+'</td><td>'+r.unchanged+'</td><td>'+(r.conflict_field_count||0)+'</td><td>'+(r.skipped_deleted?r.skipped_deleted.length:0)+'</td><td class="row"><button class="small secondary" onclick="openRun(\''+r.id+'\')">冲突审核</button>'+(r.status==='rolled_back'?'<span class="muted">已回滚</span>':'<button class="small danger" onclick="rollbackRun(\''+r.id+'\')">回滚</button>')+'</td></tr>').join('')+'</table></div>';}catch(e){box.innerHTML='<div class="empty">加载运行记录失败：'+esc(e.message)+'</div>';}}
+
+async function openRun(runId){selectedRunId=runId;const box=document.getElementById('conflicts');box.innerHTML='<div class="empty">加载冲突队列中…</div>';try{const run=await api('/api/migrations/'+encodeURIComponent(runId));if(!run.conflicts||!run.conflicts.length){box.innerHTML='<div class="empty">运行 <code>'+esc(runId)+'</code> 没有字段冲突；新增 '+run.inserted+'、无变化 '+run.unchanged+'、跳过删除 '+(run.skipped_deleted||[]).length+'。回滚快照：<code>'+esc(run.rollback_snapshot_file)+'</code></div>';return;}box.innerHTML='<div class="muted" style="margin-bottom:6px">运行 <code>'+esc(run.id)+'</code> · 快照 <code>'+esc(run.snapshot_id)+'</code>'+(run.status==='rolled_back'?' · <span style="color:var(--danger)">该运行已回滚，冲突裁决已关闭</span>':'')+'</div>'+run.conflicts.map(c=>conflictCard(run,c)).join('');}catch(e){box.innerHTML='<div class="empty">加载冲突失败：'+esc(e.message)+'</div>';}}
+
+function conflictCard(run,c){const resolved=c.status!=='pending';const disabled=resolved||run.status==='rolled_back'?'disabled':'';return '<div class="cf'+(resolved?' resolved':'')+'"><div class="cf-head"><code>'+esc(c.id)+'</code><b>'+esc(c.field_label)+'</b>（'+esc(c.field)+'）'+pill(c.status)+'</div><div class="cf-meta">记忆 <code>'+esc(c.memory_id)+'</code> · 旧样例 '+esc(c.legacy_id)+' · 旧会话 '+esc(c.session_id)+(c.decision?' · 裁决：'+esc(c.decision):'')+(c.note?' · 备注：'+esc(c.note):'')+'</div><div class="diff-grid"><div><div class="diff-label">现值（新结构）</div>'+jsonPre(c.current_value)+'</div><div><div class="diff-label">迁移候选（旧快照映射）</div>'+jsonPre(c.candidate_value)+'</div></div>'+(resolved?'':'<div class="cf-actions"><button class="small" '+disabled+' onclick="resolveConflict(\''+run.id+'\',\''+c.id+'\',\'candidate\',null)">采用迁移值</button><button class="small secondary" '+disabled+' onclick="resolveConflict(\''+run.id+'\',\''+c.id+'\',\'current\',null)">保留现值</button><input id="custom-'+c.id+'" placeholder="自定义值 JSON，时间可填 2028-01-01T00:00:00Z"><button class="small secondary" '+disabled+' onclick="resolveCustom(\''+run.id+'\',\''+c.id+'\')">应用自定义</button><input id="note-'+c.id+'" placeholder="裁决备注（可选）" style="min-width:140px"></div>')+'</div>';}
+
+async function resolveConflict(runId,cid,decision,value){const noteEl=document.getElementById('note-'+cid);const note=noteEl?noteEl.value:'';try{await api('/api/migrations/'+encodeURIComponent(runId)+'/conflicts/'+encodeURIComponent(cid)+'/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({decision:decision,value:value,note:note})});banner('冲突 '+cid+' 已按「'+decision+'」裁决并写入版本归档。',true);await openRun(runId);await loadRuns();await loadArchives();}catch(e){banner('裁决失败：'+e.message,false);}}
+function resolveCustom(runId,cid){const raw=(document.getElementById('custom-'+cid).value||'').trim();if(!raw){banner('请填写自定义值（JSON 或标量）',false);return;}let value;try{value=JSON.parse(raw);}catch(e){value=raw;}resolveConflict(runId,cid,'custom',value);}
+
+async function rollbackRun(runId){if(!confirm('确认回滚运行 '+runId+'？将用该版本的回滚快照恢复迁移前状态。'))return;try{const run=await api('/api/migrations/'+encodeURIComponent(runId)+'/rollback',{method:'POST'});banner('已回滚 '+runId+'：恢复记忆 '+run.rollback.restored_memories+' 条、墓碑 '+run.rollback.restored_tombstones+' 条。',true);await loadRuns();await loadArchives();if(selectedRunId===runId)openRun(runId);}catch(e){banner('回滚失败：'+e.message,false);}}
+
+async function loadArchives(){const box=document.getElementById('archives');try{const d=await api('/api/archive-files');if(!d.files.length){box.innerHTML='<div class="empty">暂无归档 JSON 文件。</div>';return;}box.innerHTML='<div style="overflow-x:auto"><table><tr><th>文件路径</th><th>类型</th><th>版本</th><th>大小</th><th>修改时间 (UTC)</th></tr>'+d.files.map(f=>'<tr><td class="archive-path"><code>'+esc(f.path)+'</code></td><td>'+kindPill(f.kind)+'</td><td>'+esc(f.version||'—')+'</td><td>'+f.size+' B</td><td>'+esc(fmtTime(f.mod_time))+'</td></tr>').join('')+'</table></div>';}catch(e){box.innerHTML='<div class="empty">加载归档失败：'+esc(e.message)+'</div>';}}
+
+checkHealth();loadLegacy();loadRuns();loadArchives();
+</script>
+</body>
+</html>

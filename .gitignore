@@ -1,0 +1,6 @@
+/memoryctl
+/memoryctl.exe
+/data/
+*.tmp
+*.test
+/coverage.out
