@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模型容量规划</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#4ade80; --warn:#fbbf24; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:20px 32px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:16px; }
+  header h1 { font-size:20px; margin:0; }
+  header span { color:var(--muted); font-size:13px; }
+  main { max-width:1100px; margin:0 auto; padding:24px 32px 64px; display:grid; gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h2 { margin:0 0 14px; font-size:16px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  select, input, button { background:#0b1220; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14px; }
+  button { cursor:pointer; background:var(--accent); border:none; color:#082f49; font-weight:600; }
+  button.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+  .stat { background:#0b1220; border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .stat .label { color:var(--muted); font-size:12px; }
+  .stat .value { font-size:24px; font-weight:700; margin-top:4px; }
+  .stat .value.gap { color:var(--warn); }
+  .plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .plan { background:#0b1220; border:1px solid var(--line); border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+  .plan h3 { margin:0; font-size:15px; }
+  .plan .cost { font-size:22px; font-weight:700; color:var(--ok); }
+  .plan p { margin:0; color:var(--muted); font-size:13px; line-height:1.5; flex:1; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; }
+  .tag.locked { background:#422006; color:var(--warn); }
+  .tag.unlocked { background:#052e16; color:var(--ok); }
+  #toast { position:fixed; bottom:24px; right:24px; background:var(--accent); color:#082f49; padding:10px 18px; border-radius:8px; font-weight:600; opacity:0; transition:opacity .3s; pointer-events:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>模型容量规划</h1>
+  <span>按历史峰值与服务等级预测下周并发缺口</span>
+</header>
+<main>
+  <section class="card">
+    <h2>预测条件</h2>
+    <div class="row">
+      <label>模型 <select id="modelSel"></select></label>
+      <label>服务等级
+        <select id="levelSel">
+          <option value="gold">gold（99.9%）</option>
+          <option value="silver" selected>silver（99.5%）</option>
+          <option value="bronze">bronze（99%）</option>
+        </select>
+      </label>
+      <button id="forecastBtn">重新预测</button>
+      <button class="ghost" id="reloadBtn">回读状态</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>下周并发预测</h2>
+    <div class="stats" id="forecastStats"></div>
+  </section>
+
+  <section class="card">
+    <h2>缺口方案（获批后才改变配额）</h2>
+    <div class="plans" id="planList"></div>
+  </section>
+
+  <section class="card">
+    <h2>人工承诺（锁定，预测重算不覆盖）</h2>
+    <div class="row" style="margin-bottom:12px">
+      <input id="cmtModel" placeholder="模型，如 chat-pro">
+      <input id="cmtCapacity" type="number" min="1" placeholder="承诺并发数">
+      <input id="cmtNote" placeholder="备注">
+      <button id="cmtBtn">登记承诺</button>
+    </div>
+    <table>
+      <thead><tr><th>模型</th><th>并发</th><th>来源</th><th>状态</th><th>备注</th><th>更新时间</th></tr></thead>
+      <tbody id="capacityRows"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>流量与模型建议（本地 mock）</h2>
+    <div id="mockPanel" class="row" style="align-items:flex-start"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
