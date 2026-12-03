@@ -1,0 +1,667 @@
+{
+  "batches": [
+    {
+      "batch_id": "batch-fc126e32a9f304af",
+      "start": "2026-12-04T02:17:19.892327497+08:00",
+      "duration_ms": 49,
+      "traces": [
+        {
+          "trace_id": "trace-1fc2117dca88d0c8",
+          "batch_id": "batch-fc126e32a9f304af",
+          "item": "分析日志 secret=xyz 并报告",
+          "start": "2026-12-04T02:17:19.892338897+08:00",
+          "duration_ms": 49,
+          "status": "ok",
+          "answer": "answer for \"分析日志 secret=*** 并报告\" (hash aaf72007)",
+          "spans": [
+            {
+              "span_id": "span-4c20f3a165c7f0cf",
+              "trace_id": "trace-1fc2117dca88d0c8",
+              "batch_id": "batch-fc126e32a9f304af",
+              "phase": "request",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.request",
+              "start": "2026-12-04T02:17:19.892343503+08:00",
+              "duration_ms": 0,
+              "status": "ok",
+              "prompt_summary": "分析日志 secret=*** 并报告",
+              "prompt_hash": "aaf720074afc91725fcad7cd1db2cf3027e7d626fa7bd69b62b1e4e0f4f3a8d8"
+            },
+            {
+              "span_id": "span-2306e5f3cb48efe5",
+              "parent_id": "span-4c20f3a165c7f0cf",
+              "trace_id": "trace-1fc2117dca88d0c8",
+              "batch_id": "batch-fc126e32a9f304af",
+              "phase": "retrieval",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "retrieval.query#1",
+              "start": "2026-12-04T02:17:19.892355729+08:00",
+              "duration_ms": 13,
+              "status": "error",
+              "error": "retrieval.query attempt 1 failed"
+            },
+            {
+              "span_id": "span-fb4862b649fa5e72",
+              "parent_id": "span-2306e5f3cb48efe5",
+              "trace_id": "trace-1fc2117dca88d0c8",
+              "batch_id": "batch-fc126e32a9f304af",
+              "phase": "retrieval",
+              "kind": "retry",
+              "attempt": 2,
+              "name": "retrieval.query#2",
+              "start": "2026-12-04T02:17:19.905642997+08:00",
+              "duration_ms": 7,
+              "status": "ok",
+              "retry_of": "span-2306e5f3cb48efe5"
+            },
+            {
+              "span_id": "span-1c3982f2773ac07d",
+              "parent_id": "span-4c20f3a165c7f0cf",
+              "trace_id": "trace-1fc2117dca88d0c8",
+              "batch_id": "batch-fc126e32a9f304af",
+              "phase": "tool",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "tool.invoke",
+              "start": "2026-12-04T02:17:19.912873524+08:00",
+              "duration_ms": 15,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-7917e5749136b6be",
+              "parent_id": "span-1c3982f2773ac07d",
+              "trace_id": "trace-1fc2117dca88d0c8",
+              "batch_id": "batch-fc126e32a9f304af",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 1,
+              "name": "tool.invoke.hedge#1",
+              "start": "2026-12-04T02:17:19.912896631+08:00",
+              "duration_ms": 15,
+              "status": "ok",
+              "note": "hedged: superseded by sibling",
+              "hedged_with": [
+                "span-714254f1b167128e"
+              ]
+            },
+            {
+              "span_id": "span-714254f1b167128e",
+              "parent_id": "span-1c3982f2773ac07d",
+              "trace_id": "trace-1fc2117dca88d0c8",
+              "batch_id": "batch-fc126e32a9f304af",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 2,
+              "name": "tool.invoke.hedge#2",
+              "start": "2026-12-04T02:17:19.912929761+08:00",
+              "duration_ms": 15,
+              "status": "ok",
+              "hedged_with": [
+                "span-7917e5749136b6be"
+              ]
+            },
+            {
+              "span_id": "span-893e959b5ef87f21",
+              "parent_id": "span-4c20f3a165c7f0cf",
+              "trace_id": "trace-1fc2117dca88d0c8",
+              "batch_id": "batch-fc126e32a9f304af",
+              "phase": "response",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.response",
+              "start": "2026-12-04T02:17:19.928169539+08:00",
+              "duration_ms": 13,
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-331accae3b9f114a",
+      "start": "2026-12-04T02:16:10.855394511+08:00",
+      "duration_ms": 40,
+      "traces": [
+        {
+          "trace_id": "trace-5bf8a3c238664468",
+          "batch_id": "batch-331accae3b9f114a",
+          "item": "检索文档并总结",
+          "start": "2026-12-04T02:16:10.855406046+08:00",
+          "duration_ms": 40,
+          "status": "ok",
+          "answer": "answer for \"检索文档并总结\" (hash b8054508)",
+          "spans": [
+            {
+              "span_id": "span-742e6352934d699e",
+              "trace_id": "trace-5bf8a3c238664468",
+              "batch_id": "batch-331accae3b9f114a",
+              "phase": "request",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.request",
+              "start": "2026-12-04T02:16:10.855409665+08:00",
+              "duration_ms": 0,
+              "status": "ok",
+              "prompt_summary": "检索文档并总结",
+              "prompt_hash": "b8054508b03fb3d251f015d70a30809c433703cfa8665e0dd37f1ce3e383c407"
+            },
+            {
+              "span_id": "span-b6ab2929d70ccbcf",
+              "parent_id": "span-742e6352934d699e",
+              "trace_id": "trace-5bf8a3c238664468",
+              "batch_id": "batch-331accae3b9f114a",
+              "phase": "retrieval",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "retrieval.query#1",
+              "start": "2026-12-04T02:16:10.855422483+08:00",
+              "duration_ms": 10,
+              "status": "error",
+              "error": "retrieval.query attempt 1 failed"
+            },
+            {
+              "span_id": "span-ead019c3e23ac01d",
+              "parent_id": "span-b6ab2929d70ccbcf",
+              "trace_id": "trace-5bf8a3c238664468",
+              "batch_id": "batch-331accae3b9f114a",
+              "phase": "retrieval",
+              "kind": "retry",
+              "attempt": 2,
+              "name": "retrieval.query#2",
+              "start": "2026-12-04T02:16:10.865681716+08:00",
+              "duration_ms": 14,
+              "status": "ok",
+              "retry_of": "span-b6ab2929d70ccbcf"
+            },
+            {
+              "span_id": "span-19cc670a42f383d3",
+              "parent_id": "span-742e6352934d699e",
+              "trace_id": "trace-5bf8a3c238664468",
+              "batch_id": "batch-331accae3b9f114a",
+              "phase": "tool",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "tool.invoke",
+              "start": "2026-12-04T02:16:10.879921561+08:00",
+              "duration_ms": 5,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-3e8f7ce3617ce62f",
+              "parent_id": "span-19cc670a42f383d3",
+              "trace_id": "trace-5bf8a3c238664468",
+              "batch_id": "batch-331accae3b9f114a",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 1,
+              "name": "tool.invoke.hedge#1",
+              "start": "2026-12-04T02:16:10.879967298+08:00",
+              "duration_ms": 5,
+              "status": "ok",
+              "error": "hedged: superseded by sibling",
+              "hedged_with": [
+                "span-c14ebc317e8fa0ae"
+              ]
+            },
+            {
+              "span_id": "span-c14ebc317e8fa0ae",
+              "parent_id": "span-19cc670a42f383d3",
+              "trace_id": "trace-5bf8a3c238664468",
+              "batch_id": "batch-331accae3b9f114a",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 2,
+              "name": "tool.invoke.hedge#2",
+              "start": "2026-12-04T02:16:10.87997949+08:00",
+              "duration_ms": 5,
+              "status": "ok",
+              "hedged_with": [
+                "span-3e8f7ce3617ce62f"
+              ]
+            },
+            {
+              "span_id": "span-d8d1e30899876c1c",
+              "parent_id": "span-742e6352934d699e",
+              "trace_id": "trace-5bf8a3c238664468",
+              "batch_id": "batch-331accae3b9f114a",
+              "phase": "response",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.response",
+              "start": "2026-12-04T02:16:10.885315765+08:00",
+              "duration_ms": 10,
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-8f5b613b1a9f3d4f",
+      "start": "2026-12-04T02:15:04.753456972+08:00",
+      "duration_ms": 172,
+      "traces": [
+        {
+          "trace_id": "trace-b70e02bf4a67ba8d",
+          "batch_id": "batch-8f5b613b1a9f3d4f",
+          "item": "查询订单 token=abc123 请总结",
+          "start": "2026-12-04T02:15:04.753471427+08:00",
+          "duration_ms": 48,
+          "status": "ok",
+          "answer": "answer for \"查询订单 token=*** 请总结\" (hash dd0e685a)",
+          "spans": [
+            {
+              "span_id": "span-f6fc472e3cdf785a",
+              "trace_id": "trace-b70e02bf4a67ba8d",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "request",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.request",
+              "start": "2026-12-04T02:15:04.753476916+08:00",
+              "duration_ms": 0,
+              "status": "ok",
+              "prompt_summary": "查询订单 token=*** 请总结",
+              "prompt_hash": "dd0e685aea7f9bc89a2427b5d2c6cd818a96bc11abaa289e1e87cadf4591cba9"
+            },
+            {
+              "span_id": "span-8d1bfbde2a4e78db",
+              "parent_id": "span-f6fc472e3cdf785a",
+              "trace_id": "trace-b70e02bf4a67ba8d",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "retrieval",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "retrieval.query#1",
+              "start": "2026-12-04T02:15:04.753481377+08:00",
+              "duration_ms": 12,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-e615772a1cc0b8f1",
+              "parent_id": "span-f6fc472e3cdf785a",
+              "trace_id": "trace-b70e02bf4a67ba8d",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "tool.invoke",
+              "start": "2026-12-04T02:15:04.765679614+08:00",
+              "duration_ms": 23,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-f22957c4481ce219",
+              "parent_id": "span-e615772a1cc0b8f1",
+              "trace_id": "trace-b70e02bf4a67ba8d",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 1,
+              "name": "tool.invoke.hedge#1",
+              "start": "2026-12-04T02:15:04.765694016+08:00",
+              "duration_ms": 23,
+              "status": "ok",
+              "error": "hedged: superseded by sibling",
+              "hedged_with": [
+                "span-4f809dee0efe5723"
+              ]
+            },
+            {
+              "span_id": "span-4f809dee0efe5723",
+              "parent_id": "span-e615772a1cc0b8f1",
+              "trace_id": "trace-b70e02bf4a67ba8d",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 2,
+              "name": "tool.invoke.hedge#2",
+              "start": "2026-12-04T02:15:04.765697608+08:00",
+              "duration_ms": 23,
+              "status": "ok",
+              "hedged_with": [
+                "span-f22957c4481ce219"
+              ]
+            },
+            {
+              "span_id": "span-ff174f84e1610865",
+              "parent_id": "span-f6fc472e3cdf785a",
+              "trace_id": "trace-b70e02bf4a67ba8d",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "response",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.response",
+              "start": "2026-12-04T02:15:04.788896752+08:00",
+              "duration_ms": 13,
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "trace_id": "trace-5a9284fd2f7d07f7",
+          "batch_id": "batch-8f5b613b1a9f3d4f",
+          "item": "检索文档并总结",
+          "start": "2026-12-04T02:15:04.802357987+08:00",
+          "duration_ms": 39,
+          "status": "ok",
+          "answer": "answer for \"检索文档并总结\" (hash b8054508)",
+          "spans": [
+            {
+              "span_id": "span-9ed9662ba9ffb4c5",
+              "trace_id": "trace-5a9284fd2f7d07f7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "request",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.request",
+              "start": "2026-12-04T02:15:04.802369126+08:00",
+              "duration_ms": 0,
+              "status": "ok",
+              "prompt_summary": "检索文档并总结",
+              "prompt_hash": "b8054508b03fb3d251f015d70a30809c433703cfa8665e0dd37f1ce3e383c407"
+            },
+            {
+              "span_id": "span-0ee5a139f0251ba3",
+              "parent_id": "span-9ed9662ba9ffb4c5",
+              "trace_id": "trace-5a9284fd2f7d07f7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "retrieval",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "retrieval.query#1",
+              "start": "2026-12-04T02:15:04.802370737+08:00",
+              "duration_ms": 10,
+              "status": "error",
+              "error": "retrieval.query attempt 1 failed",
+              "retry_of": "span-9ed9662ba9ffb4c5"
+            },
+            {
+              "span_id": "span-ebb0ac4b6d4ce841",
+              "parent_id": "span-0ee5a139f0251ba3",
+              "trace_id": "trace-5a9284fd2f7d07f7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "retrieval",
+              "kind": "retry",
+              "attempt": 2,
+              "name": "retrieval.query#2",
+              "start": "2026-12-04T02:15:04.81263958+08:00",
+              "duration_ms": 14,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-9f23e704209b1bc3",
+              "parent_id": "span-9ed9662ba9ffb4c5",
+              "trace_id": "trace-5a9284fd2f7d07f7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "tool.invoke",
+              "start": "2026-12-04T02:15:04.826846524+08:00",
+              "duration_ms": 5,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-eb573231e8cbf17d",
+              "parent_id": "span-9f23e704209b1bc3",
+              "trace_id": "trace-5a9284fd2f7d07f7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 1,
+              "name": "tool.invoke.hedge#1",
+              "start": "2026-12-04T02:15:04.826849655+08:00",
+              "duration_ms": 5,
+              "status": "ok",
+              "error": "hedged: superseded by sibling",
+              "hedged_with": [
+                "span-714050f38d92c17d"
+              ]
+            },
+            {
+              "span_id": "span-714050f38d92c17d",
+              "parent_id": "span-9f23e704209b1bc3",
+              "trace_id": "trace-5a9284fd2f7d07f7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 2,
+              "name": "tool.invoke.hedge#2",
+              "start": "2026-12-04T02:15:04.826852444+08:00",
+              "duration_ms": 5,
+              "status": "ok",
+              "hedged_with": [
+                "span-eb573231e8cbf17d"
+              ]
+            },
+            {
+              "span_id": "span-71bd6fe3c13f3e27",
+              "parent_id": "span-9ed9662ba9ffb4c5",
+              "trace_id": "trace-5a9284fd2f7d07f7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "response",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.response",
+              "start": "2026-12-04T02:15:04.83204913+08:00",
+              "duration_ms": 10,
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "trace_id": "trace-59fc1b750e6205b7",
+          "batch_id": "batch-8f5b613b1a9f3d4f",
+          "item": "调用工具生成建议",
+          "start": "2026-12-04T02:15:04.842342707+08:00",
+          "duration_ms": 33,
+          "status": "ok",
+          "answer": "answer for \"调用工具生成建议\" (hash 97b50724)",
+          "spans": [
+            {
+              "span_id": "span-505f8bb8fd918514",
+              "trace_id": "trace-59fc1b750e6205b7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "request",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.request",
+              "start": "2026-12-04T02:15:04.842350473+08:00",
+              "duration_ms": 0,
+              "status": "ok",
+              "prompt_summary": "调用工具生成建议",
+              "prompt_hash": "97b507242b7b235513f13e95306cbdf295e1d301f9a81e9f1a01c55a71f1ea2b"
+            },
+            {
+              "span_id": "span-4255f3990a2da868",
+              "parent_id": "span-505f8bb8fd918514",
+              "trace_id": "trace-59fc1b750e6205b7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "retrieval",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "retrieval.query#1",
+              "start": "2026-12-04T02:15:04.842352145+08:00",
+              "duration_ms": 6,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-ca563ffa24cdf617",
+              "parent_id": "span-505f8bb8fd918514",
+              "trace_id": "trace-59fc1b750e6205b7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "tool.invoke",
+              "start": "2026-12-04T02:15:04.848629919+08:00",
+              "duration_ms": 17,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-c16f2625e7cea579",
+              "parent_id": "span-ca563ffa24cdf617",
+              "trace_id": "trace-59fc1b750e6205b7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 1,
+              "name": "tool.invoke.hedge#1",
+              "start": "2026-12-04T02:15:04.848646545+08:00",
+              "duration_ms": 17,
+              "status": "ok",
+              "hedged_with": [
+                "span-df618c7b10a61272"
+              ]
+            },
+            {
+              "span_id": "span-df618c7b10a61272",
+              "parent_id": "span-ca563ffa24cdf617",
+              "trace_id": "trace-59fc1b750e6205b7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 2,
+              "name": "tool.invoke.hedge#2",
+              "start": "2026-12-04T02:15:04.848648195+08:00",
+              "duration_ms": 17,
+              "status": "ok",
+              "error": "hedged: superseded by sibling",
+              "hedged_with": [
+                "span-c16f2625e7cea579"
+              ]
+            },
+            {
+              "span_id": "span-979fa0f7c642a321",
+              "parent_id": "span-505f8bb8fd918514",
+              "trace_id": "trace-59fc1b750e6205b7",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "response",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.response",
+              "start": "2026-12-04T02:15:04.865879154+08:00",
+              "duration_ms": 10,
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "trace_id": "trace-ed03be2a8e0da5b9",
+          "batch_id": "batch-8f5b613b1a9f3d4f",
+          "item": "分析日志 secret=xyz 并报告",
+          "start": "2026-12-04T02:15:04.876353138+08:00",
+          "duration_ms": 49,
+          "status": "ok",
+          "answer": "answer for \"分析日志 secret=*** 并报告\" (hash aaf72007)",
+          "spans": [
+            {
+              "span_id": "span-a74d28e3cdfea99b",
+              "trace_id": "trace-ed03be2a8e0da5b9",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "request",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.request",
+              "start": "2026-12-04T02:15:04.876369055+08:00",
+              "duration_ms": 0,
+              "status": "ok",
+              "prompt_summary": "分析日志 secret=*** 并报告",
+              "prompt_hash": "aaf720074afc91725fcad7cd1db2cf3027e7d626fa7bd69b62b1e4e0f4f3a8d8"
+            },
+            {
+              "span_id": "span-782363a00e881bf1",
+              "parent_id": "span-a74d28e3cdfea99b",
+              "trace_id": "trace-ed03be2a8e0da5b9",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "retrieval",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "retrieval.query#1",
+              "start": "2026-12-04T02:15:04.876370864+08:00",
+              "duration_ms": 13,
+              "status": "error",
+              "error": "retrieval.query attempt 1 failed",
+              "retry_of": "span-a74d28e3cdfea99b"
+            },
+            {
+              "span_id": "span-00776891e53bfe79",
+              "parent_id": "span-782363a00e881bf1",
+              "trace_id": "trace-ed03be2a8e0da5b9",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "retrieval",
+              "kind": "retry",
+              "attempt": 2,
+              "name": "retrieval.query#2",
+              "start": "2026-12-04T02:15:04.889570283+08:00",
+              "duration_ms": 7,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-b7901694d5ec3c1f",
+              "parent_id": "span-a74d28e3cdfea99b",
+              "trace_id": "trace-ed03be2a8e0da5b9",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "tool.invoke",
+              "start": "2026-12-04T02:15:04.896780726+08:00",
+              "duration_ms": 15,
+              "status": "ok"
+            },
+            {
+              "span_id": "span-8a1f0503131df313",
+              "parent_id": "span-b7901694d5ec3c1f",
+              "trace_id": "trace-ed03be2a8e0da5b9",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 1,
+              "name": "tool.invoke.hedge#1",
+              "start": "2026-12-04T02:15:04.89678517+08:00",
+              "duration_ms": 15,
+              "status": "ok",
+              "error": "hedged: superseded by sibling",
+              "hedged_with": [
+                "span-b437748c7a1b8f74"
+              ]
+            },
+            {
+              "span_id": "span-b437748c7a1b8f74",
+              "parent_id": "span-b7901694d5ec3c1f",
+              "trace_id": "trace-ed03be2a8e0da5b9",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "tool",
+              "kind": "hedge",
+              "attempt": 2,
+              "name": "tool.invoke.hedge#2",
+              "start": "2026-12-04T02:15:04.896791052+08:00",
+              "duration_ms": 15,
+              "status": "ok",
+              "hedged_with": [
+                "span-8a1f0503131df313"
+              ]
+            },
+            {
+              "span_id": "span-a6609a99ec415ced",
+              "parent_id": "span-a74d28e3cdfea99b",
+              "trace_id": "trace-ed03be2a8e0da5b9",
+              "batch_id": "batch-8f5b613b1a9f3d4f",
+              "phase": "response",
+              "kind": "primary",
+              "attempt": 1,
+              "name": "model.response",
+              "start": "2026-12-04T02:15:04.912247237+08:00",
+              "duration_ms": 13,
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
