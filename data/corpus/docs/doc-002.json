@@ -1,0 +1,11 @@
+{
+  "id": "doc-002",
+  "title": "分片与片段",
+  "content": "分片是索引的水平分区，片段是分片内不可变的段文件。",
+  "labels": [
+    "public",
+    "team:search",
+    "team:infra"
+  ],
+  "updated_at": "2026-11-21T09:00:00Z"
+}

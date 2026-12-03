@@ -1,0 +1,96 @@
+{
+  "index_id": "idx-live-20261203",
+  "generation": 1,
+  "doc_count": 7,
+  "shard_count": 4,
+  "segment_count": 4,
+  "shards": [
+    {
+      "id": "shard-0",
+      "segment_ids": [
+        "seg-001",
+        "seg-002"
+      ]
+    },
+    {
+      "id": "shard-1",
+      "segment_ids": [
+        "seg-003"
+      ]
+    },
+    {
+      "id": "shard-2",
+      "segment_ids": [
+        "seg-004"
+      ]
+    },
+    {
+      "id": "shard-9",
+      "segment_ids": null
+    }
+  ],
+  "documents": {
+    "doc-001": {
+      "shard": "shard-0",
+      "segment": "seg-001",
+      "hash": "7ecb09cfef20b72fb997f94babd0360a7fca244390376ea0653907f703c2e9aa",
+      "labels": [
+        "public",
+        "team:search"
+      ]
+    },
+    "doc-002": {
+      "shard": "shard-0",
+      "segment": "seg-001",
+      "hash": "7f52382d50abb3ccb4dbd2d739d4710ab439d91c8c90cfb043dc7ea40b4040c4",
+      "labels": [
+        "public",
+        "team:search"
+      ]
+    },
+    "doc-003": {
+      "shard": "shard-0",
+      "segment": "seg-002",
+      "hash": "75a93c11bbc7f4b85a7a92914f3dd43316cd762c74140e0db4b62e57cca21754",
+      "labels": [
+        "public",
+        "team:search"
+      ]
+    },
+    "doc-004": {
+      "shard": "shard-1",
+      "segment": "seg-003",
+      "hash": "e7d903c7d87ee6d1a06fb7d97a1138ff0f707fdbb1a35e5ce4291748082f4c11",
+      "labels": [
+        "team:search",
+        "team:sec"
+      ]
+    },
+    "doc-005": {
+      "shard": "shard-1",
+      "segment": "seg-003",
+      "hash": "5a2b264461c0bb72dae646515e325cfe383d6c93fbf9cd47e764067fcae70739",
+      "labels": [
+        "public"
+      ]
+    },
+    "doc-006": {
+      "shard": "shard-1",
+      "segment": "seg-003",
+      "hash": "222588ada8da27a34aa3fc8d3a9117cf9959ed4d8c7aa4cecdb549c12d8974a1",
+      "labels": [
+        "team:infra"
+      ]
+    },
+    "doc-007": {
+      "shard": "shard-2",
+      "segment": "seg-004",
+      "hash": "4bf04e9e8fb119233f1700b0a205bfa7436a6b001ba0d645e8bda9617770ba4e",
+      "labels": [
+        "public",
+        "team:search",
+        "legacy"
+      ]
+    }
+  }
+}

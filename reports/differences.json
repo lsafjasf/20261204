@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-03T17:03:39.165991142Z",
+  "root": "data",
+  "summary": {
+    "total": 8,
+    "open": 8,
+    "fixed": 0,
+    "by_kind": {
+      "content_hash": 1,
+      "doc_count": 1,
+      "missing_segment": 1,
+      "orphan_segment": 1,
+      "permission_label": 2,
+      "segment_membership": 1,
+      "shard_count": 1
+    }
+  },
+  "diffs": [
+    {
+      "id": "D-001",
+      "key": "doc_count:index",
+      "kind": "doc_count",
+      "category": "文档数",
+      "severity": "error",
+      "scope": "index",
+      "expected": "8",
+      "actual": "7",
+      "message": "语料文档数 8，索引文档数 7；未入索引: doc-008",
+      "fix_action": "reconcile_documents",
+      "status": "open",
+      "detected_at": "2026-12-03T16:45:15.19680279Z"
+    },
+    {
+      "id": "D-002",
+      "key": "shard_count:index",
+      "kind": "shard_count",
+      "category": "分片数",
+      "severity": "error",
+      "scope": "index",
+      "expected": "3",
+      "actual": "4",
+      "message": "期望 3 个分片 [shard-0, shard-1, shard-2]，实际 4 个分片 [shard-0, shard-1, shard-2, shard-9]；多余: shard-9",
+      "fix_action": "reconcile_shards",
+      "status": "open",
+      "detected_at": "2026-12-03T16:45:15.19680279Z"
+    },
+    {
+      "id": "D-003",
+      "key": "content_hash:doc:doc-003",
+      "kind": "content_hash",
+      "category": "内容哈希",
+      "severity": "error",
+      "scope": "doc:doc-003",
+      "expected": "e8da9841e50a1abde1c5efde84df9f856e89643c09c397fb3a6e1d57c6e49b09",
+      "actual": "75a93c11bbc7f4b85a7a92914f3dd43316cd762c74140e0db4b62e57cca21754",
+      "message": "文档 doc-003 内容哈希不一致：语料 e8da9841e50a…，索引 75a93c11bbc7…；本地 mock 比对结论=modified（本地 mock 比对：语料内容已更新，在线索引仍为旧内容哈希）",
+      "fix_action": "rehash_document",
+      "status": "open",
+      "detected_at": "2026-12-03T16:45:15.19680279Z"
+    },
+    {
+      "id": "D-004",
+      "key": "permission_label:doc:doc-002",
+      "kind": "permission_label",
+      "category": "权限标签",
+      "severity": "error",
+      "scope": "doc:doc-002",
+      "expected": "public,team:infra,team:search",
+      "actual": "public,team:search",
+      "message": "文档 doc-002 权限标签不一致；缺少标签 [team:infra]",
+      "fix_action": "sync_permission_labels",
+      "status": "open",
+      "detected_at": "2026-12-03T16:45:15.19680279Z"
+    },
+    {
+      "id": "D-005",
+      "key": "permission_label:doc:doc-007",
+      "kind": "permission_label",
+      "category": "权限标签",
+      "severity": "error",
+      "scope": "doc:doc-007",
+      "expected": "public,team:search",
+      "actual": "legacy,public,team:search",
+      "message": "文档 doc-007 权限标签不一致；多余标签 [legacy]",
+      "fix_action": "sync_permission_labels",
+      "status": "open",
+      "detected_at": "2026-12-03T16:45:15.19680279Z"
+    },
+    {
+      "id": "D-006",
+      "key": "segment_membership:segment:seg-004",
+      "kind": "segment_membership",
+      "category": "片段成员",
+      "severity": "error",
+      "scope": "segment:seg-004",
+      "expected": "doc-007,doc-008",
+      "actual": "doc-007",
+      "message": "片段 seg-004 成员与拓扑不一致；缺少文档 [doc-008]",
+      "fix_action": "rebuild_segment_membership",
+      "status": "open",
+      "detected_at": "2026-12-03T16:45:15.19680279Z"
+    },
+    {
+      "id": "D-007",
+      "key": "missing_segment:segment:seg-003",
+      "kind": "missing_segment",
+      "category": "缺失片段文件",
+      "severity": "error",
+      "scope": "segment:seg-003",
+      "expected": "index/segments/seg-003.seg.json 存在",
+      "actual": "片段文件缺失",
+      "message": "清单引用片段 seg-003（分片 shard-1），但片段文件不存在",
+      "fix_action": "restore_segment",
+      "status": "open",
+      "detected_at": "2026-12-03T16:45:15.19680279Z"
+    },
+    {
+      "id": "D-008",
+      "key": "orphan_segment:segment:seg-orphan-01",
+      "kind": "orphan_segment",
+      "category": "孤儿片段",
+      "severity": "warning",
+      "scope": "segment:seg-orphan-01",
+      "expected": "片段应被某个分片引用",
+      "actual": "磁盘存在但清单无引用",
+      "message": "孤儿片段文件 index/segments/seg-orphan-01.seg.json 未被任何分片引用",
+      "fix_action": "remove_orphan_segment",
+      "status": "open",
+      "detected_at": "2026-12-03T16:45:15.19680279Z"
+    }
+  ]
+}

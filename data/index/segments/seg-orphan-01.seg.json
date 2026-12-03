@@ -1,0 +1,8 @@
+{
+  "id": "seg-orphan-01",
+  "shard": "shard-legacy",
+  "doc_ids": [
+    "doc-orphan-001"
+  ],
+  "checksum": "92c0a1f8d9cac71d8c10bc9198c35a414e0ab91083e6043b81ddfb5094d2f5d8"
+}

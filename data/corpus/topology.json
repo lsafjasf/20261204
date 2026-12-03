@@ -1,0 +1,50 @@
+{
+  "index_id": "idx-desired",
+  "shard_count": 3,
+  "segment_count": 4,
+  "shards": [
+    {
+      "id": "shard-0",
+      "segments": [
+        {
+          "id": "seg-001",
+          "doc_ids": [
+            "doc-001",
+            "doc-002"
+          ]
+        },
+        {
+          "id": "seg-002",
+          "doc_ids": [
+            "doc-003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shard-1",
+      "segments": [
+        {
+          "id": "seg-003",
+          "doc_ids": [
+            "doc-004",
+            "doc-005",
+            "doc-006"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shard-2",
+      "segments": [
+        {
+          "id": "seg-004",
+          "doc_ids": [
+            "doc-007",
+            "doc-008"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "doc-004",
+  "title": "权限标签",
+  "content": "权限标签决定文档对哪些团队可见，例如 team:search 与 team:sec。",
+  "labels": [
+    "team:search",
+    "team:sec"
+  ],
+  "updated_at": "2026-11-22T09:00:00Z"
+}

@@ -1,0 +1,134 @@
+{
+  "plan_id": "PLAN-20261203-170339",
+  "generated_at": "2026-12-03T17:03:39.166236365Z",
+  "root": "data",
+  "reason": "健康检查发现 8 项未修复差异，按下列顺序逐项修复并复核。",
+  "total_diffs": 8,
+  "open_diffs": 8,
+  "steps": [
+    {
+      "seq": 1,
+      "id": "P-01",
+      "action": "reconcile_shards",
+      "title": "核对并重建分片拓扑",
+      "target": "index/manifest.json#shards",
+      "diff_keys": [
+        "shard_count:index"
+      ],
+      "diff_ids": [
+        "D-002"
+      ],
+      "detail": "按 corpus/topology.json 移除多余分片、补齐缺失分片，并重算 shard_count。 逐项修复: `indexhealth repair --diff D-002`",
+      "cli": "indexhealth repair --plan",
+      "status": "open"
+    },
+    {
+      "seq": 2,
+      "id": "P-02",
+      "action": "reconcile_documents",
+      "title": "补齐缺失文档与片段成员",
+      "target": "index/manifest.json#documents",
+      "diff_keys": [
+        "doc_count:index",
+        "segment_membership:segment:seg-004"
+      ],
+      "diff_ids": [
+        "D-001",
+        "D-006"
+      ],
+      "detail": "把语料中未入索引的文档写入清单，并按拓扑归入对应分片与片段，重写片段文件。 逐项修复: `indexhealth repair --diff D-001` 等 2 项",
+      "cli": "indexhealth repair --plan",
+      "status": "open"
+    },
+    {
+      "seq": 3,
+      "id": "P-03",
+      "action": "rehash_content",
+      "title": "重算内容哈希并更新索引",
+      "target": "index/manifest.json#documents[*].hash",
+      "diff_keys": [
+        "content_hash:doc:doc-003"
+      ],
+      "diff_ids": [
+        "D-003"
+      ],
+      "detail": "使用 crypto/sha256 按语料正文重算哈希，更新过期记录与片段校验和；mock 比对结论作为佐证。 逐项修复: `indexhealth repair --diff D-003`",
+      "cli": "indexhealth repair --plan",
+      "status": "open"
+    },
+    {
+      "seq": 4,
+      "id": "P-04",
+      "action": "sync_permissions",
+      "title": "同步权限标签",
+      "target": "index/manifest.json#documents[*].labels",
+      "diff_keys": [
+        "permission_label:doc:doc-002",
+        "permission_label:doc:doc-007"
+      ],
+      "diff_ids": [
+        "D-004",
+        "D-005"
+      ],
+      "detail": "以语料权限标签为准，补齐缺失标签并移除失效标签。 逐项修复: `indexhealth repair --diff D-004` 等 2 项",
+      "cli": "indexhealth repair --plan",
+      "status": "open"
+    },
+    {
+      "seq": 5,
+      "id": "P-05",
+      "action": "restore_segments",
+      "title": "重建缺失片段文件",
+      "target": "index/segments/*.seg.json",
+      "diff_keys": [
+        "missing_segment:segment:seg-003"
+      ],
+      "diff_ids": [
+        "D-007"
+      ],
+      "detail": "依据拓扑成员与清单哈希重新生成被引用但缺失的片段文件。 逐项修复: `indexhealth repair --diff D-007`",
+      "cli": "indexhealth repair --plan",
+      "status": "open"
+    },
+    {
+      "seq": 6,
+      "id": "P-06",
+      "action": "remove_orphans",
+      "title": "清理孤儿片段",
+      "target": "index/segments/*",
+      "diff_keys": [
+        "orphan_segment:segment:seg-orphan-01"
+      ],
+      "diff_ids": [
+        "D-008"
+      ],
+      "detail": "删除磁盘存在但未被任何分片引用的孤儿片段文件。 逐项修复: `indexhealth repair --diff D-008`",
+      "cli": "indexhealth repair --plan",
+      "status": "open"
+    },
+    {
+      "seq": 7,
+      "id": "P-07",
+      "action": "validate_gate",
+      "title": "执行切换前三元校验",
+      "target": "gate: doc_count + segment_count + content_hash",
+      "diff_keys": null,
+      "diff_ids": null,
+      "detail": "重新对比文档数、片段（片段文件）数与内容哈希，并确认本地 mock 比对全部 equal。",
+      "cli": "indexhealth validate",
+      "status": "open"
+    },
+    {
+      "seq": 8,
+      "id": "P-08",
+      "action": "switch_active",
+      "title": "原子切换活动索引",
+      "target": "state/active.json",
+      "diff_keys": null,
+      "diff_ids": null,
+      "detail": "闸门全部通过后，以临时文件+rename 原子更新活动指针并写入切换回执；任一不通过则拒绝切换。",
+      "cli": "indexhealth switch",
+      "status": "open"
+    }
+  ]
+}

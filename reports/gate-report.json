@@ -1,0 +1,31 @@
+{
+  "ok": false,
+  "checked_at": "2026-12-03T17:03:39.170469782Z",
+  "mock_ok": false,
+  "items": [
+    {
+      "name": "doc_count",
+      "title": "文档数",
+      "ok": false,
+      "expected": "8",
+      "actual": "7",
+      "message": "文档数不一致：语料 8 / 索引 7"
+    },
+    {
+      "name": "segment_count",
+      "title": "片段数",
+      "ok": false,
+      "expected": "4",
+      "actual": "3",
+      "message": "片段数不一致：期望 4 个可读片段，实际 3 个；缺失文件 seg-003"
+    },
+    {
+      "name": "content_hash",
+      "title": "内容哈希",
+      "ok": false,
+      "expected": "8 篇全部匹配",
+      "actual": "2 篇有问题",
+      "message": "内容哈希/比对差异: doc-003(mock:modified,本地SHA256不一致), doc-008(索引未入索引)"
+    }
+  ]
+}

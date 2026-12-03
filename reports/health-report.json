@@ -1,0 +1,284 @@
+{
+  "generated_at": "2026-12-03T17:03:39.165901365Z",
+  "root": "data",
+  "overall_ok": false,
+  "summary": {
+    "total": 8,
+    "open": 8,
+    "fixed": 0,
+    "by_kind": {
+      "content_hash": 1,
+      "doc_count": 1,
+      "missing_segment": 1,
+      "orphan_segment": 1,
+      "permission_label": 2,
+      "segment_membership": 1,
+      "shard_count": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "doc_count",
+      "title": "文档数",
+      "ok": false,
+      "expected": "8",
+      "actual": "7",
+      "details": "manifest.doc_count=7"
+    },
+    {
+      "name": "shard_count",
+      "title": "分片数",
+      "ok": false,
+      "expected": "3",
+      "actual": "4",
+      "details": "topology.segment_count=4"
+    },
+    {
+      "name": "content_hash",
+      "title": "内容哈希",
+      "ok": false,
+      "expected": "8 篇哈希一致",
+      "actual": "1 处哈希差异"
+    },
+    {
+      "name": "permission_label",
+      "title": "权限标签",
+      "ok": false,
+      "expected": "每篇文档标签与语料一致",
+      "actual": "2 篇标签不一致"
+    },
+    {
+      "name": "orphan_segment",
+      "title": "孤儿片段",
+      "ok": false,
+      "expected": "0 个未引用片段",
+      "actual": "1 个孤儿片段"
+    },
+    {
+      "name": "segment_integrity",
+      "title": "片段文件与成员",
+      "ok": false,
+      "expected": "4 个拓扑片段文件齐全且成员一致",
+      "actual": "3 个引用片段可读；1 缺失、1 成员差异"
+    }
+  ],
+  "mock_status": "ok",
+  "mock_url": "http://127.0.0.1:37105",
+  "comparisons": [
+    {
+      "doc_id": "doc-001",
+      "verdict": "equal",
+      "expected_hash": "7ecb09cfef20b72fb997f94babd0360a7fca244390376ea0653907f703c2e9aa",
+      "observed_hash": "7ecb09cfef20b72fb997f94babd0360a7fca244390376ea0653907f703c2e9aa",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-002",
+      "verdict": "equal",
+      "expected_hash": "7f52382d50abb3ccb4dbd2d739d4710ab439d91c8c90cfb043dc7ea40b4040c4",
+      "observed_hash": "7f52382d50abb3ccb4dbd2d739d4710ab439d91c8c90cfb043dc7ea40b4040c4",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-003",
+      "verdict": "modified",
+      "expected_hash": "e8da9841e50a1abde1c5efde84df9f856e89643c09c397fb3a6e1d57c6e49b09",
+      "observed_hash": "75a93c11bbc7f4b85a7a92914f3dd43316cd762c74140e0db4b62e57cca21754",
+      "note": "本地 mock 比对：语料内容已更新，在线索引仍为旧内容哈希",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-004",
+      "verdict": "equal",
+      "expected_hash": "e7d903c7d87ee6d1a06fb7d97a1138ff0f707fdbb1a35e5ce4291748082f4c11",
+      "observed_hash": "e7d903c7d87ee6d1a06fb7d97a1138ff0f707fdbb1a35e5ce4291748082f4c11",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-005",
+      "verdict": "equal",
+      "expected_hash": "5a2b264461c0bb72dae646515e325cfe383d6c93fbf9cd47e764067fcae70739",
+      "observed_hash": "5a2b264461c0bb72dae646515e325cfe383d6c93fbf9cd47e764067fcae70739",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-006",
+      "verdict": "equal",
+      "expected_hash": "222588ada8da27a34aa3fc8d3a9117cf9959ed4d8c7aa4cecdb549c12d8974a1",
+      "observed_hash": "222588ada8da27a34aa3fc8d3a9117cf9959ed4d8c7aa4cecdb549c12d8974a1",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-007",
+      "verdict": "equal",
+      "expected_hash": "4bf04e9e8fb119233f1700b0a205bfa7436a6b001ba0d645e8bda9617770ba4e",
+      "observed_hash": "4bf04e9e8fb119233f1700b0a205bfa7436a6b001ba0d645e8bda9617770ba4e",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-008",
+      "verdict": "missing",
+      "expected_hash": "7ed0ac81e7a14a369df74dd38d062d9c8dfca1454fcccbe9f30b1238d33689f7",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    }
+  ],
+  "diffs": [
+    {
+      "id": "D-001",
+      "key": "doc_count:index",
+      "kind": "doc_count",
+      "category": "文档数",
+      "severity": "error",
+      "scope": "index",
+      "expected": "8",
+      "actual": "7",
+      "message": "语料文档数 8，索引文档数 7；未入索引: doc-008",
+      "fix_action": "reconcile_documents",
+      "status": "open",
+      "detected_at": "2026-12-03T17:03:39.165901365Z"
+    },
+    {
+      "id": "D-002",
+      "key": "shard_count:index",
+      "kind": "shard_count",
+      "category": "分片数",
+      "severity": "error",
+      "scope": "index",
+      "expected": "3",
+      "actual": "4",
+      "message": "期望 3 个分片 [shard-0, shard-1, shard-2]，实际 4 个分片 [shard-0, shard-1, shard-2, shard-9]；多余: shard-9",
+      "fix_action": "reconcile_shards",
+      "status": "open",
+      "detected_at": "2026-12-03T17:03:39.165901365Z"
+    },
+    {
+      "id": "D-003",
+      "key": "content_hash:doc:doc-003",
+      "kind": "content_hash",
+      "category": "内容哈希",
+      "severity": "error",
+      "scope": "doc:doc-003",
+      "expected": "e8da9841e50a1abde1c5efde84df9f856e89643c09c397fb3a6e1d57c6e49b09",
+      "actual": "75a93c11bbc7f4b85a7a92914f3dd43316cd762c74140e0db4b62e57cca21754",
+      "message": "文档 doc-003 内容哈希不一致：语料 e8da9841e50a…，索引 75a93c11bbc7…；本地 mock 比对结论=modified（本地 mock 比对：语料内容已更新，在线索引仍为旧内容哈希）",
+      "fix_action": "rehash_document",
+      "status": "open",
+      "detected_at": "2026-12-03T17:03:39.165901365Z"
+    },
+    {
+      "id": "D-004",
+      "key": "permission_label:doc:doc-002",
+      "kind": "permission_label",
+      "category": "权限标签",
+      "severity": "error",
+      "scope": "doc:doc-002",
+      "expected": "public,team:infra,team:search",
+      "actual": "public,team:search",
+      "message": "文档 doc-002 权限标签不一致；缺少标签 [team:infra]",
+      "fix_action": "sync_permission_labels",
+      "status": "open",
+      "detected_at": "2026-12-03T17:03:39.165901365Z"
+    },
+    {
+      "id": "D-005",
+      "key": "permission_label:doc:doc-007",
+      "kind": "permission_label",
+      "category": "权限标签",
+      "severity": "error",
+      "scope": "doc:doc-007",
+      "expected": "public,team:search",
+      "actual": "legacy,public,team:search",
+      "message": "文档 doc-007 权限标签不一致；多余标签 [legacy]",
+      "fix_action": "sync_permission_labels",
+      "status": "open",
+      "detected_at": "2026-12-03T17:03:39.165901365Z"
+    },
+    {
+      "id": "D-006",
+      "key": "segment_membership:segment:seg-004",
+      "kind": "segment_membership",
+      "category": "片段成员",
+      "severity": "error",
+      "scope": "segment:seg-004",
+      "expected": "doc-007,doc-008",
+      "actual": "doc-007",
+      "message": "片段 seg-004 成员与拓扑不一致；缺少文档 [doc-008]",
+      "fix_action": "rebuild_segment_membership",
+      "status": "open",
+      "detected_at": "2026-12-03T17:03:39.165901365Z"
+    },
+    {
+      "id": "D-007",
+      "key": "missing_segment:segment:seg-003",
+      "kind": "missing_segment",
+      "category": "缺失片段文件",
+      "severity": "error",
+      "scope": "segment:seg-003",
+      "expected": "index/segments/seg-003.seg.json 存在",
+      "actual": "片段文件缺失",
+      "message": "清单引用片段 seg-003（分片 shard-1），但片段文件不存在",
+      "fix_action": "restore_segment",
+      "status": "open",
+      "detected_at": "2026-12-03T17:03:39.165901365Z"
+    },
+    {
+      "id": "D-008",
+      "key": "orphan_segment:segment:seg-orphan-01",
+      "kind": "orphan_segment",
+      "category": "孤儿片段",
+      "severity": "warning",
+      "scope": "segment:seg-orphan-01",
+      "expected": "片段应被某个分片引用",
+      "actual": "磁盘存在但清单无引用",
+      "message": "孤儿片段文件 index/segments/seg-orphan-01.seg.json 未被任何分片引用",
+      "fix_action": "remove_orphan_segment",
+      "status": "open",
+      "detected_at": "2026-12-03T17:03:39.165901365Z"
+    }
+  ],
+  "gate": {
+    "ok": false,
+    "checked_at": "2026-12-03T17:03:39.165914024Z",
+    "mock_ok": false,
+    "items": [
+      {
+        "name": "doc_count",
+        "title": "文档数",
+        "ok": false,
+        "expected": "8",
+        "actual": "7",
+        "message": "文档数不一致：语料 8 / 索引 7"
+      },
+      {
+        "name": "segment_count",
+        "title": "片段数",
+        "ok": false,
+        "expected": "4",
+        "actual": "3",
+        "message": "片段数不一致：期望 4 个可读片段，实际 3 个；缺失文件 seg-003"
+      },
+      {
+        "name": "content_hash",
+        "title": "内容哈希",
+        "ok": false,
+        "expected": "8 篇全部匹配",
+        "actual": "2 篇有问题",
+        "message": "内容哈希/比对差异: doc-003(mock:modified,本地SHA256不一致), doc-008(索引未入索引)"
+      }
+    ]
+  },
+  "active": {
+    "active_index": "index/manifest.json",
+    "index_id": "idx-live-20261203",
+    "generation": 1,
+    "validated": false,
+    "updated_at": "2026-12-03T16:45:05.921655708Z"
+  }
+}

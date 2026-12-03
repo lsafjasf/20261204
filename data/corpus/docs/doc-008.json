@@ -1,0 +1,10 @@
+{
+  "id": "doc-008",
+  "title": "健康页",
+  "content": "健康页由本地 HTTP 服务列出检查结果、差异清单与重建计划。",
+  "labels": [
+    "public",
+    "team:search"
+  ],
+  "updated_at": "2026-11-26T09:00:00Z"
+}

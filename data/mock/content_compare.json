@@ -1,0 +1,70 @@
+{
+  "note": "内容比对结果由本地 mock 夹具承载，HTTP 服务 /v1/content/compare 返回以下结果",
+  "results": [
+    {
+      "doc_id": "doc-001",
+      "verdict": "equal",
+      "expected_hash": "7ecb09cfef20b72fb997f94babd0360a7fca244390376ea0653907f703c2e9aa",
+      "observed_hash": "7ecb09cfef20b72fb997f94babd0360a7fca244390376ea0653907f703c2e9aa",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-002",
+      "verdict": "equal",
+      "expected_hash": "7f52382d50abb3ccb4dbd2d739d4710ab439d91c8c90cfb043dc7ea40b4040c4",
+      "observed_hash": "7f52382d50abb3ccb4dbd2d739d4710ab439d91c8c90cfb043dc7ea40b4040c4",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-003",
+      "verdict": "modified",
+      "expected_hash": "e8da9841e50a1abde1c5efde84df9f856e89643c09c397fb3a6e1d57c6e49b09",
+      "observed_hash": "75a93c11bbc7f4b85a7a92914f3dd43316cd762c74140e0db4b62e57cca21754",
+      "note": "本地 mock 比对：语料内容已更新，在线索引仍为旧内容哈希",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-004",
+      "verdict": "equal",
+      "expected_hash": "e7d903c7d87ee6d1a06fb7d97a1138ff0f707fdbb1a35e5ce4291748082f4c11",
+      "observed_hash": "e7d903c7d87ee6d1a06fb7d97a1138ff0f707fdbb1a35e5ce4291748082f4c11",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-005",
+      "verdict": "equal",
+      "expected_hash": "5a2b264461c0bb72dae646515e325cfe383d6c93fbf9cd47e764067fcae70739",
+      "observed_hash": "5a2b264461c0bb72dae646515e325cfe383d6c93fbf9cd47e764067fcae70739",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-006",
+      "verdict": "equal",
+      "expected_hash": "222588ada8da27a34aa3fc8d3a9117cf9959ed4d8c7aa4cecdb549c12d8974a1",
+      "observed_hash": "222588ada8da27a34aa3fc8d3a9117cf9959ed4d8c7aa4cecdb549c12d8974a1",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-007",
+      "verdict": "equal",
+      "expected_hash": "4bf04e9e8fb119233f1700b0a205bfa7436a6b001ba0d645e8bda9617770ba4e",
+      "observed_hash": "4bf04e9e8fb119233f1700b0a205bfa7436a6b001ba0d645e8bda9617770ba4e",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    },
+    {
+      "doc_id": "doc-008",
+      "verdict": "equal",
+      "expected_hash": "7ed0ac81e7a14a369df74dd38d062d9c8dfca1454fcccbe9f30b1238d33689f7",
+      "observed_hash": "7ed0ac81e7a14a369df74dd38d062d9c8dfca1454fcccbe9f30b1238d33689f7",
+      "note": "本地 mock 比对：内容哈希一致",
+      "source": "local-mock-fixture"
+    }
+  ],
+  "service": "local-content-mock"
+}

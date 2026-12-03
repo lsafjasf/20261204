@@ -1,0 +1,9 @@
+{
+  "id": "seg-001",
+  "shard": "shard-0",
+  "doc_ids": [
+    "doc-001",
+    "doc-002"
+  ],
+  "checksum": "b357acf69eb1290224e274e05a15cec8c6c6710b3f9ffcd15273df2f20e5058c"
+}
