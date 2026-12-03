@@ -1,0 +1,78 @@
+{{define "history"}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>映射历史 · 字段归一服务</title>
+{{template "styles"}}
+</head>
+<body>
+{{template "nav" .Nav}}
+<main class="container">
+  <section class="card">
+    <h1>规范运行与字段映射历史</h1>
+    <div class="muted">
+      每次全量初始化/增量重算都追加一条运行记录与逐字段映射事件（JSONL，只追加）。
+      规范变化后仅受影响文档产生新映射；旧映射事件永久保留，历史映射不会被静默覆盖。
+      <a href="/api/history/runs" target="_blank">runs JSON</a> · <a href="/api/history/events" target="_blank">events JSON</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>运行记录（{{len .Runs}}）</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>运行 ID</th><th>开始时间 (UTC)</th><th>模式</th><th>规范版本 / 来源</th><th>重算</th><th>跳过</th><th>规范变化</th><th>报告</th><th>备注</th></tr></thead>
+      <tbody>
+      {{range .Runs}}
+        <tr>
+          <td class="mono">{{.RunID}}</td>
+          <td class="mono">{{.StartedAt.Format "2006-01-02 15:04:05"}}</td>
+          <td>{{if eq .Mode "init"}}<span class="badge neutral">全量</span>{{else}}<span class="badge ok">增量</span>{{end}}</td>
+          <td class="mono">{{.SpecVersion}}<div class="muted">{{.SpecSource}}</div></td>
+          <td class="mono">{{joinIDs .Recomputed}}</td>
+          <td class="mono muted">{{joinIDs .Skipped}}</td>
+          <td class="mono">
+            {{if .ChangedAliasIDs}}别名: {{joinIDs .ChangedAliasIDs}}<br>{{end}}
+            {{if .ChangedRuleIDs}}规则: {{joinIDs .ChangedRuleIDs}}<br>{{end}}
+            {{range .TokenChanges}}令牌 <span class="tok">{{.Field}}:{{.Token}}</span> {{.Change}}{{if .OldCanonical}} ({{.OldCanonical}}→{{.NewCanonical}}){{end}}<br>{{end}}
+            {{if not (or .ChangedAliasIDs .ChangedRuleIDs .TokenChanges)}}<span class="muted">无 diff 记录/首次全量</span>{{end}}
+          </td>
+          <td><span class="badge missing">{{.MissingCount}} 缺失</span> <span class="badge conflict">{{.ConflictCount}} 冲突</span></td>
+          <td class="muted">{{.Note}}</td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>逐字段映射事件（{{len .Events}}，最新在后）</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>运行 / 动作</th><th>规范</th><th>文档</th><th>字段</th><th>来源 / 原生字段</th><th>原始值 → 归一值</th><th>状态</th></tr></thead>
+      <tbody>
+      {{range .Events}}
+        <tr>
+          <td class="mono muted">{{.Seq}}</td>
+          <td class="mono" style="max-width:170px">{{trunc .RunID 22}}<div>{{if eq .Action "init"}}<span class="badge neutral">init</span>{{else}}<span class="badge ok">recomputed</span>{{end}}</div></td>
+          <td class="mono">{{.SpecVersion}}</td>
+          <td class="mono"><a href="/docs/{{.DocID}}">{{.DocID}}</a></td>
+          <td>{{.FieldLabel}}<div class="muted mono">{{.Field}}</div></td>
+          <td><b>{{.SourceName}}</b><div class="muted mono">{{.SourceID}} / {{.RawField}}</div></td>
+          <td class="mono">{{if .Present}}{{.Raw}} <span class="muted">→</span> <b>{{.Normalized}}</b>{{else}}<span class="muted">（字段缺失）</span>{{end}}</td>
+          <td><span class="{{statusClass .Status}}">{{statusText .Status}}</span></td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <div class="footer">JSONL 为只追加日志：同一文档同一字段在不同规范下的历次映射都会保留，可逐条审计。</div>
+</main>
+</body>
+</html>
+{{end}}

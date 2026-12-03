@@ -1,0 +1,166 @@
+{
+  "sources": [
+    { "id": "gitdocs", "name": "文档仓库 GitDocs", "kind": "git", "priority": 30 },
+    { "id": "wiki", "name": "企业 Wiki", "kind": "wiki", "priority": 20 },
+    { "id": "oa", "name": "OA 制度系统", "kind": "oa", "priority": 10 }
+  ],
+  "documents": [
+    {
+      "docId": "DOC-001",
+      "title": "员工差旅管理办法",
+      "records": [
+        {
+          "sourceId": "gitdocs",
+          "fields": {
+            "doc_title": "员工差旅管理办法",
+            "doc_version": "v3.2.1",
+            "effective_period": "2025-03-01 至 2026-02-28",
+            "owner_name": "王磊",
+            "acl_level": "read"
+          }
+        },
+        {
+          "sourceId": "wiki",
+          "fields": {
+            "页面标题": "【制度】员工差旅管理办法",
+            "版本号": "V3.2.1",
+            "生效时间": "2025年3月1日 至 2026年2月28日",
+            "作者": "王磊（WL）",
+            "权限": "只读"
+          }
+        },
+        {
+          "sourceId": "oa",
+          "fields": {
+            "title": "员工差旅管理办法 ",
+            "version": "3.2.1",
+            "effective_date_range": "2025/03/01-2026/02/28",
+            "author": "WANG Lei",
+            "access": "r"
+          }
+        }
+      ]
+    },
+    {
+      "docId": "DOC-002",
+      "title": "信息安全等级保护制度",
+      "records": [
+        {
+          "sourceId": "gitdocs",
+          "fields": {
+            "doc_title": "信息安全等级保护制度",
+            "doc_version": "v2.0.0",
+            "effective_period": "2024-01-01/2024-12-31",
+            "owner_name": "李娜",
+            "acl_level": "admin"
+          }
+        },
+        {
+          "sourceId": "wiki",
+          "fields": {
+            "页面标题": "信息安全等级保护制度",
+            "版本号": "2.0",
+            "生效时间": "2024年1月1日至2024年12月31日",
+            "作者": "Li Na",
+            "权限": "只读"
+          }
+        },
+        {
+          "sourceId": "oa",
+          "fields": {
+            "title": "信息安全等级保护制度",
+            "version": "2.0.0",
+            "effective_date_range": "2024-01-01 至 2024-12-31",
+            "author": "lina",
+            "access": "rw"
+          }
+        }
+      ]
+    },
+    {
+      "docId": "DOC-003",
+      "title": "数据分类分级指南",
+      "records": [
+        {
+          "sourceId": "gitdocs",
+          "fields": {
+            "doc_title": "数据分类分级指南",
+            "doc_version": "1.4.0",
+            "effective_period": "2025-06-01~2026-05-31",
+            "owner_name": "陈晨",
+            "acl_level": "write"
+          }
+        },
+        {
+          "sourceId": "wiki",
+          "fields": {
+            "页面标题": "数据分类分级指引（试行）",
+            "版本号": "v1.4",
+            "生效时间": "2025年6月1日 至 2026年5月31日",
+            "作者": "Chen Chen",
+            "权限": "读写"
+          }
+        },
+        {
+          "sourceId": "oa",
+          "fields": {
+            "title": "数据分类分级指南",
+            "version": "1.4.0",
+            "effective_date_range": "2025/06/01-2026/05/31",
+            "author": "陈晨",
+            "access": "write"
+          }
+        }
+      ]
+    },
+    {
+      "docId": "DOC-004",
+      "title": "远程办公申请流程",
+      "records": [
+        {
+          "sourceId": "gitdocs",
+          "fields": {
+            "doc_title": "远程办公申请流程",
+            "doc_version": "1.0.2",
+            "effective_period": "2025-02-01至2025-12-31",
+            "owner_name": "赵敏",
+            "acl_level": "guest"
+          }
+        },
+        {
+          "sourceId": "wiki",
+          "fields": {
+            "页面标题": "远程办公申请流程 ",
+            "版本号": "1.0.2",
+            "生效时间": "2025年2月1日 至 2025年12月31日",
+            "权限": "只读"
+          }
+        },
+        {
+          "sourceId": "oa",
+          "fields": {
+            "title": "远程办公申请流程",
+            "version": "1.0.2",
+            "effective_date_range": "2025-02-01 至 2025-12-31",
+            "author": "zhaomin"
+          }
+        }
+      ]
+    },
+    {
+      "docId": "DOC-005",
+      "title": "会议室使用规范",
+      "records": [
+        {
+          "sourceId": "wiki",
+          "fields": {
+            "页面标题": "会议室使用规范",
+            "生效时间": "2025年5月1日",
+            "作者": "孙强",
+            "权限": "审计"
+          }
+        }
+      ]
+    }
+  ]
+}

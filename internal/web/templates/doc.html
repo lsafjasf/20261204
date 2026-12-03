@@ -1,0 +1,150 @@
+{{define "doc"}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Doc.DocID}} {{.Doc.LogicalTitle}} · 字段归一结果</title>
+{{template "styles"}}
+</head>
+<body>
+{{template "nav" .Nav}}
+<main class="container">
+  <p><a href="/">← 返回文档总览</a></p>
+
+  <section class="card">
+    <div class="pill-row" style="justify-content:space-between;align-items:flex-start">
+      <div>
+        <h1><span class="mono" style="font-size:15px;color:var(--muted)">{{.Doc.DocID}}</span> · {{.Doc.LogicalTitle}}</h1>
+        <div class="muted">统一模型服务结果 · 逐字段展示原始值、归一值、映射来源与本地 mock 候选</div>
+      </div>
+      <div style="text-align:right">
+        <div id="verify-line">
+          {{if .Verify.Verified}}<span class="verify-ok">✓ 内容指纹核对通过</span>{{else}}<span class="verify-bad">✗ 指纹核对不一致</span>{{end}}
+        </div>
+        <div class="mono muted" style="margin-top:4px">checksum {{trunc .Doc.Checksum 24}}…</div>
+        <div style="margin-top:8px">
+          <button class="btn small secondary" type="button" onclick="verifyDoc()">重新核对</button>
+          <a class="btn small secondary" href="/api/docs/{{.Doc.DocID}}" target="_blank">原始 JSON</a>
+          <a class="btn small secondary" href="/api/docs/{{.Doc.DocID}}/verify" target="_blank">verify API</a>
+        </div>
+      </div>
+    </div>
+    <div class="pill-row" style="margin-top:12px">
+      <span class="badge neutral">规范 {{.Doc.SpecVersion}}</span>
+      <span class="badge neutral">运行 {{.Doc.RunID}}</span>
+      <span class="badge neutral">计算时间 {{.Doc.ComputedAt.Format "2006-01-02 15:04:05 UTC"}}</span>
+      {{if .ConflictCount}}<span class="badge conflict">{{.ConflictCount}} 个冲突字段</span>{{end}}
+      {{if .MissingCount}}<span class="badge missing">{{.MissingCount}} 条缺失/未命中</span>{{end}}
+    </div>
+  </section>
+
+  {{range .Doc.FieldOrder}}
+    {{$f := index $.Doc.Fields .}}
+    <section class="field-card">
+      <div class="field-head">
+        <span class="fname">{{$f.Label}}</span>
+        <span class="{{statusClass $f.Status}}">{{statusText $f.Status}}</span>
+        <span class="muted mono">{{$f.Field}}</span>
+        {{if $f.RuleID}}<span class="chip">规则 {{$f.RuleID}} · {{$f.RuleType}}</span>{{end}}
+        <span style="flex:1"></span>
+        <span class="muted">统一值</span>
+        <span class="value-box">{{if $f.Value}}{{$f.Value}}{{else}}（无值·保留缺失）{{end}}</span>
+      </div>
+      <div class="field-body">
+        {{if $f.Conflict}}
+          <div class="conflict-banner">⚠ 冲突字段：{{$f.Conflict.Reason}}</div>
+          <div class="grid-sides">
+            {{range $side := $f.Conflict.Sides}}
+              <div class="side conflict-side">
+                <div class="pill-row" style="justify-content:space-between">
+                  <b>{{$side.SourceName}}</b>
+                  <span class="{{statusClass $side.Status}}">{{statusText $side.Status}}</span>
+                </div>
+                <dl class="kv">
+                  <dt>来源 ID</dt><dd class="mono">{{$side.SourceID}}（优先级 {{$side.Priority}}）</dd>
+                  <dt>原生字段</dt><dd class="mono">{{$side.RawField}}</dd>
+                  <dt>原始值</dt><dd class="mono">{{$side.Raw}}</dd>
+                  <dt>归一值</dt><dd class="mono"><b>{{$side.Value}}</b></dd>
+                  {{with $side.Period}}<dt>生效期</dt><dd class="mono">{{.Start}}{{if .End}} ~ {{.End}}{{else}}（仅起始日）{{end}}</dd>{{end}}
+                </dl>
+              </div>
+            {{end}}
+          </div>
+        {{end}}
+
+        <h3>来源逐字段核对（含字段映射来源）</h3>
+        <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>来源</th><th>原生字段</th><th>原始值</th><th>归一值</th><th>状态</th><th>映射来源与依据</th>
+          </tr></thead>
+          <tbody>
+          {{range $s := $f.Sources}}
+            <tr>
+              <td><b>{{$s.SourceName}}</b><div class="muted mono">{{$s.SourceID}}</div></td>
+              <td class="mono">{{$s.RawField}}</td>
+              <td class="mono">{{if $s.Present}}{{$s.Raw}}{{else}}<span class="muted">— 该来源未提供此字段 —</span>{{end}}</td>
+              <td class="mono">{{if $s.Present}}{{$s.Value}}{{else}}<span class="muted">—</span>{{end}}</td>
+              <td><span class="{{statusClass $s.Status}}">{{statusText $s.Status}}</span></td>
+              <td>
+                {{range $ref := $s.Mapping}}
+                  <div class="mapref">
+                    <span class="chip">{{$ref.Source}}</span>
+                    <div class="muted">{{$ref.Stage}}{{if $ref.RuleID}} · {{$ref.RuleID}}{{end}}{{if $ref.EntryID}} · 候选 {{$ref.EntryID}}{{end}} · 规范 {{$ref.SpecVersion}}</div>
+                    {{if $ref.Detail}}<div class="muted">{{$ref.Detail}}</div>{{end}}
+                  </div>
+                {{end}}
+              </td>
+            </tr>
+          {{end}}
+          </tbody>
+        </table>
+        </div>
+
+        {{if $f.Candidates}}
+          <h3>字段归一候选（取自本地 mock）</h3>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>候选 ID</th><th>候选原值 / 别名</th><th>归一到统一值</th><th>展示名</th><th>本字段命中</th></tr></thead>
+            <tbody>
+            {{range $c := $f.Candidates}}
+              <tr>
+                <td class="mono">{{$c.ID}}</td>
+                <td class="mono">{{$c.Raw}}{{range $a := $c.Aliases}} / {{$a}}{{end}}</td>
+                <td class="mono"><b>{{$c.Canonical}}</b></td>
+                <td>{{$c.Label}}</td>
+                <td>{{if $c.Matched}}<span class="badge ok">命中</span>{{else}}<span class="badge neutral">未命中</span>{{end}}</td>
+              </tr>
+            {{end}}
+            </tbody>
+          </table>
+          </div>
+        {{end}}
+
+        <h3>映射来源指针</h3>
+        <div>{{range $ms := $f.MappingSources}}<span class="chip">{{$ms}}</span>{{end}}</div>
+      </div>
+    </section>
+  {{end}}
+
+  <div class="footer">结果可核对：服务按该文档产出时的规范快照重算并比对 SHA-256 指纹；缺失与冲突来源留存于 <span class="mono">data/reports/</span>。</div>
+</main>
+<script>
+async function verifyDoc(){
+  const el=document.getElementById('verify-line');
+  el.textContent='核对中…';
+  try{
+    const r=await fetch('/api/docs/{{.Doc.DocID}}/verify');
+    const j=await r.json();
+    if(j.verified){
+      el.innerHTML='<span class="verify-ok">✓ 内容指纹核对通过</span> <span class="muted mono">'+j.storedChecksum.slice(0,16)+' = '+j.recomputedChecksum.slice(0,16)+'</span>';
+    }else{
+      el.innerHTML='<span class="verify-bad">✗ 核对不一致</span> <span class="muted mono">'+j.storedChecksum.slice(0,16)+' vs '+j.recomputedChecksum.slice(0,16)+'</span>';
+    }
+  }catch(e){ el.textContent='核对请求失败: '+e; }
+}
+</script>
+</body>
+</html>
+{{end}}

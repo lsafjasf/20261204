@@ -1,0 +1,102 @@
+{{define "index"}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档总览 · 字段归一服务</title>
+{{template "styles"}}
+</head>
+<body>
+{{template "nav" .Nav}}
+<main class="container">
+  {{if .Notice}}<div class="notice">{{.Notice}}</div>{{end}}
+
+  <section class="card">
+    <div class="pill-row" style="justify-content:space-between;align-items:flex-start">
+      <div>
+        <h1>多来源资料 → 统一字段模型</h1>
+        <div class="muted">标题、版本、生效期、作者、权限五字段归一；候选与别名取自本地 mock；缺失字段保留原值，冲突字段并列来源；规范变更仅重算受影响文档，历史映射只追加不覆盖。</div>
+      </div>
+      <div class="muted" style="text-align:right;white-space:nowrap">
+        当前规范<br><b class="mono" style="font-size:13px;color:#1f2937">{{.Active.Spec.Version}}</b><br>{{.Active.Spec.Name}}
+      </div>
+    </div>
+    <div class="pill-row" style="margin-top:14px">
+      <form method="post" action="/recompute" style="display:inline">
+        <input type="hidden" name="spec" value="v2">
+        <button class="btn" type="submit">切换规范 r2 · 增量重算</button>
+      </form>
+      <form method="post" action="/recompute" style="display:inline">
+        <input type="hidden" name="spec" value="v1">
+        <button class="btn secondary" type="submit">切回规范 r1 · 增量重算</button>
+      </form>
+      <a class="btn secondary" href="/api/verify" target="_blank">核对全部结果</a>
+      <a class="btn secondary" href="/api/reports/missing" target="_blank">missing.json</a>
+      <a class="btn secondary" href="/api/reports/conflicts" target="_blank">conflicts.json</a>
+      <a class="btn secondary" href="/history">映射历史</a>
+    </div>
+    <div class="muted" style="margin-top:10px">数据目录 <span class="mono">{{.DataDir}}</span>；服务结果带 SHA-256 内容指纹，可在文档页或 <span class="mono">/api/docs/{id}/verify</span> 重新计算核对。</div>
+  </section>
+
+  <section class="card">
+    <h2>文档结果（{{len .Docs}}）</h2>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>文档</th><th>统一标题</th>
+          <th>标题</th><th>版本</th><th>生效期</th><th>作者</th><th>权限</th>
+          <th>规范</th><th>指纹</th>
+        </tr>
+      </thead>
+      <tbody>
+      {{range .Docs}}
+        <tr>
+          <td class="mono"><a href="/docs/{{.DocID}}">{{.DocID}}</a></td>
+          <td><a href="/docs/{{.DocID}}"><b>{{.LogicalTitle}}</b></a></td>
+          {{$doc := .}}
+          {{range $fk := .FieldOrder}}
+            {{$f := index $doc.Fields $fk}}
+            <td>
+              <span class="{{statusClass $f.Status}}">{{statusText $f.Status}}</span>
+              <div class="muted mono" style="margin-top:3px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{$f.Value}}">{{trunc $f.Value 22}}</div>
+            </td>
+          {{end}}
+          <td><span class="chip" title="产出该结果的规范版本">{{.SpecVersion}}</span></td>
+          <td class="mono"><a href="/api/docs/{{.DocID}}/verify" target="_blank" title="点击重新计算核对">{{trunc .Checksum 12}}</a></td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>最近运行记录</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>运行 ID</th><th>时间 (UTC)</th><th>模式</th><th>规范</th><th>重算文档</th><th>跳过文档</th><th>缺失/冲突</th></tr></thead>
+      <tbody>
+      {{range .Runs}}
+        <tr>
+          <td class="mono">{{.RunID}}</td>
+          <td class="mono">{{.StartedAt.Format "2006-01-02 15:04:05"}}</td>
+          <td>{{if eq .Mode "init"}}<span class="badge neutral">全量初始化</span>{{else}}<span class="badge ok">增量重算</span>{{end}}</td>
+          <td class="mono">{{.SpecVersion}}</td>
+          <td class="mono">{{joinIDs .Recomputed}}</td>
+          <td class="mono muted">{{joinIDs .Skipped}}</td>
+          <td><span class="badge missing">{{.MissingCount}} 缺失</span> <span class="badge conflict">{{.ConflictCount}} 冲突</span></td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+    </div>
+    <div class="muted" style="margin-top:8px">完整运行与逐字段映射事件见 <a href="/history">映射历史页</a> 及 <span class="mono">data/history/*.jsonl</span>（只追加）。</div>
+  </section>
+
+  <div class="footer">fieldnormalizer · Go 1.24 标准库 · 本地 mock 候选 · 无第三方依赖</div>
+</main>
+</body>
+</html>
+{{end}}

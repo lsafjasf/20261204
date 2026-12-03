@@ -1,0 +1,69 @@
+{{define "styles"}}
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--brand:#1d4ed8;--brand-dark:#1e40af;--ok:#15803d;--okbg:#dcfce7;--conf:#b91c1c;--confbg:#fee2e2;--miss:#92400e;--missbg:#fef3c7;--unmap:#6d28d9;--unmapbg:#ede9fe;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{background:#0f172a;color:#fff;padding:13px 26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.topbar .brand{font-weight:700;font-size:16px;letter-spacing:.5px}
+.topbar nav a{color:#cbd5e1;margin-right:15px;font-size:13.5px}
+.topbar nav a.active{color:#fff;font-weight:600;border-bottom:2px solid #60a5fa;padding-bottom:3px}
+.container{max-width:1200px;margin:22px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+h1{font-size:21px;margin:0 0 6px}
+h2{font-size:16.5px;margin:0 0 12px}
+h3{font-size:14px;margin:18px 0 8px;color:#374151}
+.muted{color:var(--muted);font-size:12.5px}
+.mono{font-family:var(--mono);font-size:12.5px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.conflict{background:var(--confbg);color:var(--conf)}
+.badge.missing{background:var(--missbg);color:var(--miss)}
+.badge.unmapped{background:var(--unmapbg);color:var(--unmap)}
+.badge.neutral{background:#e5e7eb;color:#374151}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;background:#fafbfc}
+tbody tr:hover td{background:#f8fafc}
+.grid-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0}
+.side{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fcfcfd}
+.side.conflict-side{border-color:#fca5a5;background:#fff8f8}
+.chip{display:inline-block;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:6px;padding:1px 7px;font-family:var(--mono);font-size:11.5px;margin:2px 4px 2px 0;word-break:break-all}
+.btn{display:inline-block;border:1px solid var(--brand);background:var(--brand);color:#fff;padding:7px 14px;border-radius:7px;font-size:13px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--brand-dark);text-decoration:none}
+.btn.secondary{background:#fff;color:var(--brand)}
+.btn.small{padding:3px 10px;font-size:12px}
+.notice{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:13.5px}
+.notice.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.field-card{border:1px solid var(--line);border-radius:10px;margin-bottom:16px;overflow:hidden;background:#fff}
+.field-head{display:flex;align-items:center;gap:10px;padding:11px 16px;background:#fafbfc;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.field-head .fname{font-weight:700;font-size:15px}
+.field-body{padding:14px 16px}
+.value-box{font-family:var(--mono);background:#f1f5f9;border-radius:6px;padding:5px 10px;font-size:13px;display:inline-block;word-break:break-all}
+.kv{display:grid;grid-template-columns:86px 1fr;gap:3px 12px;font-size:12.5px;margin:8px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;word-break:break-all}
+.conflict-banner{background:var(--confbg);border:1px solid #fca5a5;color:var(--conf);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600}
+.mapref{margin-bottom:6px}
+.verify-ok{color:var(--ok);font-weight:700}
+.verify-bad{color:var(--conf);font-weight:700}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.footer{color:var(--muted);font-size:12px;text-align:center;padding:26px}
+.table-wrap{overflow-x:auto}
+.tok{font-family:var(--mono);background:#f8fafc;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+</style>
+{{end}}
+
+{{define "nav"}}
+<header class="topbar">
+  <div class="brand">字段归一服务 · Field Normalizer</div>
+  <nav>
+    <a href="/" class="{{if eq . "index"}}active{{end}}">文档总览</a>
+    <a href="/reports/missing" class="{{if eq . "reports"}}active{{end}}">缺失来源</a>
+    <a href="/reports/conflicts" class="{{if eq . "reports"}}active{{end}}">冲突来源</a>
+    <a href="/history" class="{{if eq . "history"}}active{{end}}">映射历史</a>
+    <a href="/api/docs" target="_blank">JSON API</a>
+  </nav>
+</header>
+{{end}}

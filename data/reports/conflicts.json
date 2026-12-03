@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-04T00:31:51.013104739+08:00",
+  "activeSpecVersion": "2026.12.04-r2",
+  "count": 3,
+  "entries": [
+    {
+      "id": "CONF-DOC-002-permission",
+      "runId": "run-20261203T163151.013-945788a1",
+      "specVersion": "2026.12.04-r2",
+      "docId": "DOC-002",
+      "logicalTitle": "信息安全等级保护制度",
+      "field": "permission",
+      "fieldLabel": "权限",
+      "reason": "不同来源对该字段的归一结果不一致，按来源并列展示，不自动覆盖",
+      "sides": [
+        {
+          "sourceId": "gitdocs",
+          "sourceName": "文档仓库 GitDocs",
+          "priority": 30,
+          "rawField": "acl_level",
+          "raw": "admin",
+          "value": "admin",
+          "status": "ok"
+        },
+        {
+          "sourceId": "wiki",
+          "sourceName": "企业 Wiki",
+          "priority": 20,
+          "rawField": "权限",
+          "raw": "只读",
+          "value": "read",
+          "status": "ok"
+        },
+        {
+          "sourceId": "oa",
+          "sourceName": "OA 制度系统",
+          "priority": 10,
+          "rawField": "access",
+          "raw": "rw",
+          "value": "read-write",
+          "status": "ok"
+        }
+      ],
+      "foundAt": "2026-12-04T00:31:51.013104739+08:00"
+    },
+    {
+      "id": "CONF-DOC-003-title",
+      "runId": "run-20261203T163151.005-7a23c7fa",
+      "specVersion": "2026.12.04-r1",
+      "docId": "DOC-003",
+      "logicalTitle": "数据分类分级指南",
+      "field": "title",
+      "fieldLabel": "标题",
+      "reason": "不同来源对该字段的归一结果不一致，按来源并列展示，不自动覆盖",
+      "sides": [
+        {
+          "sourceId": "gitdocs",
+          "sourceName": "文档仓库 GitDocs",
+          "priority": 30,
+          "rawField": "doc_title",
+          "raw": "数据分类分级指南",
+          "value": "数据分类分级指南",
+          "status": "ok"
+        },
+        {
+          "sourceId": "wiki",
+          "sourceName": "企业 Wiki",
+          "priority": 20,
+          "rawField": "页面标题",
+          "raw": "数据分类分级指引（试行）",
+          "value": "数据分类分级指引(试行)",
+          "status": "ok"
+        },
+        {
+          "sourceId": "oa",
+          "sourceName": "OA 制度系统",
+          "priority": 10,
+          "rawField": "title",
+          "raw": "数据分类分级指南",
+          "value": "数据分类分级指南",
+          "status": "ok"
+        }
+      ],
+      "foundAt": "2026-12-04T00:31:51.005679584+08:00"
+    },
+    {
+      "id": "CONF-DOC-004-permission",
+      "runId": "run-20261203T163151.005-7a23c7fa",
+      "specVersion": "2026.12.04-r1",
+      "docId": "DOC-004",
+      "logicalTitle": "远程办公申请流程",
+      "field": "permission",
+      "fieldLabel": "权限",
+      "reason": "不同来源对该字段的归一结果不一致，按来源并列展示，不自动覆盖",
+      "sides": [
+        {
+          "sourceId": "gitdocs",
+          "sourceName": "文档仓库 GitDocs",
+          "priority": 30,
+          "rawField": "acl_level",
+          "raw": "guest",
+          "value": "guest",
+          "status": "unmapped"
+        },
+        {
+          "sourceId": "wiki",
+          "sourceName": "企业 Wiki",
+          "priority": 20,
+          "rawField": "权限",
+          "raw": "只读",
+          "value": "read",
+          "status": "ok"
+        }
+      ],
+      "foundAt": "2026-12-04T00:31:51.005679584+08:00"
+    }
+  ]
+}

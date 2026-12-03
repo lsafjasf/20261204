@@ -1,0 +1,78 @@
+{
+  "spec": {
+    "version": "2026.12.04-r1",
+    "name": "统一字段归一规范（首版）",
+    "source": "mock/mappings.json",
+    "publishedAt": "2026-12-04T09:00:00+08:00",
+    "description": "定义不同来源原生字段到统一模型的别名映射，以及标题、版本、生效期、作者、权限的归一候选与规则。"
+  },
+  "fieldAliases": [
+    { "id": "alias.git.title", "sourceId": "gitdocs", "rawField": "doc_title", "field": "title", "source": "mock/mappings.json#fieldAliases/alias.git.title", "description": "GitDocs 文档标题" },
+    { "id": "alias.git.version", "sourceId": "gitdocs", "rawField": "doc_version", "field": "version", "source": "mock/mappings.json#fieldAliases/alias.git.version", "description": "GitDocs 语义化版本" },
+    { "id": "alias.git.period", "sourceId": "gitdocs", "rawField": "effective_period", "field": "effectivePeriod", "source": "mock/mappings.json#fieldAliases/alias.git.period", "description": "GitDocs 生效期区间" },
+    { "id": "alias.git.author", "sourceId": "gitdocs", "rawField": "owner_name", "field": "author", "source": "mock/mappings.json#fieldAliases/alias.git.author", "description": "GitDocs 负责人" },
+    { "id": "alias.git.permission", "sourceId": "gitdocs", "rawField": "acl_level", "field": "permission", "source": "mock/mappings.json#fieldAliases/alias.git.permission", "description": "GitDocs ACL 权限级别" },
+    { "id": "alias.wiki.title", "sourceId": "wiki", "rawField": "页面标题", "field": "title", "source": "mock/mappings.json#fieldAliases/alias.wiki.title", "description": "Wiki 页面标题" },
+    { "id": "alias.wiki.version", "sourceId": "wiki", "rawField": "版本号", "field": "version", "source": "mock/mappings.json#fieldAliases/alias.wiki.version", "description": "Wiki 版本号" },
+    { "id": "alias.wiki.period", "sourceId": "wiki", "rawField": "生效时间", "field": "effectivePeriod", "source": "mock/mappings.json#fieldAliases/alias.wiki.period", "description": "Wiki 生效时间" },
+    { "id": "alias.wiki.author", "sourceId": "wiki", "rawField": "作者", "field": "author", "source": "mock/mappings.json#fieldAliases/alias.wiki.author", "description": "Wiki 作者" },
+    { "id": "alias.wiki.permission", "sourceId": "wiki", "rawField": "权限", "field": "permission", "source": "mock/mappings.json#fieldAliases/alias.wiki.permission", "description": "Wiki 权限档位" },
+    { "id": "alias.oa.title", "sourceId": "oa", "rawField": "title", "field": "title", "source": "mock/mappings.json#fieldAliases/alias.oa.title", "description": "OA 制度标题" },
+    { "id": "alias.oa.version", "sourceId": "oa", "rawField": "version", "field": "version", "source": "mock/mappings.json#fieldAliases/alias.oa.version", "description": "OA 版本号" },
+    { "id": "alias.oa.period", "sourceId": "oa", "rawField": "effective_date_range", "field": "effectivePeriod", "source": "mock/mappings.json#fieldAliases/alias.oa.period", "description": "OA 生效日期区间" },
+    { "id": "alias.oa.author", "sourceId": "oa", "rawField": "author", "field": "author", "source": "mock/mappings.json#fieldAliases/alias.oa.author", "description": "OA 作者账号/姓名" },
+    { "id": "alias.oa.permission", "sourceId": "oa", "rawField": "access", "field": "permission", "source": "mock/mappings.json#fieldAliases/alias.oa.permission", "description": "OA 访问级别" }
+  ],
+  "rules": [
+    {
+      "id": "rule.title.text",
+      "field": "title",
+      "type": "text",
+      "source": "mock/mappings.json#rules/rule.title.text",
+      "steps": ["trim", "fullwidth_ascii", "collapse_space", "strip_leading_brackets"],
+      "note": "标题仅做无损文本归一：去首尾空白、全角转半角、合并空白、剥离前导【制度】等来源前缀；不跨来源改写语义。"
+    },
+    {
+      "id": "rule.version.semver",
+      "field": "version",
+      "type": "semver",
+      "source": "mock/mappings.json#rules/rule.version.semver",
+      "note": "去除 v/V 前缀，按点分段并补零到三段，例如 V3.2 -> 3.2.0；无法解析时保留原值。"
+    },
+    {
+      "id": "rule.period.range",
+      "field": "effectivePeriod",
+      "type": "period",
+      "source": "mock/mappings.json#rules/rule.period.range",
+      "formats": ["2006-01-02", "2006/01/02", "2006.01.02", "2006年1月2日"],
+      "separators": [" 至 ", "至", "~", "/", "-", "–", "—"],
+      "note": "解析多格式日期与区间，统一输出 ISO 区间 start/end；仅一个日期时 end 留空；解析失败保留原值。"
+    },
+    {
+      "id": "rule.author.dict",
+      "field": "author",
+      "type": "dict",
+      "source": "mock/mappings.json#rules/rule.author.dict",
+      "note": "作者候选字典：把各来源的姓名/拼音/账号变体归一到统一人员标识与展示名；未命中保留原值。",
+      "candidates": [
+        { "id": "author.wanglei", "raw": "王磊", "aliases": ["王磊（WL）", "WANG Lei", "Wang Lei", "wanglei"], "canonical": "wang.lei", "label": "王磊" },
+        { "id": "author.lina", "raw": "李娜", "aliases": ["Li Na", "lina", "李 娜"], "canonical": "li.na", "label": "李娜" },
+        { "id": "author.chenchen", "raw": "陈晨", "aliases": ["Chen Chen", "chenchen"], "canonical": "chen.chen", "label": "陈晨" },
+        { "id": "author.zhaomin", "raw": "赵敏", "aliases": ["zhaomin", "Zhao Min"], "canonical": "zhao.min", "label": "赵敏" },
+        { "id": "author.sunqiang", "raw": "孙强", "aliases": ["Sun Qiang", "sunqiang"], "canonical": "sun.qiang", "label": "孙强" }
+      ]
+    },
+    {
+      "id": "rule.permission.dict",
+      "field": "permission",
+      "type": "dict",
+      "source": "mock/mappings.json#rules/rule.permission.dict",
+      "note": "权限候选字典：把各来源权限令牌归一到统一权限档位；未命中候选时保留原始令牌并标记 unmapped。",
+      "candidates": [
+        { "id": "perm.read", "raw": "read", "aliases": ["r", "只读", "viewer", "Read", "READ"], "canonical": "read", "label": "只读" },
+        { "id": "perm.write", "raw": "write", "aliases": ["rw", "读写", "Write", "WRITE"], "canonical": "write", "label": "读写" },
+        { "id": "perm.admin", "raw": "admin", "aliases": ["管理", "管理员", "Admin", "ADMIN"], "canonical": "admin", "label": "管理员" }
+      ]
+    }
+  ]
+}

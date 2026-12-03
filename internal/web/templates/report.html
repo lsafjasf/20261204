@@ -1,0 +1,85 @@
+{{define "report"}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if eq .Kind "missing"}}缺失来源留存{{else}}冲突来源留存{{end}} · 字段归一服务</title>
+{{template "styles"}}
+</head>
+<body>
+{{template "nav" .Nav}}
+<main class="container">
+  <section class="card">
+    <h1>{{if eq .Kind "missing"}}缺失与未命中来源（missing.json）{{else}}冲突字段来源并列（conflicts.json）{{end}}</h1>
+    <div class="muted">
+      报告文件随每次重算刷新到 <span class="mono">data/reports/{{if eq .Kind "missing"}}missing.json{{else}}conflicts.json{{end}}</span>；
+      每次映射决策的历史保留在 <span class="mono">data/history/mapping_events.jsonl</span>，不会被静默覆盖。
+      <a href="/api/reports/{{.Kind}}" target="_blank">查看 JSON</a> · <a href="/history">映射历史</a>
+    </div>
+  </section>
+
+  {{if eq .Kind "missing"}}
+    <section class="card">
+      <h2>共 {{.Missing.Count}} 条 · 当前规范 {{.Missing.ActiveSpecVersion}} · 生成于 {{.Missing.GeneratedAt.Format "2006-01-02 15:04:05 UTC"}}</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>文档</th><th>字段</th><th>来源</th><th>原生字段</th><th>类型</th><th>原始值 / 说明</th><th>产出规范</th></tr></thead>
+        <tbody>
+        {{range .Missing.Entries}}
+          <tr>
+            <td class="mono"><a href="/docs/{{.DocID}}">{{.DocID}}</a><div class="muted">{{.LogicalTitle}}</div></td>
+            <td>{{.FieldLabel}}<div class="muted mono">{{.Field}}</div></td>
+            <td><b>{{.SourceName}}</b><div class="muted mono">{{.SourceID}}</div></td>
+            <td class="mono">{{.RawField}}</td>
+            <td>{{if eq .Kind "field_absent"}}<span class="badge missing">字段缺失</span>{{else}}<span class="badge unmapped">候选未命中</span>{{end}}</td>
+            <td>{{if .Raw}}<span class="tok">{{.Raw}}</span><br>{{end}}<span class="muted">{{.Detail}}</span></td>
+            <td class="mono">{{.SpecVersion}}<div class="muted">{{.RunID}}</div></td>
+          </tr>
+        {{end}}
+        </tbody>
+      </table>
+      </div>
+      {{if eq .Missing.Count 0}}<p class="muted">当前结果没有缺失或未命中条目。</p>{{end}}
+    </section>
+  {{else}}
+    <section class="card">
+      <h2>共 {{.Conflicts.Count}} 个冲突字段 · 当前规范 {{.Conflicts.ActiveSpecVersion}} · 生成于 {{.Conflicts.GeneratedAt.Format "2006-01-02 15:04:05 UTC"}}</h2>
+      {{range .Conflicts.Entries}}
+        <div class="field-card">
+          <div class="field-head">
+            <span class="fname"><a href="/docs/{{.DocID}}">{{.DocID}}</a> · {{.LogicalTitle}} — {{.FieldLabel}}</span>
+            <span class="badge conflict">冲突</span>
+            <span class="chip">{{.Field}}</span>
+            <span class="muted">规范 {{.SpecVersion}} · {{.RunID}}</span>
+          </div>
+          <div class="field-body">
+            <div class="conflict-banner">{{.Reason}}</div>
+            <div class="grid-sides">
+              {{range $side := .Sides}}
+                <div class="side conflict-side">
+                  <div class="pill-row" style="justify-content:space-between">
+                    <b>{{$side.SourceName}}</b>
+                    <span class="{{statusClass $side.Status}}">{{statusText $side.Status}}</span>
+                  </div>
+                  <dl class="kv">
+                    <dt>原生字段</dt><dd class="mono">{{$side.RawField}}</dd>
+                    <dt>原始值</dt><dd class="mono">{{$side.Raw}}</dd>
+                    <dt>归一值</dt><dd class="mono"><b>{{$side.Value}}</b></dd>
+                    {{with $side.Period}}<dt>生效期</dt><dd class="mono">{{.Start}}{{if .End}} ~ {{.End}}{{end}}</dd>{{end}}
+                  </dl>
+                </div>
+              {{end}}
+            </div>
+          </div>
+        </div>
+      {{end}}
+      {{if eq .Conflicts.Count 0}}<p class="muted">当前结果没有冲突字段。</p>{{end}}
+    </section>
+  {{end}}
+
+  <div class="footer">缺失与冲突的来源明细同时以 JSON 文件留存，可供脚本或审计直接读取核对。</div>
+</main>
+</body>
+</html>
+{{end}}
