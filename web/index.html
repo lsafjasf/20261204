@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Policy Studio · 提示词冲突裁决台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%235b4bf0'/%3E%3Ctext%20x='32'%20y='41'%20font-size='24'%20font-family='monospace'%20font-weight='bold'%20text-anchor='middle'%20fill='white'%3EPP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="返回首页">
+      <span class="brand-mark">P<span>P</span></span>
+      <div>
+        <h1>Prompt Policy Studio</h1>
+        <p>提示词冲突检测 · 可解释裁决 · 版本治理</p>
+      </div>
+    </a>
+    <div class="top-meta">
+      <span id="health-badge" class="meta-pill meta-loading"><i></i>连接中</span>
+      <span id="go-badge" class="meta-pill">Go stdlib</span>
+      <span id="mock-badge" class="meta-pill"><i></i>local mock</span>
+      <span id="data-badge" class="meta-pill meta-file">JSON 状态</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>PROMPT GOVERNANCE</span><b>/</b> ATLAS RELEASE AGENT</div>
+        <div class="hero-title-row">
+          <div>
+            <h2>提示词规则裁决台</h2>
+            <p>编辑四层指令，实时定位冲突；优先使用已校验的优先级生成可追溯的裁决结果。</p>
+          </div>
+          <div class="project-chip">
+            <span class="project-icon">A</span>
+            <div><small>当前项目</small><strong id="project-name">Atlas 发布助手</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-ghost" data-action="refresh"><span>↻</span> 刷新检测</button>
+        <button class="btn btn-publish" data-action="open-publish"><span>↑</span> 发布版本</button>
+      </div>
+    </section>
+
+    <section id="summary-cards" class="metric-grid" aria-label="治理概览"></section>
+
+    <div class="workspace">
+      <nav class="tabs" role="tablist" aria-label="工作区页签">
+        <button class="tab active" data-tab="editor" role="tab">规则编辑 <small>01</small></button>
+        <button class="tab" data-tab="conflicts" role="tab">冲突裁决 <small id="conflict-tab-count">0</small></button>
+        <button class="tab" data-tab="samples" role="tab">样例影响 <small>5</small></button>
+        <button class="tab" data-tab="versions" role="tab">版本对比 <small>02</small></button>
+        <button class="tab" data-tab="archive" role="tab">回读 / JSON <small>↗</small></button>
+      </nav>
+
+      <section id="tab-editor" class="tab-panel active">
+        <div class="panel-head">
+          <div>
+            <div class="section-kicker">INSTRUCTION LAYERS</div>
+            <h3>四层指令规则</h3>
+            <p>每次保存都会重新检测冲突，并回放受影响样例的回答变化。</p>
+          </div>
+          <div class="legend-row">
+            <span class="legend system">system · P4</span>
+            <span class="legend developer">developer · P3</span>
+            <span class="legend user">user · P2</span>
+            <span class="legend tool">tool · P1</span>
+          </div>
+        </div>
+
+        <div id="impact-banner" class="impact-banner hidden" aria-live="polite"></div>
+        <div class="editor-layout">
+          <div id="rule-groups" class="rule-groups"></div>
+          <aside class="rail">
+            <section id="priority-card" class="rail-card"></section>
+            <section id="publish-card" class="rail-card"></section>
+            <section id="conflict-rail" class="rail-card"></section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="tab-conflicts" class="tab-panel">
+        <div class="panel-head">
+          <div>
+            <div class="section-kicker">EXPLAINABLE ARBITRATION</div>
+            <h3>冲突裁决</h3>
+            <p>胜出规则由 Go 标准库校验后的优先级决定；未采纳裁决的冲突阻止发布。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" data-action="resolve-all">采纳全部裁决</button>
+            <button class="btn btn-outline" data-action="validate-samples">复核样例集合</button>
+          </div>
+        </div>
+        <div id="conflict-priority" class="priority-strip"></div>
+        <div id="conflict-filters" class="filter-row"></div>
+        <div id="conflict-list" class="conflict-list"></div>
+      </section>
+
+      <section id="tab-samples" class="tab-panel">
+        <div class="panel-head">
+          <div>
+            <div class="section-kicker">LOCAL MOCK IMPACT</div>
+            <h3>冲突样例与受影响回答</h3>
+            <p>回答候选来自本地 mock；选中的回答随规则和已采纳裁决变化。</p>
+          </div>
+          <span class="source-badge">source: local-mock</span>
+        </div>
+        <div id="sample-summary" class="sample-summary"></div>
+        <div id="sample-list" class="sample-grid"></div>
+      </section>
+
+      <section id="tab-versions" class="tab-panel">
+        <div class="panel-head">
+          <div>
+            <div class="section-kicker">IMMUTABLE HISTORY</div>
+            <h3>历史版本与行为对比</h3>
+            <p>历史快照保持可读；回滚前会针对当前 mock 样例集合重新校验。</p>
+          </div>
+        </div>
+        <div class="compare-toolbar">
+          <label>对比基准 <select id="compare-left"></select></label>
+          <span class="compare-arrow">→</span>
+          <label>对比目标 <select id="compare-right"></select></label>
+          <button class="btn btn-primary" data-action="compare">生成对比</button>
+        </div>
+        <div id="compare-result" class="compare-result"></div>
+        <div class="timeline-head">
+          <h4>版本时间线</h4><span>JSON 持久化 · 只读快照</span>
+        </div>
+        <div id="version-list" class="version-list"></div>
+      </section>
+
+      <section id="tab-archive" class="tab-panel">
+        <div class="panel-head">
+          <div>
+            <div class="section-kicker">READ-BACK ARCHIVE</div>
+            <h3>冲突页回读 / JSON</h3>
+            <p>从本地 JSON 状态重新读取冲突与历史版本，验证页面和落盘内容一致。</p>
+          </div>
+          <span id="archive-file" class="source-badge mono">data/prompt-governance.json</span>
+        </div>
+        <div class="archive-toolbar">
+          <label>回读对象
+            <select id="archive-mode">
+              <option value="conflicts">当前冲突快照</option>
+              <option value="state">完整治理状态</option>
+              <option value="persistence">原始 JSON 文件</option>
+              <option value="selected">选中的冲突详情</option>
+            </select>
+          </label>
+          <button class="btn btn-outline" data-action="load-archive">从文件回读</button>
+          <button class="btn btn-ghost" data-action="copy-json">复制 JSON</button>
+          <span id="archive-source" class="muted"></span>
+        </div>
+        <pre id="archive-json" class="json-view">正在读取…</pre>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>冲突检测与仲裁：<b id="footer-stdlib">Go 标准库 · go.mod go 1.24</b></span>
+      <span>所有写入均原子落盘至 <code id="footer-data">data/prompt-governance.json</code></span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <div class="section-kicker" id="modal-kicker">ACTION</div>
+          <h3 id="modal-title">操作确认</h3>
+        </div>
+        <button class="icon-btn" data-action="close-modal" aria-label="关闭">×</button>
+      </div>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-action="close-modal">取消</button>
+        <button id="modal-confirm" class="btn btn-primary" data-action="modal-confirm">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
