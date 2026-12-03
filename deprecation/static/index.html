@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>版本下线迁移台</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+  h1 { font-size: 1.3rem; }
+  section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  h2 { font-size: 1rem; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+  td, th { border: 1px solid #eee; padding: 4px 8px; text-align: left; }
+  button { margin: 2px; padding: 4px 10px; cursor: pointer; }
+  input { padding: 4px; margin: 2px; }
+  .blocked { color: #b00020; }
+  .ok { color: #0a7a2f; }
+  pre { background: #f6f6f6; padding: 8px; overflow: auto; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<h1>模型 / API 版本下线迁移台</h1>
+
+<section>
+  <h2>操作</h2>
+  <div>
+    <input id="scanDir" value="workspace" placeholder="扫描目录">
+    <input id="scanVer" value="gpt-a-1" placeholder="版本 ID">
+    <button onclick="scan()">扫描依赖</button>
+  </div>
+  <div>
+    <input id="planFrom" value="gpt-a-1" placeholder="旧版本">
+    <input id="planTo" value="gpt-a-2" placeholder="新版本">
+    <button onclick="makePlan()">生成迁移计划 + 模拟</button>
+    <button onclick="deprecate()">下线旧版本</button>
+  </div>
+  <div>
+    <input id="reqModel" value="gpt-a" placeholder="模型名">
+    <input id="reqPrompt" value="hello" placeholder="请求内容">
+    <button onclick="sendRequest(false)">发送隔离请求</button>
+    <button onclick="sendRequest(true)">发送失败请求(触发回滚)</button>
+    <button onclick="assign()">切换流量到新版本</button>
+  </div>
+  <pre id="msg"></pre>
+</section>
+
+<section><h2>版本</h2><div id="versions"></div></section>
+<section><h2>依赖（未迁移会阻断下线）</h2><div id="deps"></div></section>
+<section><h2>迁移计划与模拟结果</h2><div id="plans"></div></section>
+<section><h2>请求隔离记录</h2><div id="isolations"></div></section>
+<section><h2>回滚记录</h2><div id="rollbacks"></div></section>
+
+<script>
+async function api(path, body) {
+  const opt = body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {};
+  const r = await fetch(path, opt);
+  return {code: r.status, data: await r.json()};
+}
+function show(o){ document.getElementById('msg').textContent = JSON.stringify(o, null, 2); }
+function tbl(rows, cols) {
+  if (!rows || !rows.length) return '<p>（空）</p>';
+  let h = '<table><tr>' + cols.map(c=>'<th>'+c[0]+'</th>').join('') + '</tr>';
+  for (const r of rows) h += '<tr>' + cols.map(c=>'<td>'+c[1](r)+'</td>').join('') + '</tr>';
+  return h + '</table>';
+}
+async function refresh() {
+  const {data} = await api('/api/state');
+  document.getElementById('versions').innerHTML = tbl(data.versions, [
+    ['ID', v=>v.id], ['类型', v=>v.kind], ['名称', v=>v.name],
+    ['版本', v=>v.version], ['状态', v=>v.status]]);
+  document.getElementById('deps').innerHTML = tbl(data.dependencies, [
+    ['ID', d=>d.id], ['类型', d=>d.type], ['名称', d=>d.name],
+    ['引用版本', d=>d.versionId],
+    ['已迁移', d=>d.migrated ? '<span class="ok">是</span>'
+      : '<span class="blocked">否</span> <button onclick="migrate(\''+d.id+'\')">标记迁移</button>']]);
+  document.getElementById('plans').innerHTML = tbl(data.plans, [
+    ['ID', p=>p.id], ['从', p=>p.fromVersion], ['到', p=>p.toVersion],
+    ['模拟通过', p=>p.passed ? '<span class="ok">是</span>' : '<span class="blocked">否</span>'],
+    ['条目', p=>p.items.map(i=>i.type+'/'+i.name+':'+i.action).join('<br>')]]);
+  document.getElementById('isolations').innerHTML = tbl(data.isolations, [
+    ['请求', r=>r.requestId], ['模型', r=>r.model], ['版本快照', r=>r.versionId],
+    ['结果', r=>r.outcome], ['响应', r=>r.response||'-']]);
+  document.getElementById('rollbacks').innerHTML = tbl(data.rollbacks, [
+    ['请求', r=>r.requestId], ['从版本', r=>r.fromVersionId], ['回滚到', r=>r.toVersionId||'-'],
+    ['原因', r=>r.reason], ['保留的未完成请求', r=>r.preservedRequest]]);
+}
+async function scan(){ show(await api('/api/scan', {versionId: scanVer.value, dir: scanDir.value})); refresh(); }
+async function makePlan(){ show(await api('/api/plans', {from: planFrom.value, to: planTo.value})); refresh(); }
+async function deprecate(){ show(await api('/api/deprecate', {versionId: planFrom.value})); refresh(); }
+async function migrate(id){ show(await api('/api/dependencies/migrate', {id})); refresh(); }
+async function assign(){ show(await api('/api/assign', {model: reqModel.value, versionId: planTo.value})); refresh(); }
+async function sendRequest(fail){
+  show(await api('/api/requests', {requestId: 'req-'+Date.now(), model: reqModel.value,
+    prompt: fail ? 'please use deprecated-feature' : reqPrompt.value}));
+  refresh();
+}
+refresh();
+</script>
+</body>
+</html>
