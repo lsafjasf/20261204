@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识源新鲜度面板</title>
+<style>
+  body { font-family: system-ui, "PingFang SC", sans-serif; margin: 0; background: #f5f7fa; color: #1f2933; }
+  header { background: #102a43; color: #fff; padding: 16px 24px; }
+  main { padding: 24px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e4e7eb; vertical-align: top; }
+  th { color: #52606d; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .fresh { background: #def7ec; color: #03543f; }
+  .stale, .failed { background: #fde8e8; color: #9b1c1c; }
+  .syncing { background: #e1effe; color: #1e429f; }
+  .never_synced { background: #f0f4f8; color: #52606d; }
+  button { background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  button:hover { background: #1d4ed8; }
+  button.secondary { background: #486581; }
+  .muted { color: #7b8794; font-size: 12px; }
+  .reason { color: #9b1c1c; font-size: 12px; margin-top: 4px; }
+  code { background: #f0f4f8; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h2 style="margin:0">外部知识源新鲜度面板</h2>
+  <div class="muted" style="color:#bcccdc;margin-top:4px">Go 标准库编排 · JSON 持久化 · 本地 mock 差异与补算</div>
+</header>
+<main>
+  <div class="card">
+    <strong>打开的受影响文档：<span id="openAffected">-</span></strong>
+    &nbsp;|&nbsp; <strong>待处理增量任务：<span id="openIncremental">-</span></strong>
+    &nbsp; <button class="secondary" onclick="loadAll()">刷新新鲜度（接口提交）</button>
+    <div class="muted" id="generatedAt"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">知识源状态</h3>
+    <table>
+      <thead><tr>
+        <th>编号 / 名称</th><th>状态</th><th>最后成功同步时间</th>
+        <th>当前延迟 / 阈值</th><th>最近任务</th><th>操作</th>
+      </tr></thead>
+      <tbody id="sources"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">同步任务</h3>
+    <table>
+      <thead><tr><th>任务编号</th><th>知识源</th><th>触发方式</th><th>开始</th><th>结果</th><th>变更/补算</th></tr></thead>
+      <tbody id="tasks"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">受影响文档与增量补算</h3>
+    <table>
+      <thead><tr><th>记录编号</th><th>文档</th><th>变更类型</th><th>检测时间</th><th>任务编号</th><th>状态/建议</th></tr></thead>
+      <tbody id="affected"></tbody>
+    </table>
+  </div>
+</main>
+<script>
+async function getJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url + " -> " + res.status);
+  return res.json();
+}
+async function postJSON(url, body) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: body ? JSON.stringify(body) : ""
+  });
+  return res.json();
+}
+function fmt(t) { return t ? new Date(t).toLocaleString("zh-CN", {hour12:false}) : "—"; }
+function badge(status) { return '<span class="badge ' + status + '">' + status + "</span>"; }
+
+async function triggerSync(id) {
+  const task = await postJSON("/api/sources/" + encodeURIComponent(id) + "/sync");
+  alert("已提交同步，任务编号 " + (task.id || task.error));
+  setTimeout(loadAll, 400);
+}
+
+async function loadAll() {
+  const [freshness, tasks, affected] = await Promise.all([
+    postJSON("/api/freshness/evaluate"),
+    getJSON("/api/tasks"),
+    getJSON("/api/incremental")
+  ]);
+  document.getElementById("openAffected").textContent = freshness.open_affected_docs;
+  document.getElementById("openIncremental").textContent = freshness.open_incremental_tasks;
+  document.getElementById("generatedAt").textContent = "生成时间：" + fmt(freshness.generated_at);
+
+  document.getElementById("sources").innerHTML = freshness.sources.map(s => `
+    <tr>
+      <td><code>${s.id}</code><br><span class="muted">${s.name}</span></td>
+      <td>${badge(s.status)}${s.stale_reason ? '<div class="reason">' + s.stale_reason + "</div>" : ""}</td>
+      <td>${fmt(s.last_success_at)}</td>
+      <td>${s.stale_threshold}</td>
+      <td>${s.last_task_id ? "#" + s.last_task_id : "—"}</td>
+      <td><button onclick="triggerSync('${s.id}')">手动同步</button></td>
+    </tr>`).join("") || '<tr><td colspan="6" class="muted">暂无知识源</td></tr>';
+
+  document.getElementById("tasks").innerHTML = tasks.slice().reverse().map(t => `
+    <tr>
+      <td>#${t.id}</td><td>${t.source_id}</td><td>${t.trigger}</td>
+      <td>${fmt(t.started_at)}</td>
+      <td>${t.success ? "成功" : (t.finished_at ? "失败：" + t.message : "进行中")}</td>
+      <td>${t.change_count ?? 0} 项变更 / ${t.applied ?? 0} 项补算</td>
+    </tr>`).join("") || '<tr><td colspan="6" class="muted">暂无任务</td></tr>';
+
+  const incByDoc = {};
+  affected.forEach(i => { (incByDoc[i.source_id + "/" + i.doc_id] ||= []).push(i); });
+  const affectedRows = await getJSON("/api/affected");
+  document.getElementById("affected").innerHTML = affectedRows.map(a => {
+    const incs = incByDoc[a.source_id + "/" + a.doc_id] || [];
+    const detail = incs.map(i => "#" + i.id + " " + i.status + "（" + i.suggestion.action + "）").join("<br>");
+    return `<tr>
+      <td>#${a.id}</td><td>${a.title}<br><span class="muted">${a.doc_id}</span></td>
+      <td>${a.change}</td><td>${fmt(a.detected_at)}</td><td>#${a.task_id}</td>
+      <td>${a.resolved_at ? "已解决 " + fmt(a.resolved_at) : "未解决"}<br><span class="muted">${detail}</span></td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="6" class="muted">暂无受影响文档</td></tr>';
+}
+loadAll().catch(err => alert(err.message));
+setInterval(loadAll, 5000);
+</script>
+</body>
+</html>
