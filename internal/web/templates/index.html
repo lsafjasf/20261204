@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233556d6'/%3E%3Cpath d='M16 7l8 4.5v9L16 25l-8-4.5v-9z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 11.5l8 4.5 8-4.5M16 16v9' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <title>跨会话交接包服务 · Go 1.24 标准库</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="logo">📦 跨会话交接包服务</div>
+      <div class="sub">目标 · 上下文 · 记忆 · 检查点 · 权限快照 ｜ Go 1.24 标准库 ｜ 版本差异取自本地 mock</div>
+    </div>
+
+    <div class="grid cols-2">
+      <section class="card">
+        <h2>会话状态</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>会话</th><th>状态</th><th>模型 / Harness</th><th>更新时间</th></tr></thead>
+            <tbody>
+            {{range .Sessions}}
+              <tr>
+                <td><strong>{{.Title}}</strong><div class="mono muted">{{.ID}}</div></td>
+                <td>
+                  {{if eq (printf "%s" .Status) "read_only"}}<span class="badge readonly">只读</span>{{else}}<span class="badge active">可写</span>{{end}}
+                </td>
+                <td class="mono" style="font-size:12px">{{.Model}}<br>{{.HarnessVersion}}</td>
+                <td class="muted">{{.UpdatedAt.Format "01-02 15:04:05"}}</td>
+              </tr>
+            {{end}}
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">交接包封存后，旧会话立即进入只读；任何新增目标/记忆/检查点等写入都会返回 409 并写入审计。</p>
+      </section>
+
+      <section class="card">
+        <h2>保留诊断信息的数据结果</h2>
+        <p class="hint">服务把交接页视图模型与诊断信息导出到 <code>{{.ArtifactDir}}</code>：</p>
+        <ul>
+          <li><code>handover-page.json</code> —— 交接页完整数据结果（五要素、裁决、版本差异、确认/恢复、JSON 文件清单、审计计数）。</li>
+          <li><code>handover-page.html</code> —— 可直接打开的交接页静态快照。</li>
+        </ul>
+        <div class="actions-bar">
+          <button id="btn-export" type="button">重新导出诊断结果</button>
+          <a class="btn secondary" style="text-decoration:none" href="/api/diagnostics">查看诊断 JSON</a>
+        </div>
+        <div id="action-flash" class="flash"></div>
+        <h3>JSON 留存文件</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>文件</th><th>存在</th><th>字节</th></tr></thead>
+            <tbody>
+            {{range .Diagnostics.JSONFiles}}
+              <tr><td class="mono">{{.File}}</td><td>{{if .Exists}}<span class="badge allow">是</span>{{else}}<span class="badge draft">否</span>{{end}}</td><td class="mono">{{.Bytes}}</td></tr>
+            {{end}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>自动化验证</h2>
+      <div class="grid cols-2">
+        <div>
+          <h3>Go 测试（Go 1.24 工具链）</h3>
+          <pre class="pre">GOTOOLCHAIN=local /home/hj/go124/go/bin/go test ./...
+# 或使用系统 Go：go test ./...</pre>
+        </div>
+        <div>
+          <h3>端到端冒烟</h3>
+          <pre class="pre">bash scripts/smoke.sh
+# 临时启动服务，校验只读 409、版本闸门、
+# 接收方再确认、仅恢复允许数据、诊断结果导出。</pre>
+          <p class="hint">接口与完整 curl 示例见仓库 README.md。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+    <div class="spacer"></div>
+    <a class="btn-light" href="/api/diagnostics">诊断 API</a>
+    <a class="btn-light" href="/healthz">健康检查</a>
+  </header>
+
+  <main class="wrap">
+    <section class="stats">
+      <div class="stat"><div class="num">{{len .Sessions}}</div><div class="lbl">会话</div></div>
+      <div class="stat"><div class="num">{{len .PackageRows}}</div><div class="lbl">交接包</div></div>
+      <div class="stat"><div class="num">{{.Diagnostics.AuditEvents}}</div><div class="lbl">审计事件</div></div>
+      <div class="stat"><div class="num">{{index .Diagnostics.CollectionCounts "goals"}}</div><div class="lbl">目标 JSON</div></div>
+      <div class="stat"><div class="num">{{index .Diagnostics.CollectionCounts "memories"}}</div><div class="lbl">记忆 JSON</div></div>
+      <div class="stat"><div class="num">{{index .Diagnostics.CollectionCounts "checkpoints"}}</div><div class="lbl">检查点 JSON</div></div>
+    </section>
+
+    <div class="card" style="margin-top:18px">
+      <h2>交接包列表 <span class="hint">点击进入交接页：版本差异提示、接收方重新确认、按允许清单恢复</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>交接包</th><th>所属旧会话</th><th>状态</th><th>允许 / 隔离</th><th>条目</th><th>封存时间</th><th></th></tr></thead>
+          <tbody>
+          {{range .PackageRows}}
+            <tr>
+              <td>
+                <a href="/handover/{{.Package.ID}}"><strong>{{.Package.Title}}</strong></a>
+                <div class="mono muted">{{.Package.ID}}</div>
+              </td>
+              <td class="mono">{{.Package.SessionID}}</td>
+              <td>
+                {{if eq (printf "%s" .Package.Status) "sealed"}}<span class="badge sealed">待接收方确认</span>{{end}}
+                {{if eq (printf "%s" .Package.Status) "confirmed"}}<span class="badge confirmed">已确认待恢复</span>{{end}}
+                {{if eq (printf "%s" .Package.Status) "restored"}}<span class="badge restored">已恢复</span>{{end}}
+                {{if eq (printf "%s" .Package.Status) "draft"}}<span class="badge draft">草稿</span>{{end}}
+              </td>
+              <td><span class="badge allow">{{.Allowed}} 允许</span> <span class="badge deny">{{.Denied}} 隔离</span></td>
+              <td>{{len .Package.Decisions}}</td>
+              <td class="muted">{{if .Package.SealedAt}}{{.Package.SealedAt.Format "2006-01-02 15:04:05"}}{{else}}—{{end}}</td>
+              <td><a class="btn" style="padding:6px 12px;font-size:13px" href="/handover/{{.Package.ID}}">打开交接页</a></td>
+            </tr>
+          {{else}}
+            <tr><td colspan="7" class="muted">暂无交接包；可通过 API 创建并封存。</td></tr>
+          {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

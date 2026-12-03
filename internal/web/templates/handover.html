@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233556d6'/%3E%3Cpath d='M16 7l8 4.5v9L16 25l-8-4.5v-9z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 11.5l8 4.5 8-4.5M16 16v9' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <title>交接页 · {{.Package.Title}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="logo">🔗 跨会话交接页</div>
+      <div class="sub">新会话只能恢复被允许的数据 · 接收方必须重新确认</div>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn-light" href="/">← 交接控制台</a>
+    <a class="btn-light" href="/api/packages/{{.Package.ID}}">包 JSON</a>
+    <a class="btn-light" href="/export/handover/{{.Package.ID}}.html">静态快照</a>
+  </header>
+
+  <main class="wrap">
+    <div id="handover-page" data-package-id="{{.Package.ID}}" data-needs-version-ack="{{if .Actions.NeedsVersionAck}}true{{else}}false{{end}}">
+      <div id="action-flash" class="flash"></div>
+
+      {{if .Snapshot}}
+      <div class="banner info">📄 这是导出到 <code>artifacts/handover-page.html</code> 的静态诊断快照，数据与 <code>handover-page.json</code> 同源；交互操作请打开服务页面。</div>
+      {{end}}
+
+      {{if .Actions.ReadOnly}}
+      <div class="banner danger">🔒 旧会话 <strong>{{.Session.ID}}</strong> 已在交接封存后进入<strong>只读状态</strong>{{if .Session.ReadOnlyAt}}（{{.Session.ReadOnlyAt.Format "2006-01-02 15:04:05"}}）{{end}}。对该会话的任何写入（目标/上下文/记忆/检查点/权限或新建包）都会被拒绝并记录审计。</div>
+      {{end}}
+
+      <section class="card">
+        <div class="item-head" style="margin-bottom:8px">
+          <h1 style="font-size:21px;margin:0">{{.Package.Title}}</h1>
+          {{if eq (printf "%s" .Package.Status) "sealed"}}<span class="badge sealed">已封存 · 待接收方确认</span>{{end}}
+          {{if eq (printf "%s" .Package.Status) "confirmed"}}<span class="badge confirmed">接收方已确认 · 待恢复</span>{{end}}
+          {{if eq (printf "%s" .Package.Status) "restored"}}<span class="badge restored">已恢复到新会话</span>{{end}}
+          {{if eq (printf "%s" .Package.Status) "draft"}}<span class="badge draft">草稿 · 未封存</span>{{end}}
+          {{if .Actions.ReadOnly}}<span class="badge readonly">旧会话只读</span>{{end}}
+        </div>
+        <dl class="kv">
+          <dt>交接包 ID</dt><dd class="mono">{{.Package.ID}}</dd>
+          <dt>来源旧会话</dt><dd class="mono">{{.Package.SessionID}}{{if .Session.Title}}（{{.Session.Title}}）{{end}}</dd>
+          <dt>内容哈希</dt><dd class="mono">{{.Package.ContentHash}}</dd>
+          <dt>创建 / 封存</dt><dd>{{.Package.CreatedAt.Format "2006-01-02 15:04:05 UTC"}} {{if .Package.SealedAt}} / {{.Package.SealedAt.Format "2006-01-02 15:04:05 UTC"}}{{end}}</dd>
+          {{if .Package.SealedBy}}<dt>封存操作者</dt><dd>{{.Package.SealedBy.Role}} / {{.Package.SealedBy.ID}}</dd>{{end}}
+          {{if .Package.Note}}<dt>交接备注</dt><dd>{{.Package.Note}}</dd>{{end}}
+        </dl>
+        <div class="actions-bar">
+          <button id="btn-export" type="button" class="secondary">导出/刷新诊断数据结果</button>
+          <a class="btn secondary" style="text-decoration:none" href="/api/packages/{{.Package.ID}}/page">查看页面数据 JSON</a>
+          <a class="btn secondary" style="text-decoration:none" href="/api/audit?packageId={{.Package.ID}}">交接审计</a>
+        </div>
+      </section>
+
+      <section class="card" id="version-card">
+        <h2>🧭 模型与工具版本差异提示 <span class="hint">数据取自本地 mock（{{.VersionDiff.MockSource}}），无网络调用</span></h2>
+        <div id="version-diff-panel">
+          <div class="banner {{if .VersionDiff.Changed}}danger{{else}}ok{{end}}">
+            {{.VersionDiff.Notice}}
+            <div class="muted" style="margin-top:4px">检查时间 {{.VersionDiff.CheckedAt.Format "2006-01-02 15:04:05 UTC"}} ｜ 差异指纹 <span class="mono">{{.VersionDiff.Fingerprint}}</span></div>
+          </div>
+          <div class="table-scroll">
+            <table class="diff-grid">
+              <thead><tr><th>类型</th><th>名称</th><th>变化</th><th>版本基线 → 接收环境</th><th>提示</th></tr></thead>
+              <tbody>
+              {{range .VersionDiff.Diffs}}
+                <tr>
+                  <td>{{if eq .Kind "model"}}模型{{else}}工具{{end}}</td>
+                  <td><strong>{{.Name}}</strong></td>
+                  <td>
+                    {{if eq (printf "%s" .Change) "changed"}}<span class="badge sev-{{.Severity}}">版本变化</span>{{end}}
+                    {{if eq (printf "%s" .Change) "added"}}<span class="badge sev-medium">新增</span>{{end}}
+                    {{if eq (printf "%s" .Change) "removed"}}<span class="badge sev-high">已移除</span>{{end}}
+                    {{if eq (printf "%s" .Change) "unchanged"}}<span class="badge sev-none">一致</span>{{end}}
+                  </td>
+                  <td class="mono" style="font-size:12px">
+                    {{if eq (printf "%s" .Change) "added"}}{{.To}}（新增）{{end}}
+                    {{if eq (printf "%s" .Change) "removed"}}{{.From}}（缺失）{{end}}
+                    {{if eq (printf "%s" .Change) "changed"}}{{.From}} → {{.To}}{{end}}
+                    {{if eq (printf "%s" .Change) "unchanged"}}{{.From}}{{end}}
+                  </td>
+                  <td>{{.Message}}</td>
+                </tr>
+              {{end}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="actions-bar">
+          <button id="btn-version-check" type="button" class="secondary">重新读取本地 mock 版本</button>
+          <span class="hint">规则：任何模型或工具版本变化，都必须由接收方重新确认；确认后若指纹再次变化，恢复会被拦截并要求再次确认。</span>
+        </div>
+      </section>
+
+      <section class="card" id="confirm-card">
+        <h2>✅ 接收方重新确认与恢复</h2>
+        {{if eq (printf "%s" .Package.Status) "draft"}}
+          <div class="banner warn">该交接包仍是草稿，旧会话尚未只读。请先调用 <code>POST /api/packages/{{.Package.ID}}/seal</code> 封存后，接收方才能确认。</div>
+        {{else if .Actions.Restored}}
+          <div class="banner ok">
+            🎉 交接已完成：接收会话 <span class="mono">{{.Restore.ReceiverSessionID}}</span> 已按允许清单恢复
+            <strong>{{.Restore.AllowedCount}}</strong>/{{.Restore.TotalItems}} 项，隔离 <strong>{{.Restore.DeniedCount}}</strong> 项。
+          </div>
+          <dl class="kv">
+            <dt>恢复报告</dt><dd class="mono">{{.Restore.ID}} · {{.Restore.RestoredAt.Format "2006-01-02 15:04:05 UTC"}}</dd>
+            <dt>接收方</dt><dd>{{.Restore.ReceiverID}}</dd>
+            <dt>版本指纹</dt><dd class="mono">{{.Restore.VersionFingerprint}}</dd>
+            <dt>写入 JSON</dt><dd>{{range .Restore.RestoredCollections}}<span class="badge allow">{{.File}} +{{.Count}}</span> {{end}}</dd>
+            <dt>被隔离条目</dt><dd class="mono" style="font-size:12px">{{range .Restore.DeniedItemIDs}}{{.}} {{end}}</dd>
+          </dl>
+        {{else}}
+          <p class="hint">接收方（新会话）必须显式重新确认；若上方存在版本差异，还必须逐项知悉并勾选版本确认。确认通过后才能执行恢复，且恢复只写入策略允许、接收方授权覆盖的数据。</p>
+          <form id="confirm-form">
+            <div class="form-row">
+              <label><input type="checkbox" id="ack-confirm">
+                <span>我是交接接收方，已核对<strong>目标、上下文、记忆、检查点、权限快照</strong>五部分内容与恢复范围，明确要求重新确认并接收该交接包。</span>
+              </label>
+            </div>
+            {{if .Actions.NeedsVersionAck}}
+            <div class="form-row">
+              <label><input type="checkbox" id="ack-version">
+                <span><strong>版本差异再确认：</strong>本地 mock 报告 <strong>{{.VersionDiff.ChangedCount}}</strong> 项模型/工具版本变化。我已知悉差异提示，同意在当前版本环境下继续；若版本再次变化，将重新确认。</span>
+              </label>
+            </div>
+            {{end}}
+            <div class="form-row">
+              <label style="display:block">接收方标识（X-Actor-Id）
+                <input type="text" id="receiver-id" value="receiver-web" autocomplete="off">
+              </label>
+            </div>
+            <div class="form-row">
+              <textarea id="confirm-note" rows="2" placeholder="确认备注（可选）：例如已在新会话核对任务目标与检查点"></textarea>
+            </div>
+            <div class="actions-bar">
+              <button id="btn-confirm" type="submit">提交接收方重新确认</button>
+              {{if .Actions.CanRestore}}<button id="btn-restore" type="button">执行恢复（仅允许数据）</button>{{end}}
+            </div>
+          </form>
+          {{if .Confirmation}}
+          <div class="banner ok" style="margin-top:14px">
+            最近一次确认已记录：接收方 <strong>{{.Confirmation.ReceiverID}}</strong> 于 {{.Confirmation.ConfirmedAt.Format "2006-01-02 15:04:05 UTC"}} 确认
+            （版本差异确认={{.Confirmation.AckVersionChanges}}，变更坐标={{.Confirmation.ChangedCoordinateCount}}，指纹 <span class="mono">{{.Confirmation.VersionFingerprint}}</span>）。
+            {{if .Actions.CanRestore}}现在可以执行恢复。{{else if .Package.Status}}当前版本指纹与确认时不一致，请重新确认。{{end}}
+          </div>
+          {{if .Actions.CanRestore}}<div class="actions-bar"><button id="btn-restore" type="button">执行恢复（仅允许数据）</button></div>{{end}}
+          {{end}}
+          <p class="hint">接收方 mock 授权范围：{{range .ReceiverGrants}}<span class="badge draft" style="margin:2px">{{.}}</span>{{end}}</p>
+        {{end}}
+      </section>
+
+      <nav class="toc">
+        <a href="#sec-goals">🎯 目标（{{len .Package.Bundle.Goals}}）</a>
+        <a href="#sec-context">📝 上下文（{{len .Package.Bundle.Context}}）</a>
+        <a href="#sec-memory">🧠 记忆（{{len .Package.Bundle.Memories}}）</a>
+        <a href="#sec-checkpoint">📍 检查点（{{len .Package.Bundle.Checkpoints}}）</a>
+        <a href="#sec-permission">🔑 权限快照（{{len .Package.Bundle.PermissionSnapshot.Entries}}）</a>
+        <a href="#decisions">⚖️ 裁决总表</a>
+      </nav>
+
+      <section class="card" id="sec-goals">
+        <h2>🎯 目标 <span class="hint">goals.json 留存 · 交接后旧会话只读</span></h2>
+        {{range .Package.Bundle.Goals}}
+        {{$d := index $.DecisionByKey (printf "goal:%s" .ID)}}
+        <div class="item {{if not $d.Allowed}}denied{{end}}">
+          <div class="item-head">
+            <span class="item-title">{{.Title}}</span>
+            <span class="badge {{if eq .Status "completed"}}restored{{else if eq .Priority "high"}}sealed{{else}}draft{{end}}">{{.Status}}{{if .Priority}} · {{.Priority}}{{end}}</span>
+            {{if $d.Allowed}}<span class="badge allow">允许恢复</span>{{else}}<span class="badge deny">隔离</span>{{end}}
+            <span class="mono muted" style="font-size:11px">{{.ID}}</span>
+          </div>
+          <div class="item-body">{{.Description}}</div>
+          {{if .KeyResults}}<ul class="hint" style="margin:6px 0 0">{{range .KeyResults}}<li>{{.}}</li>{{end}}</ul>{{end}}
+          <div class="reason">策略：{{.Policy.Mode}}{{if .Policy.RequiredScope}}（需 {{.Policy.RequiredScope}}）{{end}} ｜ 裁决：{{$d.Reason}}</div>
+        </div>
+        {{end}}
+      </section>
+
+      <section class="card" id="sec-context">
+        <h2>📝 上下文 <span class="hint">contexts.json 留存</span></h2>
+        {{range .Package.Bundle.Context}}
+        {{$d := index $.DecisionByKey (printf "context:%s" .ID)}}
+        <div class="item {{if not $d.Allowed}}denied{{end}}">
+          <div class="item-head">
+            <span class="item-title">{{.Key}}</span>
+            <span class="badge draft">{{.Source}}</span>
+            {{if $d.Allowed}}<span class="badge allow">允许恢复</span>{{else}}<span class="badge deny">隔离</span>{{end}}
+            <span class="mono muted" style="font-size:11px">{{.ID}}</span>
+          </div>
+          <div class="item-body">{{.Summary}}{{if .Detail}}
+{{.Detail}}{{end}}</div>
+          <div class="reason">策略：{{.Policy.Mode}}{{if .Policy.RequiredScope}}（需 {{.Policy.RequiredScope}}）{{if .Policy.Sensitivity}} · {{.Policy.Sensitivity}}{{end}}{{end}} ｜ {{$d.Reason}}</div>
+        </div>
+        {{end}}
+      </section>
+
+      <section class="card" id="sec-memory">
+        <h2>🧠 记忆 <span class="hint">memories.json 留存 · 按作用域与授权恢复</span></h2>
+        {{range .Package.Bundle.Memories}}
+        {{$d := index $.DecisionByKey (printf "memory:%s" .ID)}}
+        <div class="item {{if not $d.Allowed}}denied{{end}}">
+          <div class="item-head">
+            <span class="item-title">{{.Key}}</span>
+            <span class="badge sealed">{{.Scope}}</span>
+            {{if eq .Policy.Sensitivity "secret"}}<span class="badge sev-high">secret</span>{{end}}
+            {{if $d.Allowed}}<span class="badge allow">允许恢复</span>{{else}}<span class="badge deny">隔离</span>{{end}}
+            <span class="mono muted" style="font-size:11px">{{.ID}}</span>
+          </div>
+          <div class="item-body">{{.Value}}</div>
+          <div class="reason">策略：{{.Policy.Mode}}{{if .Policy.RequiredScope}}（需 {{.Policy.RequiredScope}}）{{end}} ｜ {{$d.Reason}}</div>
+        </div>
+        {{end}}
+      </section>
+
+      <section class="card" id="sec-checkpoint">
+        <h2>📍 检查点 <span class="hint">checkpoints.json 留存 · 接收方据此续跑</span></h2>
+        {{range .Package.Bundle.Checkpoints}}
+        {{$d := index $.DecisionByKey (printf "checkpoint:%s" .ID)}}
+        <div class="item {{if not $d.Allowed}}denied{{end}}">
+          <div class="item-head">
+            <span class="badge sealed">#{{.Seq}}</span>
+            <span class="item-title">{{.Title}}</span>
+            {{if $d.Allowed}}<span class="badge allow">允许恢复</span>{{else}}<span class="badge deny">隔离</span>{{end}}
+            <span class="mono muted" style="font-size:11px">{{.ID}}</span>
+          </div>
+          <div class="item-body">{{.Summary}}</div>
+          {{if .Artifacts}}<div class="hint" style="margin-top:6px">关联产物：{{range .Artifacts}}<code>{{.}}</code> {{end}}</div>{{end}}
+          <div class="reason">策略：{{.Policy.Mode}}{{if .Policy.RequiredScope}}（需 {{.Policy.RequiredScope}}）{{end}} ｜ {{$d.Reason}}</div>
+        </div>
+        {{end}}
+      </section>
+
+      <section class="card" id="sec-permission">
+        <h2>🔑 权限快照 <span class="hint">封存时刻的权限状态 · 恢复后仅为只读清单，不授予真实权限</span></h2>
+        <dl class="kv" style="margin-bottom:10px">
+          <dt>快照时间</dt><dd>{{.Package.Bundle.PermissionSnapshot.TakenAt.Format "2006-01-02 15:04:05 UTC"}}</dd>
+          <dt>来源会话</dt><dd class="mono">{{.Package.Bundle.PermissionSnapshot.SourceID}}</dd>
+          <dt>快照指纹</dt><dd class="mono">{{.Package.Bundle.PermissionSnapshot.Fingerprint}}</dd>
+          <dt>Mock 权限中心</dt><dd>{{.Package.Bundle.PermissionSnapshot.MockProvider}}</dd>
+        </dl>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>动作</th><th>资源</th><th>范围</th><th>效果</th><th>凭据</th><th>裁决</th></tr></thead>
+            <tbody>
+            {{range .Package.Bundle.PermissionSnapshot.Entries}}
+            {{$d := index $.DecisionByKey (printf "permission:%s" .ID)}}
+              <tr class="{{if not $d.Allowed}}denied-row{{end}}">
+                <td><strong class="mono">{{.Action}}</strong></td>
+                <td class="mono" style="font-size:12px">{{.Resource}}</td>
+                <td class="mono" style="font-size:12px">{{.Scope}}</td>
+                <td>{{if eq .Effect "allow"}}<span class="badge allow">allow</span>{{else}}<span class="badge deny">deny</span>{{end}}</td>
+                <td>{{if .ContainsCredential}}<span class="badge sev-high">含凭据·隔离</span>{{else}}<span class="muted">无</span>{{end}}</td>
+                <td>{{if $d.Allowed}}<span class="badge allow">清单恢复</span>{{else}}<span class="badge deny">不恢复</span>{{end}}<div class="reason" style="margin-top:2px">{{$d.Reason}}</div></td>
+              </tr>
+            {{end}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="decisions">
+        <h2>⚖️ 逐条目恢复裁决（新会话只能恢复被允许的数据）</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>类别</th><th>条目</th><th>裁决</th><th>规则</th><th>原因 / 所需授权</th></tr></thead>
+            <tbody>
+            {{range .Package.Decisions}}
+              <tr class="{{if not .Allowed}}denied-row{{end}}">
+                <td>{{.ItemKind}}</td>
+                <td><strong>{{.Title}}</strong><div class="mono muted" style="font-size:11px">{{.ItemID}}</div></td>
+                <td>{{if .Allowed}}<span class="badge allow">允许恢复</span>{{else}}<span class="badge deny">隔离不恢复</span>{{end}}</td>
+                <td class="mono" style="font-size:11.5px">{{.Rule}}</td>
+                <td>{{.Reason}}{{if .RequiredScope}}<div class="mono muted" style="font-size:11px">需要范围：{{.RequiredScope}}</div>{{end}}</td>
+              </tr>
+            {{end}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="diagnostics">
+        <h2>🩺 诊断信息与 JSON 留存</h2>
+        <div class="stats" style="margin-bottom:12px">
+          <div class="stat"><div class="num">{{index .Diagnostics.CollectionCounts "goals"}}</div><div class="lbl">goals.json</div></div>
+          <div class="stat"><div class="num">{{index .Diagnostics.CollectionCounts "memories"}}</div><div class="lbl">memories.json</div></div>
+          <div class="stat"><div class="num">{{index .Diagnostics.CollectionCounts "checkpoints"}}</div><div class="lbl">checkpoints.json</div></div>
+          <div class="stat"><div class="num">{{.Diagnostics.AuditEvents}}</div><div class="lbl">audit.json</div></div>
+          <div class="stat"><div class="num">{{.Diagnostics.Service.GoVersion}}</div><div class="lbl">Go 工具链</div></div>
+        </div>
+        <ul class="hint" style="font-size:13px">
+          {{range .Diagnostics.Notes}}<li>{{.}}</li>{{end}}
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>JSON 数据文件（{{.Diagnostics.DataDir}}）</th><th>存在</th><th>字节</th><th>修改时间</th></tr></thead>
+            <tbody>
+            {{range .Diagnostics.JSONFiles}}
+              <tr><td class="mono">{{.File}}</td><td>{{if .Exists}}<span class="badge allow">已留存</span>{{else}}<span class="badge draft">运行时生成</span>{{end}}</td><td class="mono">{{.Bytes}}</td><td class="muted">{{.ModTime}}</td></tr>
+            {{end}}
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">本页视图模型已写入保留诊断信息的数据结果：<code>{{.Diagnostics.ArtifactDir}}/handover-page.json</code> 与 <code>handover-page.html</code>（可点击上方“导出/刷新诊断数据结果”重新生成）。</p>
+      </section>
+
+      <footer class="footer">cross-session-handover {{.Diagnostics.Service.Version}} · 仅使用 Go 1.24 标准库 · 版本差异来自本地 mock · 交接接收方需重新确认</footer>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
