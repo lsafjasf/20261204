@@ -1,0 +1,28 @@
+{
+  "id": "msg_anthropic_001",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-x-2026",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "text",
+      "text": "I will check the weather.",
+      "citations": [
+        {
+          "type": "char_location",
+          "document_title": "Weather Knowledge Base",
+          "url": "https://example.com/docs/weather",
+          "cited_text": "Shanghai winters are cool and damp."
+        }
+      ]
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_7001",
+      "name": "get_weather",
+      "input": {"city": "Shanghai", "unit": "celsius"}
+    }
+  ],
+  "usage": {"input_tokens": 25, "output_tokens": 14}
+}

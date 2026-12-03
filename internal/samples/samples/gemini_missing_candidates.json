@@ -1,0 +1,5 @@
+{
+  "responseId": "resp-gemini-002",
+  "modelVersion": "gemini-x-2026",
+  "promptFeedback": {"blockReason": "SAFETY"}
+}

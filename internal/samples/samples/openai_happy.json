@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-openai-001",
+  "model": "gpt-x-2026",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "tool_calls",
+      "message": {
+        "role": "assistant",
+        "content": "Checking the weather for you.",
+        "tool_calls": [
+          {
+            "id": "call_9001",
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\":\"Shanghai\",\"unit\":\"celsius\"}"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "type": "url_citation",
+            "url_citation": {
+              "title": "Shanghai Weather Bureau",
+              "url": "https://example.gov/weather/shanghai",
+              "snippet": "Current conditions in Shanghai."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {"prompt_tokens": 12, "completion_tokens": 8, "total_tokens": 20}
+}

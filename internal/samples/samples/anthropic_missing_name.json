@@ -1,0 +1,18 @@
+{
+  "id": "msg_anthropic_002",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-x-2026",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "text",
+      "text": "Looking it up."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_7002",
+      "input": {"city": "Hangzhou"}
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "version": "2026-12-04",
+  "samples": [
+    {
+      "id": "openai-happy",
+      "provider": "openai",
+      "description": "OpenAI chat completion with tool call and URL citation",
+      "adapter_min_version": "1.0.0",
+      "file": "openai_happy.json",
+      "expect": {
+        "ok": true,
+        "blocked": false,
+        "finish_reason": "tool_calls",
+        "tool_calls": 1,
+        "citations": 1
+      }
+    },
+    {
+      "id": "openai-error",
+      "provider": "openai",
+      "description": "OpenAI retryable rate limit error envelope",
+      "adapter_min_version": "1.0.0",
+      "file": "openai_error.json",
+      "expect": {
+        "ok": true,
+        "blocked": false,
+        "finish_reason": "error",
+        "error_code": "rate_limit_exceeded"
+      }
+    },
+    {
+      "id": "openai-bad-arguments",
+      "provider": "openai",
+      "description": "OpenAI tool call whose arguments string is not valid JSON",
+      "adapter_min_version": "1.0.0",
+      "file": "openai_bad_arguments.json",
+      "expect": {
+        "ok": false,
+        "blocked": true,
+        "anomaly_fields": ["choices[0].message.tool_calls[0].function.arguments"],
+        "finish_reason": "tool_calls",
+        "tool_calls": 1
+      }
+    },
+    {
+      "id": "openai-missing-choices",
+      "provider": "openai",
+      "description": "OpenAI payload without choices must fail normalization",
+      "adapter_min_version": "1.0.0",
+      "file": "openai_missing_choices.json",
+      "expect": {
+        "ok": false,
+        "blocked": true
+      }
+    },
+    {
+      "id": "anthropic-happy",
+      "provider": "anthropic",
+      "description": "Anthropic message with text, tool_use and char citation",
+      "adapter_min_version": "1.0.0",
+      "file": "anthropic_happy.json",
+      "expect": {
+        "ok": true,
+        "blocked": false,
+        "finish_reason": "tool_calls",
+        "tool_calls": 1,
+        "citations": 1
+      }
+    },
+    {
+      "id": "anthropic-error",
+      "provider": "anthropic",
+      "description": "Anthropic overloaded error envelope",
+      "adapter_min_version": "1.0.0",
+      "file": "anthropic_error.json",
+      "expect": {
+        "ok": true,
+        "blocked": false,
+        "finish_reason": "error",
+        "error_code": "overloaded_error"
+      }
+    },
+    {
+      "id": "anthropic-missing-name",
+      "provider": "anthropic",
+      "description": "Anthropic tool_use block without a name field",
+      "adapter_min_version": "1.0.0",
+      "file": "anthropic_missing_name.json",
+      "expect": {
+        "ok": false,
+        "blocked": true,
+        "anomaly_fields": ["content[1].name"],
+        "finish_reason": "tool_calls",
+        "tool_calls": 1
+      }
+    },
+    {
+      "id": "gemini-happy",
+      "provider": "gemini",
+      "description": "Gemini generateContent with text, functionCall and grounding chunk",
+      "adapter_min_version": "1.0.0",
+      "file": "gemini_happy.json",
+      "expect": {
+        "ok": true,
+        "blocked": false,
+        "finish_reason": "stop",
+        "tool_calls": 1,
+        "citations": 1
+      }
+    },
+    {
+      "id": "gemini-error",
+      "provider": "gemini",
+      "description": "Gemini google.api error envelope",
+      "adapter_min_version": "1.0.0",
+      "file": "gemini_error.json",
+      "expect": {
+        "ok": true,
+        "blocked": false,
+        "finish_reason": "error",
+        "error_code": "429"
+      }
+    },
+    {
+      "id": "gemini-missing-candidates",
+      "provider": "gemini",
+      "description": "Gemini payload without candidates must fail normalization",
+      "adapter_min_version": "1.0.0",
+      "file": "gemini_missing_candidates.json",
+      "expect": {
+        "ok": false,
+        "blocked": true
+      }
+    }
+  ]
+}

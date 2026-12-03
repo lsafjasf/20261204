@@ -1,0 +1,32 @@
+{
+  "responseId": "resp-gemini-001",
+  "modelVersion": "gemini-x-2026",
+  "candidates": [
+    {
+      "finishReason": "STOP",
+      "content": {
+        "role": "model",
+        "parts": [
+          {"text": "Here is the forecast."},
+          {
+            "functionCall": {
+              "id": "fc-5001",
+              "name": "get_weather",
+              "args": {"city": "Shanghai", "unit": "celsius"}
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "groundingMetadata": {
+    "groundingChunks": [
+      {
+        "web": {
+          "uri": "https://example.org/forecast/shanghai",
+          "title": "Shanghai Forecast"
+        }
+      }
+    ]
+  }
+}
