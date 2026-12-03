@@ -1,0 +1,98 @@
+[
+  {
+    "id": "evt-001",
+    "timestamp": "2026-12-03T09:12:41+08:00",
+    "caller": "alice",
+    "tool": "db.query",
+    "risk": "high",
+    "summary": "查询用户表并导出 1200 行记录",
+    "args": {
+      "sql": "SELECT id, email FROM users LIMIT 1200",
+      "email": "a***@example.com"
+    },
+    "result": {
+      "rows": 1200,
+      "sample_email": "a***@example.com"
+    },
+    "trace_id": "tr-001"
+  },
+  {
+    "id": "evt-002",
+    "timestamp": "2026-12-03T10:05:02+08:00",
+    "caller": "bob",
+    "tool": "fs.read",
+    "risk": "low",
+    "summary": "读取 README 文件用于摘要生成",
+    "args": {
+      "path": "/repo/README.md"
+    },
+    "result": {
+      "bytes": 4096
+    },
+    "trace_id": "tr-002"
+  },
+  {
+    "id": "evt-003",
+    "timestamp": "2026-12-03T14:47:19+08:00",
+    "caller": "alice",
+    "tool": "http.post",
+    "risk": "critical",
+    "summary": "向外部接口发送包含身份证号的 payload",
+    "args": {
+      "url": "https://api.example.com/v1/upload",
+      "id_card": "110***********1234"
+    },
+    "result": {
+      "status": 200,
+      "phone": "138****5678"
+    },
+    "trace_id": "tr-003"
+  },
+  {
+    "id": "evt-004",
+    "timestamp": "2026-12-04T08:31:55+08:00",
+    "caller": "carol",
+    "tool": "db.query",
+    "risk": "medium",
+    "summary": "统计订单表行数",
+    "args": {
+      "sql": "SELECT COUNT(*) FROM orders"
+    },
+    "result": {
+      "rows": 1
+    },
+    "trace_id": "tr-004"
+  },
+  {
+    "id": "evt-005",
+    "timestamp": "2026-12-04T09:58:10+08:00",
+    "caller": "alice",
+    "tool": "shell.exec",
+    "risk": "high",
+    "summary": "执行部署脚本并重启服务",
+    "args": {
+      "cmd": "./deploy.sh --env=prod",
+      "operator": "a***e"
+    },
+    "result": {
+      "exit_code": 0
+    },
+    "trace_id": "tr-005"
+  },
+  {
+    "id": "evt-006",
+    "timestamp": "2026-12-04T11:20:03+08:00",
+    "caller": "bob",
+    "tool": "llm.chat",
+    "risk": "low",
+    "summary": "生成周报草稿",
+    "args": {
+      "prompt": "总结本周工作…",
+      "token_budget": 2048
+    },
+    "result": {
+      "tokens": 812
+    },
+    "trace_id": "tr-006"
+  }
+]

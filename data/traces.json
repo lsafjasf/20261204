@@ -1,0 +1,48 @@
+[
+  {
+    "id": "tr-001",
+    "status": "ok",
+    "spans": [
+      { "name": "auth.check", "service": "gateway", "start_ms": 0, "duration_ms": 12, "detail": "caller=alice role=analyst" },
+      { "name": "db.query", "service": "postgres", "start_ms": 15, "duration_ms": 230, "detail": "SELECT id, email FROM users LIMIT 1200" },
+      { "name": "export.csv", "service": "worker", "start_ms": 250, "duration_ms": 480, "detail": "rows=1200 dest=/tmp/export-a***.csv" }
+    ]
+  },
+  {
+    "id": "tr-002",
+    "status": "ok",
+    "spans": [
+      { "name": "fs.read", "service": "agent", "start_ms": 0, "duration_ms": 4, "detail": "path=/repo/README.md" }
+    ]
+  },
+  {
+    "id": "tr-003",
+    "status": "blocked",
+    "spans": [
+      { "name": "policy.eval", "service": "gateway", "start_ms": 0, "duration_ms": 8, "detail": "rule=PII_EGRESS matched id_card=110***********1234" },
+      { "name": "http.post", "service": "egress", "start_ms": 9, "duration_ms": 120, "detail": "url=https://api.example.com/v1/upload status=200" }
+    ]
+  },
+  {
+    "id": "tr-004",
+    "status": "ok",
+    "spans": [
+      { "name": "db.query", "service": "postgres", "start_ms": 0, "duration_ms": 45, "detail": "SELECT COUNT(*) FROM orders" }
+    ]
+  },
+  {
+    "id": "tr-005",
+    "status": "ok",
+    "spans": [
+      { "name": "approval.wait", "service": "gateway", "start_ms": 0, "duration_ms": 30000, "detail": "approved_by=m***k" },
+      { "name": "shell.exec", "service": "runner", "start_ms": 30010, "duration_ms": 9500, "detail": "cmd=./deploy.sh --env=prod exit=0" }
+    ]
+  },
+  {
+    "id": "tr-006",
+    "status": "ok",
+    "spans": [
+      { "name": "llm.chat", "service": "llm-proxy", "start_ms": 0, "duration_ms": 2100, "detail": "model=mock-local tokens=812" }
+    ]
+  }
+]
